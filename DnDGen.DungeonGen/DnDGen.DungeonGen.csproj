@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<Version>5.0.4</Version>
+		<Version>6.0.0</Version>
 		<Authors>Karl M. Speer</Authors>
 		<Company>DnDGen</Company>
 		<Product>DungeonGen</Product>
 		<Description>This generates dungeons for the Dungeons and Dragons 3.5 system.  Dungeons are fully fleshed out with details, traps, and encounters.</Description>
-		<PackageReleaseNotes>Update packages</PackageReleaseNotes>
+		<PackageReleaseNotes>Upgraded to .NET 10 and updated all packages. DungeonGenModuleLoader.LoadModules is now static. The README is corrected and is included in the package.</PackageReleaseNotes>
 		<PackageProjectUrl>https://github.com/DnDGen/DungeonGen</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/DnDGen/DungeonGen</RepositoryUrl>
 		<PackageTags>dungeon encounter treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>
