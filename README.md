@@ -3,46 +3,42 @@ DungeonGen
 
 Generate random Dungeons & Dragons dungeons
 
-[![Build Status](https://travis-ci.org/DnDGen/DungeonGen.svg?branch=master)](https://travis-ci.org/DnDGen/DungeonGen)
-
-**Note: this is still in development and is not yet released**
+[![Build Status](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml?query=branch%3Amain)
 
 ### Use
 
-To use DungeonGen, simply use the DungeonGenerator.  Levels up to 20 are supported.
+To use DungeonGen, get the `IDungeonGenerator` and tell it the dungeon level (1 to 20) and the `EncounterSpecifications` (from EncounterGen) that describe the environment and party level for any encounters. Each call returns the areas generated, with their contents (encounters, treasures, traps, and so on).
 
 ```C#
-var fromDoor = dungeonGenerator.GenerateFromDoor(15);
-var fromHall = dungeonGenerator.GenerateFromHall(7);
+var specifications = new EncounterSpecifications
+{
+    Environment = EnvironmentConstants.Underground,
+    Temperature = EnvironmentConstants.Temperatures.Temperate,
+    TimeOfDay = EnvironmentConstants.TimesOfDay.Night,
+    Level = 15,
+};
+
+var fromDoor = dungeonGenerator.GenerateFromDoor(15, specifications);
+var fromHall = dungeonGenerator.GenerateFromHall(7, specifications);
 ```
 
 ### Getting the Generators
 
-You can obtain generators from the bootstrapper project.  Because the generators are very complex and are decorated in various ways, there is not a (recommended) way to build these generator manually.  Please use the Bootstrapper package.  **Note:** if using the EnounterGen bootstrapper, be sure to also load modules for RollGen, TreasureGen, CharacterGen, and EncounterGen, as it is dependent on those modules
+Because the generators are very complex and are decorated in various ways, there is not a (recommended) way to build them manually. Load the modules into your Ninject kernel with `DungeonGenModuleLoader`, then ask the kernel for the generator. `DungeonGenModuleLoader.LoadModules(IKernel kernel)` is static. It also loads the modules of DnDGen.Infrastructure, RollGen, TreasureGen, and EncounterGen (and so CharacterGen), so you don't.
 
 ```C#
 var kernel = new StandardKernel();
-var rollGenModuleLoader = new RollGenModuleLoader();
-var treasureGenModuleLoader = new TreasureGenModuleLoader();
-var characterGenModuleLoader = new CharacterGenModuleLoader();
-var encounterGenModuleLoader = new EncounterGenModuleLoader();
-var dungeonGenModuleLoader = new DungeonGenModuleLoader();
+DungeonGenModuleLoader.LoadModules(kernel);
 
-rollGenModuleLoader.LoadModules(kernel);
-treasureGenModuleLoader.LoadModules(kernel);
-characterGenModuleLoader.LoadModules(kernel);
-encounterGenModuleLoader.LoadModules(kernel);
-dungeonGenModuleLoader.LoadModules(kernel);
+var dungeonGenerator = kernel.Get<IDungeonGenerator>();
 ```
 
 Your particular syntax for how the Ninject injection should work will depend on your project (class library, web site, etc.)
 
 ### Installing DungeonGen
 
-The project is on [Nuget](https://www.nuget.org/packages/DungeonGen). Install via the NuGet Package Manager.
+The project is on [NuGet](https://www.nuget.org/packages/DnDGen.DungeonGen).
 
-    PM > Install-Package DungeonGen
+    dotnet add package DnDGen.DungeonGen
 
-#### There's DungeonGen and DungeonGen.Bootstrap - which do I install?
-
-That depends on your project.  If you are making a library that will only **reference** DungeonGen, but does not expressly implement it, then you only need the DungeonGen package.  If you actually want to run and implement the dice (such as on the DnDGenSite or in the integration tests for DungeonGen), then you need DungeonGen.Bootstrap, which will install DungeonGen as a dependency.
+Version 6 and later require .NET 10. Use version 5.x if you are still on .NET 8.
