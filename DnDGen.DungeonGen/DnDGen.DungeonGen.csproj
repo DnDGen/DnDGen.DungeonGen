@@ -18,7 +18,6 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Stress|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
     <OutputPath>bin\Stress\</OutputPath>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="DnDGen.CharacterGen" Version="17.0.3" />
@@ -26,7 +25,6 @@
     <PackageReference Include="DnDGen.Infrastructure" Version="8.0.1" />
     <PackageReference Include="DnDGen.RollGen" Version="18.0.3" />
     <PackageReference Include="DnDGen.TreasureGen" Version="13.0.2" />
-    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Tables\Areas\DungeonAreaFromDoor.xml" />
