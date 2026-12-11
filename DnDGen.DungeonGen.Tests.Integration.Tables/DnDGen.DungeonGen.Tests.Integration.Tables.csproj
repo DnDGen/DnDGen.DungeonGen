@@ -5,8 +5,6 @@
     <RootNamespace>DnDGen.DungeonGen.Tests.Integration.Tables</RootNamespace>
     <AssemblyName>DnDGen.DungeonGen.Tests.Integration.Tables</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <UseWindowsForms>true</UseWindowsForms>
-    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Stress|AnyCPU'">
     <DebugSymbols>true</DebugSymbols>
