@@ -7,18 +7,14 @@
 		<Product>DungeonGen</Product>
 		<Description>This generates dungeons for the Dungeons and Dragons 3.5 system.  Dungeons are fully fleshed out with details, traps, and encounters.</Description>
 		<PackageReleaseNotes>Upgraded to .NET 10 and updated all packages. DungeonGenModuleLoader.LoadModules is now static. The README is corrected and is included in the package.</PackageReleaseNotes>
-		<PackageProjectUrl>https://github.com/DnDGen/DungeonGen</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/DnDGen/DungeonGen</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/DnDGen/DnDGen.DungeonGen</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/DnDGen/DnDGen.DungeonGen</RepositoryUrl>
 		<PackageTags>dungeon encounter treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>
 		<PackageIcon>avatar-128.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	</PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Stress|AnyCPU'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\Stress\</OutputPath>
-  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="DnDGen.CharacterGen" Version="17.0.3" />
     <PackageReference Include="DnDGen.EncounterGen" Version="7.0.1" />
