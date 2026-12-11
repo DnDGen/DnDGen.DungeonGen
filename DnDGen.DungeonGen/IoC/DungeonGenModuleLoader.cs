@@ -10,20 +10,17 @@ namespace DnDGen.DungeonGen.IoC
 {
     public class DungeonGenModuleLoader
     {
-        public void LoadModules(IKernel kernel)
+        public static void LoadModules(IKernel kernel)
         {
             //Dependencies
             var rollGenLoader = new RollGenModuleLoader();
             rollGenLoader.LoadModules(kernel);
 
-            var infrastructureLoader = new InfrastructureModuleLoader();
-            infrastructureLoader.LoadModules(kernel);
+            InfrastructureModuleLoader.LoadModules(kernel);
 
-            var treasureGenLoader = new TreasureGenModuleLoader();
-            treasureGenLoader.LoadModules(kernel);
+            TreasureGenModuleLoader.LoadModules(kernel);
 
-            var encounterGenLoader = new EncounterGenModuleLoader();
-            encounterGenLoader.LoadModules(kernel);
+            EncounterGenModuleLoader.LoadModules(kernel);
 
             //DungeonGen
             var modules = kernel.GetModules();

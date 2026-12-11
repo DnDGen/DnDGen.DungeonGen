@@ -14,8 +14,7 @@ namespace DnDGen.DungeonGen.Tests.Integration
         {
             kernel = new StandardKernel(new NinjectSettings() { InjectNonPublic = true });
 
-            var dungeonGenLoader = new DungeonGenModuleLoader();
-            dungeonGenLoader.LoadModules(kernel);
+            DungeonGenModuleLoader.LoadModules(kernel);
         }
 
         [SetUp]

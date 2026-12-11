@@ -1,32 +1,26 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFramework>net8.0</TargetFramework>
-		<Version>5.0.4</Version>
+		<TargetFramework>net10.0</TargetFramework>
+		<Version>6.0.0</Version>
 		<Authors>Karl M. Speer</Authors>
 		<Company>DnDGen</Company>
 		<Product>DungeonGen</Product>
 		<Description>This generates dungeons for the Dungeons and Dragons 3.5 system.  Dungeons are fully fleshed out with details, traps, and encounters.</Description>
-		<PackageReleaseNotes>Update packages</PackageReleaseNotes>
-		<PackageProjectUrl>https://github.com/DnDGen/DungeonGen</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/DnDGen/DungeonGen</RepositoryUrl>
+		<PackageReleaseNotes>Upgraded to .NET 10 and updated all packages. DungeonGenModuleLoader.LoadModules is now static. The README is corrected and is included in the package.</PackageReleaseNotes>
+		<PackageProjectUrl>https://github.com/DnDGen/DnDGen.DungeonGen</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/DnDGen/DnDGen.DungeonGen</RepositoryUrl>
 		<PackageTags>dungeon encounter treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>
-		<PackageIcon>18531-twenty-sided-dice-vector-thumb.png</PackageIcon>
-		<PackageIconUrl />
+		<PackageIcon>avatar-128.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 	</PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Stress|AnyCPU'">
-    <DebugSymbols>true</DebugSymbols>
-    <OutputPath>bin\Stress\</OutputPath>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="DnDGen.CharacterGen" Version="16.0.4" />
-    <PackageReference Include="DnDGen.EncounterGen" Version="6.0.5" />
-    <PackageReference Include="DnDGen.Infrastructure" Version="7.0.6" />
-    <PackageReference Include="DnDGen.RollGen" Version="16.0.6" />
-    <PackageReference Include="DnDGen.TreasureGen" Version="12.0.6" />
-    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="DnDGen.CharacterGen" Version="17.0.3" />
+    <PackageReference Include="DnDGen.EncounterGen" Version="7.0.1" />
+    <PackageReference Include="DnDGen.Infrastructure" Version="8.0.1" />
+    <PackageReference Include="DnDGen.RollGen" Version="18.0.3" />
+    <PackageReference Include="DnDGen.TreasureGen" Version="13.0.2" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Tables\Areas\DungeonAreaFromDoor.xml" />
@@ -137,6 +131,7 @@
     <EmbeddedResource Include="Tables\Treasures\TreasureContainers.xml" />
   </ItemGroup>
 	<ItemGroup>
-		<None Include="18531-twenty-sided-dice-vector-thumb.png" Pack="true" PackagePath="" />
+		<None Include="avatar-128.png" Pack="true" PackagePath="" />
+		<None Include="..\README.md" Pack="true" PackagePath="\" />
 	</ItemGroup>
 </Project>
