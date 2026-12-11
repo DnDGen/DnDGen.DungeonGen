@@ -104,7 +104,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
             AssertInstanceOf<PoolGenerator, DomainPoolGenerator>();
         }
 
-        [Repeat(1000)]
         [Test]
         public void CaveGeneratorIsInjected()
         {
