@@ -21,12 +21,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void ContentsDataSelectorIsNotASingleton()
-        {
-            AssertInstanceOf<IPercentileDataSelector<ContentsDataSelection>>();
-        }
-
-        [Test]
         public void TrapDataSelectorIsNotASingleton()
         {
             AssertInstanceOf<IPercentileDataSelector<TrapDataSelection>>();

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>None</name>
+  </collection>
+  <collection>
+    <name>Lake</name>
+    <entry>Lake</entry>
+  </collection>
+  <collection>
+    <name>Lake and encounter</name>
+    <entry>Lake</entry>
+    <entry>Encounter</entry>
+  </collection>
+  <collection>
+    <name>Enchanted lake</name>
+    <entry>Enchanted lake leading to different dimension, special temple, or map</entry>
+  </collection>
+  <collection>
+    <name>Enchanted lake and encounter</name>
+    <entry>Enchanted lake leading to different dimension, special temple, or map</entry>
+    <entry>Encounter</entry>
+  </collection>
+</collections>

@@ -73,10 +73,12 @@ DungeonGen parses three kinds of row by hand today:
   description of the stretch where the generator makes its own). A width of `0` means "the same width
   as before"; a width means a new hall or a changed width. In an `AreaDataSelection`, `0` is
   "unspecified", not a measurement.
-- Q: Should `Lakes` and `Pools` become rows read through a selection with a `|`-separated list, or
-  stay plain `/` strings? → A: Selection with a `|` list (confirmed 2026-12-14). A list inside any
-  row is one `|`-joined section, as in CharacterGen and EncounterGen, and the `/` encoding goes.
-  Empty "nothing" rows still read, as an empty list.
+- Q: How should the lists in `Lakes` and `Pools` be read? → A: As collections (decided in review,
+  2026-12-14; first answered as a selection with one `|` list, which was only a collection in
+  disguise). The percentile table returns a plain key (`Lake and encounter`, `None`) and a collection
+  table (`LakeContents`, `PoolContents`) holds that key's list, read through `ICollectionSelector`.
+  A selection is for a row with several fields; a row that is only a list is a collection. The `/`
+  encoding goes, and the "nothing" rows are the key `None`, whose collection is empty.
 - Q: One pull request with a commit per model, or a pull request per model? → A: One pull request,
   one commit per model (trap, area, list; traps first because `TrapGenerator` reads its tables
   through the area selector), work paused after each commit for the maintainer's
@@ -158,8 +160,9 @@ at least the baseline.
   rolled with `Dice` once per read, as `AreaPercentileSelector` does today. A row with no
   dimensions reads as 0 by 0.
 - **Empty sections**: Rows with no type (`Contents`: `[Encounter]`), no descriptions, no contents,
-  or no dimensions keep exactly `SectionCount` sections, or `DataHelper` throws. Empty rows in
-  `Lakes` and `Pools` (`<content></content>`, meaning "nothing") must still read.
+  or no dimensions keep exactly `SectionCount` sections, or `DataHelper` throws. The "nothing" rows
+  of `Lakes` and `Pools` are the key `None`, whose collection is empty (an empty collection is a
+  collection with only a name).
 - **List order and repeats**: Contents like `[60/60]` and `[80/90/Pool]` (double caverns) keep their
   order and duplicates.
 - **Trap challenge rating**: Today `Convert.ToInt32` of the lone `Contents.Miscellaneous` entry. A
@@ -187,9 +190,10 @@ at least the baseline.
 - **FR-003**: Trap rows MUST be read through their own selection (name, descriptions, challenge
   rating, search DC, disable device DC), and `TrapGenerator` MUST NOT read a trap's values from an
   area's length, width, or contents.
-- **FR-004**: Lists inside a row (the descriptions and contents of an area or trap, and the entries
-  of `Lakes` and `Pools`) MUST be `|`-joined sections, and `CaveGenerator`'s and
-  `DomainPoolGenerator`'s `Split('/')` MUST be removed.
+- **FR-004**: Lists inside a row with other fields (the descriptions and contents of an area or trap)
+  MUST be `|`-joined sections. A table whose rows are only a list (`Lakes`, `Pools`) MUST return a
+  plain key from the percentile table and keep the list in a collection table, and
+  `CaveGenerator`'s and `DomainPoolGenerator`'s `Split('/')` MUST be removed.
 - **FR-009**: A table's rows MUST NOT reuse a field for another meaning. Each meaning in the table
   above MUST be its own named field of its own selection: dungeon areas (a descriptor and a quantity,
   FR-010), doors, stairs, area contents (feature counts), exits, special area sizes, and caves
@@ -219,7 +223,7 @@ Counts are from `DnDGen.DungeonGen.csproj` and the test projects on `main` at `b
 |---|---|---|---|---|---|
 | 1 | Area string `Type(d/d)[c/c]{LxW}`, scanned by `AreaPercentileSelector` | `AreaDataSelection` (`Type@d\|d@c\|c@L@W`) via `IPercentileDataSelector<T>` | 13 tables, 133 rows | `AreaPercentileSelector`, `IAreaPercentileSelector`, `SelectorsModule`, `DungeonGenerator` and the area generators that call it | `AreaPercentileSelectorTests`, `AreaPercentileTests` and the 13 tables tests, `SelectorModuleTests`, generator unit tests |
 | 2 | Trap as an area: challenge rating in `Contents`, DCs as dimensions | `TrapDataSelection` (`Name@d\|d@CR@SearchDC@DisableDeviceDC`) via `IPercentileDataSelector<T>` | `LowLevelTraps`, `MidLevelTraps`, `HighLevelTraps`, 105 rows | `TrapGenerator` | the three traps tables tests, `TrapGeneratorTests` |
-| 3 | `/`-joined lists split by `CaveGenerator` and `DomainPoolGenerator` | a list section (`\|`) in a selection read through `IPercentileDataSelector<T>` | `Lakes`, `Pools` (5 rows each) | `CaveGenerator`, `DomainPoolGenerator` | `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests` |
+| 3 | `/`-joined lists split by `CaveGenerator` and `DomainPoolGenerator` | a plain key from the percentile table, and a collection table of lists read through `ICollectionSelector` | `Lakes`, `Pools` (5 rows each) | `CaveGenerator`, `DomainPoolGenerator` | `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests` |
 
 | 4 | Dungeon area rows (`Type{LxW}` with `W` a count) | `TypeAndAmountDataSelection` (`Descriptor@Roll`) and a descriptor table of `AreaDataSelection` | `DungeonAreaFromDoor`, `DungeonAreaFromHall` (15 rows), new descriptor table (14 entries) | `DungeonGenerator` | `DungeonAreaFromDoorTests`, `DungeonAreaFromHallTests`, new descriptor tests, `DungeonGeneratorTests` |
 | 5 | Door rows (DCs as length and width; `Special` rows as bonuses) | `DoorDataSelection` | `DoorTypes` (34 rows) | `DoorGenerator` | `DoorTypesTests`, `DoorGeneratorTests` |

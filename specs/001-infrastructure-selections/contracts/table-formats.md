@@ -25,15 +25,16 @@ items. Neither appears anywhere in the data.
 |---|---|
 | `Basic arrow trap(Mechanical/proximity trigger/manual reset/BA +10 ranged, 1d6 arrow damage, crit x3)[1]{20x20}` | `Basic arrow trap@Mechanical\|proximity trigger\|manual reset\|BA +10 ranged, 1d6 arrow damage, crit x3@1@20@20` |
 
-## List rows (`Lakes`, `Pools`)
+## List tables (`Lakes`, `Pools`)
 
-`Contents` (one section)
+The percentile row is a plain key; the collection table (`LakeContents`, `PoolContents`) holds the
+list under that key.
 
-| Old | New |
-|---|---|
-| `Lake/Encounter` | `Lake\|Encounter` |
-| `Enchanted lake leading to different dimension, special temple, or map/Encounter` | `Enchanted lake leading to different dimension, special temple, or map\|Encounter` |
-| (empty) | (empty) |
+| Old row | New row | Collection entries |
+|---|---|---|
+| `Lake/Encounter` | `Lake and encounter` | `Lake`, `Encounter` |
+| `Enchanted lake leading to different dimension, special temple, or map/Encounter` | `Enchanted lake and encounter` | the enchanted-lake text, `Encounter` |
+| (empty) | `None` | none (an empty collection) |
 
 A row with the wrong section count makes `DataHelper` throw `Need N sections, got M`, so a table
 with a malformed row fails every read, and its tables test.

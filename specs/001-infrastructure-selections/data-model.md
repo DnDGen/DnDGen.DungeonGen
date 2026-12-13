@@ -33,14 +33,13 @@ means "unspecified", never a measurement.
 
 Mapped to `Trap` by `TrapGenerator`.
 
-## ContentsDataSelection (`SectionCount` 1)
+## Lake and pool contents (collection tables, no selection)
 
-| Index | Field | Type | Notes |
-|---|---|---|---|
-| 0 | `Contents` | `IEnumerable<string>` | `\|`-joined; an empty row is an empty list |
-
-Read for `Lakes` and `Pools` by `CaveGenerator` and `DomainPoolGenerator`, replacing their
-`Split('/')`.
+A selection with one list section is a collection, so `Lakes` and `Pools` percentile rows are plain
+keys (`None`, `Lake`, `Lake and encounter`, `Enchanted lake`, `Enchanted lake and encounter`;
+`None`, `Pool`, `Encounter`, `Encounter and treasure`, `Magic pool`), and the collection tables
+`LakeContents` and `PoolContents` hold each key's list, in order, read through `ICollectionSelector`
+by `CaveGenerator` and `DomainPoolGenerator`. `None` is an empty collection.
 
 ## DungeonArea rows (TypeAndAmountDataSelection and a descriptor table)
 
@@ -115,4 +114,4 @@ table has one entry per descriptor, an `AreaDataSelection` (R10).
 | `SpecialAreaSizes` | 7 | `SpecialAreaSizeDataSelection` |
 | `Caves` | 8 | `CaveDataSelection` |
 | `LowLevelTraps`, `MidLevelTraps`, `HighLevelTraps` | 105 | `TrapDataSelection` |
-| `Lakes`, `Pools` | 10 | `ContentsDataSelection` |
+| `Lakes`, `Pools` | 10 | plain keys, with `LakeContents` and `PoolContents` (collections) |

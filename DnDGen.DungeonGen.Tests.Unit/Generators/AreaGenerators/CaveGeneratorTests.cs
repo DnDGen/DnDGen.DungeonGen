@@ -2,11 +2,11 @@
 using DnDGen.DungeonGen.Generators.AreaGenerators;
 using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors;
-using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
 using DnDGen.Infrastructure.Factories;
+using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using Moq;
 using NUnit.Framework;
@@ -21,7 +21,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
         private Area selectedCave;
         private Mock<PoolGenerator> mockPoolGenerator;
-        private Mock<IPercentileDataSelector<ContentsDataSelection>> mockLakeSelector;
+        private Mock<IPercentileSelector> mockPercentileSelector;
+        private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private EncounterSpecifications specifications;
@@ -31,10 +32,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
             mockPoolGenerator = new Mock<PoolGenerator>();
-            mockLakeSelector = new Mock<IPercentileDataSelector<ContentsDataSelection>>();
+            mockPercentileSelector = new Mock<IPercentileSelector>();
+            mockCollectionSelector = new Mock<ICollectionSelector>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            caveGenerator = new CaveGenerator(mockAreaPercentileSelector.Object, mockJustInTimeFactory.Object, mockLakeSelector.Object);
+            caveGenerator = new CaveGenerator(mockAreaPercentileSelector.Object, mockJustInTimeFactory.Object, mockPercentileSelector.Object, mockCollectionSelector.Object);
             selectedCave = new Area();
             specifications = new EncounterSpecifications
             {
@@ -47,6 +49,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.Caves)).Returns(selectedCave);
             mockJustInTimeFactory.Setup(f => f.Build<PoolGenerator>()).Returns(mockPoolGenerator.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IEncounterGenerator>()).Returns(mockEncounterGenerator.Object);
+        }
+
+        private void SetUpLake(params string[] contents)
+        {
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Lakes)).Returns("lake key");
+            mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.LakeContents, "lake key")).Returns(contents);
         }
 
         [Test]
@@ -137,7 +145,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 
-            mockLakeSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Lakes)).Returns(new ContentsDataSelection());
+            SetUpLake();
 
             var cave = caveGenerator.Generate(9266, specifications).Single();
             Assert.That(cave, Is.EqualTo(selectedCave));
@@ -149,7 +157,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 
-            mockLakeSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Lakes)).Returns(new ContentsDataSelection { Contents = ["laketown"] });
+            SetUpLake("laketown");
 
             var cave = caveGenerator.Generate(9266, specifications).Single();
             Assert.That(cave, Is.EqualTo(selectedCave));
@@ -161,7 +169,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 
-            mockLakeSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Lakes)).Returns(new ContentsDataSelection { Contents = ["laketown", "Encounter"] });
+            SetUpLake("laketown", "Encounter");
 
             var encounter = new Encounter();
             mockEncounterGenerator.Setup(g => g.Generate(

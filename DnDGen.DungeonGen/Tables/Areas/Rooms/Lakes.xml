@@ -3,7 +3,7 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content></content>
+        <content>None</content>
         <upper>50</upper>
     </percentile>
   <percentile>
@@ -13,17 +13,17 @@
   </percentile>
   <percentile>
     <lower>76</lower>
-    <content>Lake|Encounter</content>
+    <content>Lake and encounter</content>
     <upper>90</upper>
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Enchanted lake leading to different dimension, special temple, or map|Encounter</content>
+    <content>Enchanted lake and encounter</content>
     <upper>99</upper>
   </percentile>
   <percentile>
     <lower>100</lower>
-    <content>Enchanted lake leading to different dimension, special temple, or map</content>
+    <content>Enchanted lake</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

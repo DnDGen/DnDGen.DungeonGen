@@ -9,11 +9,12 @@
 
 Read every structured row through DnDGen.Infrastructure 8's selectors (#42), and give each meaning its
 own named field. Internal selections replace the hand-rolled parsing: `AreaDataSelection` (real
-lengths and widths), `TrapDataSelection`, `ContentsDataSelection` (lists), `DoorDataSelection`,
+lengths and widths), `TrapDataSelection`, `DoorDataSelection`,
 `StairsDataSelection`, `AreaContentsDataSelection`, `ExitDataSelection`,
 `SpecialAreaSizeDataSelection`, and `CaveDataSelection`. The dungeon-area tables read a descriptor
 and a quantity as `TypeAndAmountDataSelection`, with the descriptor keying an `AreaDataSelection`.
-Lists inside a row are `|`-joined sections. Internal only: released as 6.0.1, with one pull request
+Lists inside a row with other fields are `|`-joined sections; a table that is only a list is a key and a
+collection table (`Lakes`, `Pools`). Internal only: released as 6.0.1, with one pull request
 and one commit per model.
 
 ## Technical Context
@@ -39,7 +40,8 @@ character scan to a `string.Split`, on rows of under 200 characters.
 **Constraints**: Coverage never drops (II.2.c (DungeonGen)); no consumer-visible change (spec
 Clarifications, Q: public API)
 
-**Scale/Scope**: 10 models, 21 tables rewritten, 1 table added (the descriptor table), 248 rows
+**Scale/Scope**: 9 models, 21 tables rewritten, 3 tables added (the descriptors, `LakeContents`,
+`PoolContents`), 248 rows
 
 ## Constitution Check
 
@@ -73,7 +75,8 @@ One commit per model, each pausing for the maintainer's review. Commits 1 to 3 a
    only the integration and stress tiers caught.
 3. **Areas**: `AreaDataSelection` for every table that used the area encoding. Done. It mirrors
    today's values, so it still carries the repurposed length and width of commits 5 to 11.
-4. **Lists**: `ContentsDataSelection`, `Lakes` and `Pools`.
+4. **Lists**: `Lakes` and `Pools` return a key, and new collection tables `LakeContents` and
+   `PoolContents` hold the lists (no selection: a selection with only a list is a collection).
 5. **Dungeon areas**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows become `Descriptor@Roll`
    (`IPercentileTypeAndAmountSelector`), with a new descriptor table of `AreaDataSelection`.
 6. **Doors**: `DoorDataSelection`, `DoorTypes`.
@@ -118,7 +121,7 @@ DnDGen.DungeonGen/
 │                        # the other generators are untouched
 ├── IoC/Modules/         # SelectorsModule: Kernel.BindDataSelection<T>() x3
 ├── Selectors/
-│   ├── Selections/      # AreaDataSelection, TrapDataSelection, ContentsDataSelection,
+│   ├── Selections/      # AreaDataSelection, TrapDataSelection,
 │   │                    # DoorDataSelection, StairsDataSelection, AreaContentsDataSelection,
 │   │                    # ExitDataSelection, SpecialAreaSizeDataSelection, CaveDataSelection (new)
 │   └── AreaPercentileSelector.cs   # reads AreaDataSelection; delimiter scanning deleted

@@ -38,6 +38,9 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
+- A selection whose only field is a list is a collection. Where the table is a percentile table, the
+  percentile row returns a plain key and a collection table holds the list; where several fields sit
+  in one row, a selection is right (review of commit 4).
 - Review rules from the traps commit, applied to every phase:
   - Tables-test helpers are `protected` and non-virtual, named `AssertXPercentile` (not
     `XPercentile`), and take lists as arrays, never `/`-joined strings that are split again.
@@ -171,40 +174,43 @@ pass descriptions and contents as arrays (no `/`-joined strings), and the select
 
 ## Phase 4: Lists (commit 4) [US1] [US2] [US3]
 
-**Goal**: `CaveGenerator` and `DomainPoolGenerator` read `ContentsDataSelection`; no `Split('/')`
-remains.
+**Goal**: `Lakes` and `Pools` return a plain key and `LakeContents` and `PoolContents` (collection
+tables) hold the lists; `CaveGenerator` and `DomainPoolGenerator` read them through
+`ICollectionSelector`; no `Split('/')` remains.
 
-**Independent test**: `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests`,
-and the IoC test pass.
+**Independent test**: `LakesTests`, `PoolsTests`, `LakeContentsTests`, `PoolContentsTests`,
+`CaveGeneratorTests`, `DomainPoolGeneratorTests`, and `TableNameConstantsTests` pass.
+
+**Review**: Commit 4 first read the lists through a `ContentsDataSelection` with one list section.
+Review pointed out that was a collection by another name, so a second commit replaced it (R4a). The
+rule is in the conventions above.
 
 ### Tests first
 
-- [X] T027 [P] [US2] Add `ContentsDataSelectionTests` in
-  `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/ContentsDataSelectionTests.cs`: defaults,
-  `SectionCountIsOne`, `Map` both ways, an empty row as an empty list, one item, many items; add
-  an empty shell so they compile; see them fail
-- [X] T028 [P] [US2] Change the lake and pool cases in `CaveGeneratorTests.cs` and
-  `DomainPoolGeneratorTests.cs` (`DnDGen.DungeonGen.Tests.Unit/Generators`) to mock
-  `IPercentileDataSelector<ContentsDataSelection>`, keeping every case (nothing, lake, lake and
-  encounter, encounter and treasure, magic pool); see them fail
-- [X] T029 [P] [US2] Change the expected rows in
-  `Tests.Integration.Tables/Areas/Rooms/LakesTests.cs` and `PoolsTests.cs` to
-  `DataHelper.Parse(new ContentsDataSelection { ... })`; see them fail against the old tables
-- [X] T030 [P] [US2] Add the `IPercentileDataSelector<ContentsDataSelection>` resolution test to
-  `SelectorModuleTests.cs`; see it fail
+- [X] T027 [P] [US2] Add a `CollectionTests` base to `Tests.Integration.Tables` (modelled on
+  EncounterGen's) and `LakeContentsTests` and `PoolContentsTests` in `Areas/Rooms/`: every key the
+  percentile table uses has a collection, no other does, and each collection's entries are as
+  today, in order (including the empty `None`); see them fail
+- [X] T028 [P] [US2] Change `LakesTests.cs` and `PoolsTests.cs` to assert the plain keys; see them
+  fail against the old tables
+- [X] T029 [P] [US2] Change the lake and pool cases in `CaveGeneratorTests.cs` and
+  `DomainPoolGeneratorTests.cs` to mock `IPercentileSelector` (the key) and `ICollectionSelector`
+  (the list), keeping every case (nothing, lake, lake and encounter, encounter and treasure, magic
+  pool); see them fail
+- [X] T030 [P] [US2] Add the `LakeContents` and `PoolContents` cases to `TableNameConstantsTests`; see
+  them fail
 
 ### Implementation
 
-- [X] T031 [US2] Implement `ContentsDataSelection` and its index; T027 passes
-- [X] T032 [US2] Bind it in `SelectorsModule.cs`; T030 passes
-- [X] T033 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/CaveGenerator.cs` and
-  `DnDGen.DungeonGen/Generators/ContentGenerators/DomainPoolGenerator.cs` to read the selection and
-  loop its `Contents`; delete both `Split('/')`; T028 passes
-- [X] T034 [US1] Rewrite `Lakes.xml` and `Pools.xml` under `DnDGen.DungeonGen/Tables/Areas/Rooms`
-  with the script; T029 passes
+- [X] T031 [US2] Add `TableNameConstants.LakeContents` and `PoolContents`
+- [X] T032 [US2] Add `LakeContents.xml` and `PoolContents.xml` under
+  `DnDGen.DungeonGen/Tables/Areas/Rooms` with their `<EmbeddedResource>` entries
+- [X] T033 [US2] Change `CaveGenerator.cs` and `DomainPoolGenerator.cs` to read the key and then its
+  collection; delete both `Split('/')`; T029 passes
+- [X] T034 [US1] Rewrite the keys in `Lakes.xml` and `Pools.xml`; T028 passes
 - [X] T035 [US3] Verify; record the Coverage log row
-- [ ] T036 [US3] Commit and stop: "Read the lake and pool lists through ContentsDataSelection". Wait
-  for the maintainer's review
+- [ ] T036 [US3] Commit and stop: "Read the lake and pool lists from collection tables". Wait for the
+  maintainer's review
 
 ## Phase 5: Dungeon areas (commit 5) [US1] [US2] [US3]
 
@@ -386,7 +392,7 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Areas (commit 3) | 100% (840 of 840) | blocks 100%, 0 not covered | 434 unit, 23 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; only the two list `Split('/')` calls remain |
 
-| Lists (commit 4) | 100% (857 of 857) | blocks 100%, 0 not covered | 454 unit, 24 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
+| Lists (commit 4, redone with collection tables) | 100% (837 of 837) | blocks 100%, 0 not covered | 437 unit, 23 IoC, 577 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

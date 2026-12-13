@@ -44,8 +44,20 @@ decisions, with what was checked on 2026-12-14.
 - **Rationale**: 248 rows by hand invites typos. The script's assertion plus the whole-row tables
   tests (II.2.a) catch any.
 - **Empty rows**: The `Contents` table has one empty row (`<content></content>`), which becomes
-  `@@@0@0`. `Lakes` and `Pools` have empty rows too, which stay empty and read as an empty list
-  (`"".Split('@')` is one empty section, matching `ContentsDataSelection`'s `SectionCount` of 1).
+  `@@@0@0`. The `Lakes` and `Pools` "nothing" rows are the key `None`, whose collection is empty.
+
+## R4a: Lists are collections, not selections (review, 2026-12-14)
+
+- **Decision**: `Lakes` and `Pools` rows are plain keys, and the lists live in collection tables
+  `LakeContents` and `PoolContents`, read through `ICollectionSelector`.
+- **Rationale**: A `ContentsDataSelection` with a single list section was a collection by another name.
+  The tables are percentile tables (the probabilities matter), so they cannot simply become
+  collections; the percentile row returns the key and the collection holds the list, as the
+  descriptor table does in R10. Checked: Infrastructure supports an empty collection (a name with no
+  entries), keeps entry order, and `SelectFrom` throws for an unknown key; the tables test checks
+  the keys are exactly those the percentile table uses.
+- **Alternatives**: Moving the tables to collection tables (loses the probabilities); keeping the
+  list-only selection (reviewed and rejected).
 
 ## R5: Trap values
 

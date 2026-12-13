@@ -1,26 +1,27 @@
 ﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.Infrastructure.Factories;
+using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen.Generators;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class DomainPoolGenerator(IPercentileSelector percentileSelector, IPercentileDataSelector<ContentsDataSelection> poolSelector, JustInTimeFactory justInTimeFactory) : PoolGenerator
+    internal class DomainPoolGenerator(IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, JustInTimeFactory justInTimeFactory) : PoolGenerator
     {
         public Pool Generate(EncounterSpecifications environment)
         {
-            var selectedPool = poolSelector.SelectFrom(Config.Name, TableNameConstants.Pools);
+            var poolKey = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Pools);
+            var selectedPool = collectionSelector.SelectFrom(Config.Name, TableNameConstants.PoolContents, poolKey);
 
-            if (selectedPool.Contents.Any() == false)
+            if (selectedPool.Any() == false)
                 return null;
 
             var pool = new Pool();
 
-            foreach (var section in selectedPool.Contents)
+            foreach (var section in selectedPool)
             {
                 if (section == ContentsTypeConstants.Encounter)
                 {
