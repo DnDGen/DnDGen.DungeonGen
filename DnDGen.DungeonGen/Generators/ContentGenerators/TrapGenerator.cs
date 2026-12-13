@@ -1,43 +1,44 @@
-﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
-using System;
-using System.Linq;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
     internal class TrapGenerator : ITrapGenerator
     {
-        private IAreaPercentileSelector areaPercentileSelector;
+        private readonly IPercentileDataSelector<TrapDataSelection> trapSelector;
 
-        public TrapGenerator(IAreaPercentileSelector areaPercentileSelector)
+        public TrapGenerator(IPercentileDataSelector<TrapDataSelection> trapSelector)
         {
-            this.areaPercentileSelector = areaPercentileSelector;
+            this.trapSelector = trapSelector;
         }
 
         public Trap Generate(int partyLevel)
         {
             var selectedTrap = SelectTrap(partyLevel);
 
-            var trap = new Trap();
-            trap.Name = selectedTrap.Type;
-            trap.Descriptions = selectedTrap.Descriptions;
-            trap.SearchDC = selectedTrap.Length;
-            trap.DisableDeviceDC = selectedTrap.Width;
-            trap.ChallengeRating = Convert.ToInt32(selectedTrap.Contents.Miscellaneous.Single());
+            var trap = new Trap
+            {
+                Name = selectedTrap.Name,
+                Descriptions = selectedTrap.Descriptions,
+                SearchDC = selectedTrap.SearchDC,
+                DisableDeviceDC = selectedTrap.DisableDeviceDC,
+                ChallengeRating = selectedTrap.ChallengeRating,
+            };
 
             return trap;
         }
 
-        private Area SelectTrap(int partyLevel)
+        private TrapDataSelection SelectTrap(int partyLevel)
         {
             if (partyLevel <= 6)
-                return areaPercentileSelector.SelectFrom(TableNameConstants.LowLevelTraps);
+                return trapSelector.SelectFrom(Config.Name, TableNameConstants.LowLevelTraps);
 
             if (partyLevel <= 12)
-                return areaPercentileSelector.SelectFrom(TableNameConstants.MidLevelTraps);
+                return trapSelector.SelectFrom(Config.Name, TableNameConstants.MidLevelTraps);
 
-            return areaPercentileSelector.SelectFrom(TableNameConstants.HighLevelTraps);
+            return trapSelector.SelectFrom(Config.Name, TableNameConstants.HighLevelTraps);
         }
     }
 }

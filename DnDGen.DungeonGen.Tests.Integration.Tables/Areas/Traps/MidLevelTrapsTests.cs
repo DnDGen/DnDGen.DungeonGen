@@ -4,7 +4,7 @@ using NUnit.Framework;
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
 {
     [TestFixture]
-    public class MidLevelTrapsTests : AreaPercentileTests
+    public class MidLevelTrapsTests : TrapPercentileTests
     {
         protected override string tableName
         {
@@ -60,7 +60,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
             var description = string.Join("/", descriptions);
-            base.AreaPercentile(lower, upper, name, description, challengeRating.ToString(), searchDC, disableDeviceDC);
+            base.TrapPercentile(lower, upper, name, description, challengeRating, searchDC, disableDeviceDC);
         }
     }
 }

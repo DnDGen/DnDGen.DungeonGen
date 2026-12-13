@@ -1,4 +1,6 @@
 ﻿using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
@@ -10,6 +12,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         public void AreaPercentileSelectorIsNotASingleton()
         {
             AssertInstanceOf<IAreaPercentileSelector, AreaPercentileSelector>();
+        }
+
+        [Test]
+        public void TrapDataSelectorIsNotASingleton()
+        {
+            AssertInstanceOf<IPercentileDataSelector<TrapDataSelection>>();
         }
     }
 }

@@ -50,7 +50,8 @@ DungeonGen parses three kinds of row by hand today:
   row is one `|`-joined section, as in CharacterGen and EncounterGen, and the `/` encoding goes.
   Empty "nothing" rows still read, as an empty list.
 - Q: One pull request with a commit per model, or a pull request per model? → A: One pull request,
-  one commit per model (area, trap, list), work paused after each commit for the maintainer's
+  one commit per model (trap, area, list; traps first because `TrapGenerator` reads its tables
+  through the area selector), work paused after each commit for the maintainer's
   review, one release, 6.0.1 (confirmed 2026-12-14).
 
 ### Background to the questions

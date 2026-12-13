@@ -60,11 +60,54 @@ protected member with constants' values (136 lines on `main`).
 - [X] T005 Write the public-surface snapshot: a throwaway script in the scratchpad that lists every
   exported type and public member of the built `DnDGen.DungeonGen.dll` into
   `public-surface-before.txt` in the scratchpad (compared in T040)
-- [ ] T006 [US3] Commit and stop: "Record the coverage and stress baseline" (`tasks.md` only). Wait
+- [X] T006 [US3] Commit and stop: "Record the coverage and stress baseline" (`tasks.md` only). Wait
   for the maintainer's review. If T003 found random-only lines, the maintainer decides whether
   unit cases for them come before Phase 2
 
-## Phase 2: Areas (commit 2) [US1] [US2] [US3]
+## Phase 2: Traps (commit 2) [US1] [US2] [US3]
+
+**Order**: Traps come before areas. `TrapGenerator` read its tables through `IAreaPercentileSelector`,
+so converting the area selector first made it reject the still-old trap rows (`Need 5 sections,
+got 1`). Only the integration and stress tiers saw it: the unit tests mock the selector and the
+tables tests do not call it. With traps first, each commit is green on its own.
+
+**Goal**: `TrapGenerator` reads `IPercentileDataSelector<TrapDataSelection>`; a trap's challenge
+rating and DCs are no longer read from an area's contents and dimensions.
+
+**Independent test**: The three trap tables tests, `TrapGeneratorTests`, and the IoC test pass.
+
+### Tests first
+
+- [X] T007 [P] [US2] Add `TrapDataSelectionTests` in
+  `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/TrapDataSelectionTests.cs`: defaults,
+  `SectionCountIsFive`, `Map` both ways, no descriptions, one and many descriptions,
+  integer parsing of the challenge rating and both DCs; add an empty `TrapDataSelection` shell so
+  they compile; see them fail
+- [X] T008 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/ContentGenerators/TrapGeneratorTests.cs`
+  to mock `IPercentileDataSelector<TrapDataSelection>` (low level at 6 and below, mid at 7 to 12,
+  high above 12, with the boundaries 6, 7, 12, 13); see them fail
+- [X] T009 [P] [US2] Add a `TrapPercentile` helper to
+  `DnDGen.DungeonGen.Tests.Integration.Tables` (next to `AreaPercentileTests`) building the
+  expected row with `DataHelper.Parse(new TrapDataSelection { ... })`, and switch
+  `Areas/Traps/LowLevelTrapsTests.cs`, `MidLevelTrapsTests.cs`, and `HighLevelTrapsTests.cs` to it
+  (same values); see them fail against the old tables
+- [X] T010 [P] [US2] Add the `IPercentileDataSelector<TrapDataSelection>` resolution test to
+  `SelectorModuleTests.cs`; see it fail
+
+### Implementation
+
+- [X] T011 [US2] Implement `TrapDataSelection` and its indices; T007 passes
+- [X] T012 [US2] Bind it in `SelectorsModule.cs`; T010 passes
+- [X] T013 [US2] Change `DnDGen.DungeonGen/Generators/ContentGenerators/TrapGenerator.cs` to take
+  `IPercentileDataSelector<TrapDataSelection>` and map it to `Trap`; delete the
+  `Contents.Miscellaneous.Single()` and the length and width reuse; T008 passes
+- [X] T014 [US1] Rewrite the three trap tables under `DnDGen.DungeonGen/Tables/Areas/Traps` with the
+  script; T009 passes
+- [X] T015 [US3] Verify; record the Coverage log row
+- [ ] T016 [US3] Commit and stop: "Read trap rows through TrapDataSelection". Wait for the
+  maintainer's review
+
+## Phase 3: Areas (commit 3) [US1] [US2] [US3]
 
 **Goal**: `AreaPercentileSelector` reads `IPercentileDataSelector<AreaDataSelection>`; no
 delimiter scanning remains; the 13 area tables hold `Type@d|d@c|c@L@W` rows.
@@ -74,80 +117,42 @@ and the integration and stress tiers are unchanged and green.
 
 ### Tests first (must fail for the expected reason)
 
-- [ ] T007 [P] [US2] Add `AreaDataSelectionTests` in
+- [ ] T017 [P] [US2] Add `AreaDataSelectionTests` in
   `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/AreaDataSelectionTests.cs`: defaults
   (`Type` empty, lists empty, dimensions `"0"`), `SectionCountIsFive`, `Map` both ways, empty
   descriptions and contents, a list of one and of many, a roll dimension
   (`1d12*5+250`). Create `DataIndexConstants.cs` and an empty `AreaDataSelection` shell so the tests
   compile; see them fail
-- [ ] T008 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Selectors/AreaPercentileSelectorTests.cs`
+- [ ] T018 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Selectors/AreaPercentileSelectorTests.cs`
   to mock `IPercentileDataSelector<AreaDataSelection>` and `Dice`, keeping every case it has today
   (type only, descriptions, contents, length, width, length only, width only, no dimensions, roll
   expressions, many descriptions and contents); see them fail
-- [ ] T009 [P] [US2] Change the `AreaPercentile(...)` overloads in
+- [ ] T019 [P] [US2] Change the `AreaPercentile(...)` overloads in
   `DnDGen.DungeonGen.Tests.Integration.Tables/AreaPercentileTests.cs` to build the expected row
   with `DataHelper.Parse(new AreaDataSelection { ... })` (splitting the `/` description and
   contents arguments into lists, dimensions as strings), so the 13 area tables tests need no
   edit; see them fail against the old tables
-- [ ] T010 [P] [US2] Add to `DnDGen.DungeonGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
+- [ ] T020 [P] [US2] Add to `DnDGen.DungeonGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
   a test that `IPercentileDataSelector<AreaDataSelection>` resolves; see it fail
 
 ### Implementation
 
-- [ ] T011 [US2] Implement `AreaDataSelection` in
+- [ ] T021 [US2] Implement `AreaDataSelection` in
   `DnDGen.DungeonGen/Selectors/Selections/AreaDataSelection.cs` and its indices in
-  `DnDGen.DungeonGen/Tables/DataIndexConstants.cs` (data-model.md); T007 passes
-- [ ] T012 [US2] Bind it in `DnDGen.DungeonGen/IoC/Modules/SelectorsModule.cs` with
-  `Kernel.BindDataSelection<AreaDataSelection>()`; T010 passes
-- [ ] T013 [US2] Rewrite `DnDGen.DungeonGen/Selectors/AreaPercentileSelector.cs` to take
+  `DnDGen.DungeonGen/Tables/DataIndexConstants.cs` (data-model.md); T017 passes
+- [ ] T022 [US2] Bind it in `DnDGen.DungeonGen/IoC/Modules/SelectorsModule.cs` with
+  `Kernel.BindDataSelection<AreaDataSelection>()`; T020 passes
+- [ ] T023 [US2] Rewrite `DnDGen.DungeonGen/Selectors/AreaPercentileSelector.cs` to take
   `IPercentileDataSelector<AreaDataSelection>` and `Dice`, map the selection to `Area`, and roll
-  length and width once per read; delete every `IndexOf`, `Substring`, and `Split`; T008 passes
-- [ ] T014 [US1] Write the throwaway conversion script and rewrite the 13 tables under
+  length and width once per read; delete every `IndexOf`, `Substring`, and `Split`; T018 passes
+- [ ] T024 [US1] Write the throwaway conversion script and rewrite the 13 tables under
   `DnDGen.DungeonGen/Tables/Areas` (`Caves`, `Chambers`, `DoorTypes`, `Halls`, `Rooms`, `SpecialHall`,
   `Stairs`, `Contents`, `SpecialAreaSizes`, `DungeonAreaFromDoor`, `DungeonAreaFromHall`,
   `ChamberExits`, `RoomExits`) to the area grammar, including the empty `Contents` row as `@@@0@0`;
-  T009 passes
-- [ ] T015 [US3] Verify; record the Coverage log row
-
-- [ ] T016 [US3] Commit and stop: "Read area rows through AreaDataSelection". Wait for the
-  maintainer's review
-
-## Phase 3: Traps (commit 3) [US1] [US2] [US3]
-
-**Goal**: `TrapGenerator` reads `IPercentileDataSelector<TrapDataSelection>`; a trap's challenge
-rating and DCs are no longer read from an area's contents and dimensions.
-
-**Independent test**: The three trap tables tests, `TrapGeneratorTests`, and the IoC test pass.
-
-### Tests first
-
-- [ ] T017 [P] [US2] Add `TrapDataSelectionTests` in
-  `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/TrapDataSelectionTests.cs`: defaults,
-  `SectionCountIsFive`, `Map` both ways, no descriptions, one and many descriptions,
-  integer parsing of the challenge rating and both DCs; add an empty `TrapDataSelection` shell so
-  they compile; see them fail
-- [ ] T018 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/ContentGenerators/TrapGeneratorTests.cs`
-  to mock `IPercentileDataSelector<TrapDataSelection>` (low level at 6 and below, mid at 7 to 12,
-  high above 12, with the boundaries 6, 7, 12, 13); see them fail
-- [ ] T019 [P] [US2] Add a `TrapPercentile` helper to
-  `DnDGen.DungeonGen.Tests.Integration.Tables` (next to `AreaPercentileTests`) building the
-  expected row with `DataHelper.Parse(new TrapDataSelection { ... })`, and switch
-  `Areas/Traps/LowLevelTrapsTests.cs`, `MidLevelTrapsTests.cs`, and `HighLevelTrapsTests.cs` to it
-  (same values); see them fail against the old tables
-- [ ] T020 [P] [US2] Add the `IPercentileDataSelector<TrapDataSelection>` resolution test to
-  `SelectorModuleTests.cs`; see it fail
-
-### Implementation
-
-- [ ] T021 [US2] Implement `TrapDataSelection` and its indices; T017 passes
-- [ ] T022 [US2] Bind it in `SelectorsModule.cs`; T020 passes
-- [ ] T023 [US2] Change `DnDGen.DungeonGen/Generators/ContentGenerators/TrapGenerator.cs` to take
-  `IPercentileDataSelector<TrapDataSelection>` and map it to `Trap`; delete the
-  `Contents.Miscellaneous.Single()` and the length and width reuse; T018 passes
-- [ ] T024 [US1] Rewrite the three trap tables under `DnDGen.DungeonGen/Tables/Areas/Traps` with the
-  script; T019 passes
+  T019 passes
 - [ ] T025 [US3] Verify; record the Coverage log row
-- [ ] T026 [US3] Commit and stop: "Read trap rows through TrapDataSelection". Wait for the
+
+- [ ] T026 [US3] Commit and stop: "Read area rows through AreaDataSelection". Wait for the
   maintainer's review
 
 ## Phase 4: Lists (commit 4) [US1] [US2] [US3]
@@ -213,14 +218,17 @@ and the IoC test pass.
 
 ## Implementation Strategy
 
-Phase 2 is the MVP: it removes the biggest hand-rolled parser (US2) and proves the pattern on 133
-rows. Phases 3 and 4 repeat it on smaller models. Stop after each commit for review (FR-007).
+Phase 3 (areas) removes the biggest hand-rolled parser (US2) and is the heart of the change; Phase 2
+(traps) goes first only because `TrapGenerator` depends on the area selector. Phase 4 repeats the
+pattern on the smallest model. Stop after each commit for review (FR-007).
 
 ## Coverage log
 
 | Commit | Lines | Branches | Notes |
 |---|---|---|---|
 | Baseline (`main`, `ba5e3ea`) | 100% (821 of 821) | no branch data in the Cobertura report; blocks 100% (1,193 of 1,193) | The CI report (`dotnet-coverage merge`, Cobertura) carries no branch rates, so "branch" is held by block coverage, which is 100%. Both must stay 100% |
+
+| Traps (commit 2) | 100% (858 of 858) | blocks 100%, 0 not covered | 374 unit, 22 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical to the baseline snapshot |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

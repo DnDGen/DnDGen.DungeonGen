@@ -66,10 +66,15 @@ One commit per model, each pausing for the maintainer's review, in this order:
 
 1. **Baseline**: record merged line and branch coverage and the stress run time on `main` before
    any change (in `tasks.md`, no code).
-2. **Areas**: `AreaDataSelection`, `AreaPercentileSelector` reads it and rolls the dimensions, 13
-   tables rewritten, `AreaPercentileTests` builds expected rows with `DataHelper.Parse`.
-3. **Traps**: `TrapDataSelection`, `TrapGenerator` reads it, 3 tables rewritten, a trap helper in
+2. **Traps**: `TrapDataSelection`, `TrapGenerator` reads it, 3 tables rewritten, a trap helper in
    the tables tests.
+3. **Areas**: `AreaDataSelection`, `AreaPercentileSelector` reads it and rolls the dimensions, 13
+   tables rewritten, `AreaPercentileTests` builds expected rows with `DataHelper.Parse`.
+
+   Traps go first because `TrapGenerator` reads its tables through `IAreaPercentileSelector`.
+   Converting the area selector first made it reject the still-old trap rows, which only the
+   integration and stress tiers caught (the unit tests mock the selector; the tables tests do not
+   call it). With traps first, each commit is green on its own.
 4. **Lists**: `ContentsDataSelection`, `CaveGenerator` and `DomainPoolGenerator` read it, `Lakes`
    and `Pools` rewritten.
 5. **Release**: `<Version>` 6.0.1, `<PackageReleaseNotes>`, final coverage and stress time, the PR
