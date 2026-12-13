@@ -2,6 +2,11 @@
 {
     internal static class DataIndexConstants
     {
+        internal static class ContentsData
+        {
+            public const int Contents = 0;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

@@ -179,30 +179,30 @@ and the IoC test pass.
 
 ### Tests first
 
-- [ ] T027 [P] [US2] Add `ContentsDataSelectionTests` in
+- [X] T027 [P] [US2] Add `ContentsDataSelectionTests` in
   `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/ContentsDataSelectionTests.cs`: defaults,
   `SectionCountIsOne`, `Map` both ways, an empty row as an empty list, one item, many items; add
   an empty shell so they compile; see them fail
-- [ ] T028 [P] [US2] Change the lake and pool cases in `CaveGeneratorTests.cs` and
+- [X] T028 [P] [US2] Change the lake and pool cases in `CaveGeneratorTests.cs` and
   `DomainPoolGeneratorTests.cs` (`DnDGen.DungeonGen.Tests.Unit/Generators`) to mock
   `IPercentileDataSelector<ContentsDataSelection>`, keeping every case (nothing, lake, lake and
   encounter, encounter and treasure, magic pool); see them fail
-- [ ] T029 [P] [US2] Change the expected rows in
+- [X] T029 [P] [US2] Change the expected rows in
   `Tests.Integration.Tables/Areas/Rooms/LakesTests.cs` and `PoolsTests.cs` to
   `DataHelper.Parse(new ContentsDataSelection { ... })`; see them fail against the old tables
-- [ ] T030 [P] [US2] Add the `IPercentileDataSelector<ContentsDataSelection>` resolution test to
+- [X] T030 [P] [US2] Add the `IPercentileDataSelector<ContentsDataSelection>` resolution test to
   `SelectorModuleTests.cs`; see it fail
 
 ### Implementation
 
-- [ ] T031 [US2] Implement `ContentsDataSelection` and its index; T027 passes
-- [ ] T032 [US2] Bind it in `SelectorsModule.cs`; T030 passes
-- [ ] T033 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/CaveGenerator.cs` and
+- [X] T031 [US2] Implement `ContentsDataSelection` and its index; T027 passes
+- [X] T032 [US2] Bind it in `SelectorsModule.cs`; T030 passes
+- [X] T033 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/CaveGenerator.cs` and
   `DnDGen.DungeonGen/Generators/ContentGenerators/DomainPoolGenerator.cs` to read the selection and
   loop its `Contents`; delete both `Split('/')`; T028 passes
-- [ ] T034 [US1] Rewrite `Lakes.xml` and `Pools.xml` under `DnDGen.DungeonGen/Tables/Areas/Rooms`
+- [X] T034 [US1] Rewrite `Lakes.xml` and `Pools.xml` under `DnDGen.DungeonGen/Tables/Areas/Rooms`
   with the script; T029 passes
-- [ ] T035 [US3] Verify; record the Coverage log row
+- [X] T035 [US3] Verify; record the Coverage log row
 - [ ] T036 [US3] Commit and stop: "Read the lake and pool lists through ContentsDataSelection". Wait
   for the maintainer's review
 
@@ -385,6 +385,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Traps (commit 2) | 100% (858 of 858) | blocks 100%, 0 not covered | 374 unit, 22 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical to the baseline snapshot |
 
 | Areas (commit 3) | 100% (840 of 840) | blocks 100%, 0 not covered | 434 unit, 23 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; only the two list `Split('/')` calls remain |
+
+| Lists (commit 4) | 100% (857 of 857) | blocks 100%, 0 not covered | 454 unit, 24 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

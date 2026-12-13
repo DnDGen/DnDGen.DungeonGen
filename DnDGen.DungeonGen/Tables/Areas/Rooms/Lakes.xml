@@ -13,12 +13,12 @@
   </percentile>
   <percentile>
     <lower>76</lower>
-    <content>Lake/Encounter</content>
+    <content>Lake|Encounter</content>
     <upper>90</upper>
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Enchanted lake leading to different dimension, special temple, or map/Encounter</content>
+    <content>Enchanted lake leading to different dimension, special temple, or map|Encounter</content>
     <upper>99</upper>
   </percentile>
   <percentile>

@@ -1,6 +1,7 @@
 ﻿using DnDGen.DungeonGen.Generators;
 using DnDGen.DungeonGen.Generators.ContentGenerators;
 using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
@@ -20,7 +21,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
         private Mock<ITreasureGenerator> mockTreasureGenerator;
-        private string selectedPool;
+        private Mock<IPercentileDataSelector<ContentsDataSelection>> mockPoolSelector;
+        private ContentsDataSelection selectedPool;
         private Encounter encounter;
         private Treasure treasure;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
@@ -30,13 +32,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         public void Setup()
         {
             mockPercentileSelector = new Mock<IPercentileSelector>();
+            mockPoolSelector = new Mock<IPercentileDataSelector<ContentsDataSelection>>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            poolGenerator = new DomainPoolGenerator(mockPercentileSelector.Object, mockJustInTimeFactory.Object);
+            poolGenerator = new DomainPoolGenerator(mockPercentileSelector.Object, mockPoolSelector.Object, mockJustInTimeFactory.Object);
 
             specifications = new EncounterSpecifications();
-            selectedPool = string.Empty;
+            selectedPool = new ContentsDataSelection();
             encounter = new Encounter();
             treasure = new Treasure();
 
@@ -47,7 +50,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
 
             mockJustInTimeFactory.Setup(f => f.Build<IEncounterGenerator>()).Returns(mockEncounterGenerator.Object);
             mockJustInTimeFactory.Setup(f => f.Build<ITreasureGenerator>()).Returns(mockTreasureGenerator.Object);
-            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Pools)).Returns(() => selectedPool);
+            mockPoolSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Pools)).Returns(() => selectedPool);
             mockEncounterGenerator.Setup(g => g.Generate(
                 It.Is<EncounterSpecifications>(s =>
                    s.AllowAquatic
@@ -69,7 +72,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GeneratePool()
         {
-            selectedPool = "swimming pool";
+            selectedPool.Contents = ["swimming pool"];
 
             var pool = poolGenerator.Generate(specifications);
             Assert.That(pool, Is.Not.Null);
@@ -81,7 +84,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GeneratePoolWithEncounter()
         {
-            selectedPool = ContentsTypeConstants.Encounter;
+            selectedPool.Contents = [ContentsTypeConstants.Encounter];
 
             var pool = poolGenerator.Generate(specifications);
             Assert.That(pool, Is.Not.Null);
@@ -93,7 +96,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GeneratePoolWithTreasureAndEncounter()
         {
-            selectedPool = ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure;
+            selectedPool.Contents = [ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure];
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureContainers)).Returns("fannypack");
 
             var pool = poolGenerator.Generate(specifications);
@@ -107,7 +110,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GenerateMagicPool()
         {
-            selectedPool = ContentsConstants.MagicPool;
+            selectedPool.Contents = [ContentsConstants.MagicPool];
 
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.MagicPoolPowers)).Returns("grant wishes");
 
@@ -121,7 +124,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GenerateMagicPoolWithAlignment()
         {
-            selectedPool = ContentsConstants.MagicPool;
+            selectedPool.Contents = [ContentsConstants.MagicPool];
 
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.MagicPoolPowers)).Returns(ContentsConstants.LikesAlignment);
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.MagicPoolAlignments)).Returns("buttheady");
@@ -136,7 +139,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void GenerateMagicTeleportingPool()
         {
-            selectedPool = ContentsConstants.MagicPool;
+            selectedPool.Contents = [ContentsConstants.MagicPool];
 
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.MagicPoolPowers)).Returns(ContentsConstants.TeleportationPool);
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.MagicPoolTeleportationDestinations)).Returns("to your mom's house");

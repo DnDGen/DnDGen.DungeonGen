@@ -1,5 +1,6 @@
 ﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.Infrastructure.Factories;
@@ -10,7 +11,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class CaveGenerator(IAreaPercentileSelector areaPercentileSelector, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector) : AreaGenerator
+    internal class CaveGenerator(IAreaPercentileSelector areaPercentileSelector, JustInTimeFactory justInTimeFactory, IPercentileDataSelector<ContentsDataSelection> lakeSelector) : AreaGenerator
     {
         public string AreaType => AreaTypeConstants.Cave;
 
@@ -49,13 +50,11 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 
                 if (cave.Contents.Miscellaneous.Contains(ContentsTypeConstants.Lake))
                 {
-                    var lake = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Lakes);
-                    var sections = lake.Split('/');
+                    var lake = lakeSelector.SelectFrom(Config.Name, TableNameConstants.Lakes);
 
-                    foreach (var section in sections)
+                    foreach (var section in lake.Contents)
                     {
-                        if (string.IsNullOrEmpty(section) == false)
-                            cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([section]);
+                        cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([section]);
 
                         if (section == ContentsTypeConstants.Encounter)
                         {
