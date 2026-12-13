@@ -34,15 +34,18 @@ DungeonGen parses three kinds of row by hand today:
 
 ## Clarifications
 
-### Session 2026-12-14 (proposed, to be confirmed with `/speckit-clarify`)
+### Session 2026-12-14
+
+Still proposed, confirmed one at a time with `/speckit-clarify`: Q1, Q3, Q4 below.
 
 - Q1: Public API? → A: Unchanged. `Area`, `Trap`, `Contents`, and every `*Constants` class keep
   their members and values. The tables are undocumented embedded resources and the selectors are
   `internal`, so the change is invisible to a consumer. A PATCH release (6.0.1) per the DnDGen
   constitution ("internal changes").
-- Q2: Traps? → A: A trap row becomes its own selection (name, descriptions, challenge rating,
-  search DC, disable device DC) instead of riding in the area encoding. Same values, same table
-  names, no public change.
+- Q: Should a trap row become its own selection instead of staying in the area format? → A: Yes
+  (confirmed 2026-12-14). A trap row is `Name@descriptions@CR@SearchDC@DisableDeviceDC`, in its own
+  selection. Same values, same table names, no public change. All 105 trap rows have whole-number
+  DCs, so nothing is rolled.
 - Q3: Lists? → A: A list inside a row is one `|`-joined section, as in CharacterGen and
   EncounterGen. The `/` encoding goes.
 - Q4: Delivery? → A: One pull request, one commit per model (area, trap, list), with work paused
@@ -129,8 +132,8 @@ at least the baseline.
   order and duplicates.
 - **Trap challenge rating**: Today `Convert.ToInt32` of the lone `Contents.Miscellaneous` entry. A
   trap's challenge rating, search DC, and disable device DC stay integers in the generated `Trap`.
-  The DCs are rolled today (`SearchDC = selectedTrap.Length`), so they stay rolls where a row says
-  so, and are rolled once per read.
+  All 105 rows have whole-number DCs (`{20x20}`), so the DCs are plain integers in the selection and
+  nothing is rolled.
 - **Placeholders and rolls inside plain rows**: `ALIGNMENT`, `DESTINATION`, and dice expressions
   in `MagicPoolPowers` and `AdditionalGalleryStairs` are replaced by the generators after the
   read. They stay as they are.
