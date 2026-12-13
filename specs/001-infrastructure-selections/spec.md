@@ -36,7 +36,7 @@ DungeonGen parses three kinds of row by hand today:
 
 ### Session 2026-12-14
 
-Still proposed, confirmed one at a time with `/speckit-clarify`: Q1, Q3, Q4 below.
+Still proposed, confirmed one at a time with `/speckit-clarify`: Q1 and Q4 below.
 
 - Q1: Public API? → A: Unchanged. `Area`, `Trap`, `Contents`, and every `*Constants` class keep
   their members and values. The tables are undocumented embedded resources and the selectors are
@@ -46,8 +46,10 @@ Still proposed, confirmed one at a time with `/speckit-clarify`: Q1, Q3, Q4 belo
   (confirmed 2026-12-14). A trap row is `Name@descriptions@CR@SearchDC@DisableDeviceDC`, in its own
   selection. Same values, same table names, no public change. All 105 trap rows have whole-number
   DCs, so nothing is rolled.
-- Q3: Lists? → A: A list inside a row is one `|`-joined section, as in CharacterGen and
-  EncounterGen. The `/` encoding goes.
+- Q: Should `Lakes` and `Pools` become rows read through a selection with a `|`-separated list, or
+  stay plain `/` strings? → A: Selection with a `|` list (confirmed 2026-12-14). A list inside any
+  row is one `|`-joined section, as in CharacterGen and EncounterGen, and the `/` encoding goes.
+  Empty "nothing" rows still read, as an empty list.
 - Q4: Delivery? → A: One pull request, one commit per model (area, trap, list), with work paused
   after each commit for the maintainer's review, as in EncounterGen.
 
