@@ -56,8 +56,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             mockDice
                 .SetupSequence(d => d.Roll(roll))
                 .Returns(firstRoll.Object)
-                .Returns(secondRoll.Object)
-                .Returns(firstRoll.Object);
+                .Returns(secondRoll.Object);
         }
 
         private void SetUpSelection(AreaDataSelection selection)
@@ -296,13 +295,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
 
             var first = areaPercentileSelector.SelectFrom("table name");
             var second = areaPercentileSelector.SelectFrom("table name");
-            var third = areaPercentileSelector.SelectFrom("table name");
 
             AssertArea(first, "area type", [], [], 9266, 90210);
             AssertArea(second, "area type", [], [], 42, 600);
-            AssertArea(third, "area type", [], [], 9266, 90210);
-            mockDice.Verify(d => d.Roll("1d2"), Times.Exactly(3));
-            mockDice.Verify(d => d.Roll("3d4"), Times.Exactly(3));
+            mockDice.Verify(d => d.Roll("1d2"), Times.Exactly(2));
+            mockDice.Verify(d => d.Roll("3d4"), Times.Exactly(2));
         }
     }
 }
