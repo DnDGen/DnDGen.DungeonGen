@@ -53,8 +53,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(98, 100, "Wail of the banshee trap", 10, 34, 34, "Magic device", "proximity trigger, alarm spell", "automatic reset", "spell effect: wail of the banshee, 17th-level wizard, DC 23 Fortitude save negates", "multiple targets: up to 17 creatures")]
         public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
-            var description = string.Join("/", descriptions);
-            base.TrapPercentile(lower, upper, name, description, challengeRating, searchDC, disableDeviceDC);
+            AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }
     }
 }

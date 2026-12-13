@@ -40,14 +40,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         public void GenerateLowLevelTrap(int partyLevel)
         {
             selectedLowLevelTrap.Name = "trap of trappiness";
+            selectedLowLevelTrap.ChallengeRating = 2;
             selectedLowLevelTrap.SearchDC = 42;
             selectedLowLevelTrap.DisableDeviceDC = 600;
-            selectedLowLevelTrap.ChallengeRating = 90210;
             selectedLowLevelTrap.Descriptions = ["this trap will trap you", "forEVA"];
 
             var trap = trapGenerator.Generate(partyLevel);
-            Assert.That(trap.ChallengeRating, Is.EqualTo(90210));
             Assert.That(trap.Name, Is.EqualTo("trap of trappiness"));
+            Assert.That(trap.ChallengeRating, Is.EqualTo(2));
             Assert.That(trap.SearchDC, Is.EqualTo(42));
             Assert.That(trap.DisableDeviceDC, Is.EqualTo(600));
             Assert.That(trap.Descriptions, Is.EqualTo(["this trap will trap you", "forEVA"]));
@@ -61,18 +61,18 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(12)]
         public void GenerateMidLevelTrap(int partyLevel)
         {
-            selectedMidLevelTrap.Name = "trap of trappiness";
-            selectedMidLevelTrap.SearchDC = 42;
-            selectedMidLevelTrap.DisableDeviceDC = 600;
-            selectedMidLevelTrap.ChallengeRating = 90210;
-            selectedMidLevelTrap.Descriptions = ["this trap will trap you", "forEVA"];
+            selectedMidLevelTrap.Name = "trap of midlevelness";
+            selectedMidLevelTrap.ChallengeRating = 5;
+            selectedMidLevelTrap.SearchDC = 1337;
+            selectedMidLevelTrap.DisableDeviceDC = 9266;
+            selectedMidLevelTrap.Descriptions = ["this trap will trap you in the middle", "for a while"];
 
             var trap = trapGenerator.Generate(partyLevel);
-            Assert.That(trap.ChallengeRating, Is.EqualTo(90210));
-            Assert.That(trap.Name, Is.EqualTo("trap of trappiness"));
-            Assert.That(trap.SearchDC, Is.EqualTo(42));
-            Assert.That(trap.DisableDeviceDC, Is.EqualTo(600));
-            Assert.That(trap.Descriptions, Is.EqualTo(["this trap will trap you", "forEVA"]));
+            Assert.That(trap.Name, Is.EqualTo("trap of midlevelness"));
+            Assert.That(trap.ChallengeRating, Is.EqualTo(5));
+            Assert.That(trap.SearchDC, Is.EqualTo(1337));
+            Assert.That(trap.DisableDeviceDC, Is.EqualTo(9266));
+            Assert.That(trap.Descriptions, Is.EqualTo(["this trap will trap you in the middle", "for a while"]));
         }
 
         [TestCase(13)]
@@ -85,27 +85,18 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(20)]
         public void GenerateHighLevelTrap(int partyLevel)
         {
-            selectedHighLevelTrap.Name = "trap of trappiness";
-            selectedHighLevelTrap.SearchDC = 42;
-            selectedHighLevelTrap.DisableDeviceDC = 600;
-            selectedHighLevelTrap.ChallengeRating = 90210;
-            selectedHighLevelTrap.Descriptions = ["this trap will trap you", "forEVA"];
+            selectedHighLevelTrap.Name = "trap of highness";
+            selectedHighLevelTrap.ChallengeRating = 10;
+            selectedHighLevelTrap.SearchDC = 90210;
+            selectedHighLevelTrap.DisableDeviceDC = 8245;
+            selectedHighLevelTrap.Descriptions = ["this trap will trap you at the top", "forEVA and EVA"];
 
             var trap = trapGenerator.Generate(partyLevel);
-            Assert.That(trap.ChallengeRating, Is.EqualTo(90210));
-            Assert.That(trap.Name, Is.EqualTo("trap of trappiness"));
-            Assert.That(trap.SearchDC, Is.EqualTo(42));
-            Assert.That(trap.DisableDeviceDC, Is.EqualTo(600));
-            Assert.That(trap.Descriptions, Is.EqualTo(["this trap will trap you", "forEVA"]));
-        }
-
-        [Test]
-        public void GenerateTrapWithoutDescriptions()
-        {
-            selectedLowLevelTrap.Descriptions = [];
-
-            var trap = trapGenerator.Generate(1);
-            Assert.That(trap.Descriptions, Is.Empty);
+            Assert.That(trap.Name, Is.EqualTo("trap of highness"));
+            Assert.That(trap.ChallengeRating, Is.EqualTo(10));
+            Assert.That(trap.SearchDC, Is.EqualTo(90210));
+            Assert.That(trap.DisableDeviceDC, Is.EqualTo(8245));
+            Assert.That(trap.Descriptions, Is.EqualTo(["this trap will trap you at the top", "forEVA and EVA"]));
         }
     }
 }

@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Selectors.Selections;
+﻿using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using NUnit.Framework;
 using System.Collections.Generic;
@@ -98,7 +98,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.TrapData.Name] = name;
-            data[DataIndexConstants.TrapData.Descriptions] = string.Join('|', descriptions);
+            data[DataIndexConstants.TrapData.Descriptions] = string.Join(TrapDataSelection.Delimiter, descriptions);
             data[DataIndexConstants.TrapData.ChallengeRating] = challengeRating.ToString();
             data[DataIndexConstants.TrapData.SearchDC] = searchDC.ToString();
             data[DataIndexConstants.TrapData.DisableDeviceDC] = disableDeviceDC.ToString();

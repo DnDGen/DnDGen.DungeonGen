@@ -1,19 +1,18 @@
 ﻿using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
-using System;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables
 {
     [TestFixture]
     public abstract class TrapPercentileTests : PercentileTests
     {
-        public virtual void TrapPercentile(int lower, int upper, string name, string description, int challengeRating, int searchDC, int disableDeviceDC)
+        protected void AssertTrapPercentile(int lower, int upper, string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
         {
             var selection = new TrapDataSelection
             {
                 Name = name,
-                Descriptions = description.Split('/', StringSplitOptions.RemoveEmptyEntries),
+                Descriptions = descriptions,
                 ChallengeRating = challengeRating,
                 SearchDC = searchDC,
                 DisableDeviceDC = disableDeviceDC,

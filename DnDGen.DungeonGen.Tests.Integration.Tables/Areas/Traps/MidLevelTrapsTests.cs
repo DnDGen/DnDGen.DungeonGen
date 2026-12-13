@@ -59,8 +59,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(98, 100, "Wyvern arrow trap", 6, 20, 16, "Mechanical", "proximity trigger", "manual reset", "BA +14 ranged, 1d8 arrow damage plus poison", "poison: wyvern poison, DC 17 Fortitude save, primary damage is 2d6 Constitution, secondary damage is 2d6 Constitution")]
         public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
-            var description = string.Join("/", descriptions);
-            base.TrapPercentile(lower, upper, name, description, challengeRating, searchDC, disableDeviceDC);
+            AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }
     }
 }

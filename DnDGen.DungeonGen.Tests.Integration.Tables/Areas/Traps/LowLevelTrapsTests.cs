@@ -42,7 +42,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(54, 56, "Javelin trap", 2, 20, 18, "Mechanical", "location trigger", "manual reset", "BA +16 ranged, 1d6+4 javelin damage")]
         [TestCase(57, 58, "Large net trap", 2, 20, 25, "Mechanical", "location trigger", "manual reset", "BA +5 melee, characters in 10' square are grappled by net if they fail a DC 14 Reflex save", "net has grapple Strength of 18")]
         [TestCase(59, 61, "Pit trap", 2, 20, 20, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "40' deep, 4d6 fall damage")]
-        [TestCase(62, 64, "Poison needle trap", 2, 22, 17, "Mechanical", "touch trigger", "repair reset", "lock bypass: Open Lock DC 30/BA +17 melee, 1 needle damage plus poison/poison: blue whinnis, DC 14 Fortitude save, primary damage is 1 Constitution, secondary damage is unconsciousness")]
+        [TestCase(62, 64, "Poison needle trap", 2, 22, 17, "Mechanical", "touch trigger", "repair reset", "lock bypass: Open Lock DC 30", "BA +17 melee, 1 needle damage plus poison", "poison: blue whinnis, DC 14 Fortitude save, primary damage is 1 Constitution, secondary damage is unconsciousness")]
         [TestCase(65, 67, "Spiked pit trap", 2, 18, 15, "Mechanical", "location trigger", "automatic reset", "DC 20 Reflex save avoids", "20' deep, 2d6 fall damage", "multiple targets: first 2 within 5'", "pit spikes: BA +10 melee, 1d4 spikes per target, 1d4+2 damage each")]
         [TestCase(68, 69, "Tripping chain", 2, 15, 18, "Mechanical", "location trigger", "automatic reset", "multiple traps", "trip: BA +15 melee touch", "spiked chain: BA +15 melee, 2d4+2 damage", "If trip attack succeeds, spiked chain is +4 to hit because target is prone")]
         [TestCase(70, 72, "Well-camouflaged pit trap", 2, 27, 20, "Mechanical", "location trigger", "repair reset", "DC 20 Reflex save avoids", "10' deep, 1d6 fall damage")]
@@ -59,8 +59,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(99, 100, "Stone blocks from ceiling", 3, 25, 20, "Mechanical", "location trigger", "repair reset", "BA +10 melee, 4d6 stone block damage")]
         public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
-            var description = string.Join("/", descriptions);
-            base.TrapPercentile(lower, upper, name, description, challengeRating, searchDC, disableDeviceDC);
+            AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }
     }
 }
