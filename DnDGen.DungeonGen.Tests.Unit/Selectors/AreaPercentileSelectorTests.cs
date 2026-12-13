@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -43,6 +43,21 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             var mockPartialRoll = new Mock<PartialRoll>();
             mockPartialRoll.Setup(r => r.AsSum<int>()).Returns(result);
             mockDice.Setup(d => d.Roll(roll)).Returns(mockPartialRoll.Object);
+        }
+
+        private void SetUpRollSequence(string roll, int first, int second)
+        {
+            var firstRoll = new Mock<PartialRoll>();
+            firstRoll.Setup(r => r.AsSum<int>()).Returns(first);
+
+            var secondRoll = new Mock<PartialRoll>();
+            secondRoll.Setup(r => r.AsSum<int>()).Returns(second);
+
+            mockDice
+                .SetupSequence(d => d.Roll(roll))
+                .Returns(firstRoll.Object)
+                .Returns(secondRoll.Object)
+                .Returns(firstRoll.Object);
         }
 
         private void SetUpSelection(AreaDataSelection selection)
@@ -270,6 +285,24 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             var second = areaPercentileSelector.SelectFrom("table name");
 
             Assert.That(second, Is.Not.SameAs(first));
+        }
+
+        [Test]
+        public void RerollDimensionsOnEachRead()
+        {
+            SetUpRollSequence("1d2", 9266, 42);
+            SetUpRollSequence("3d4", 90210, 600);
+            SetUpSelection(new AreaDataSelection { Type = "area type", Length = "1d2", Width = "3d4" });
+
+            var first = areaPercentileSelector.SelectFrom("table name");
+            var second = areaPercentileSelector.SelectFrom("table name");
+            var third = areaPercentileSelector.SelectFrom("table name");
+
+            AssertArea(first, "area type", [], [], 9266, 90210);
+            AssertArea(second, "area type", [], [], 42, 600);
+            AssertArea(third, "area type", [], [], 9266, 90210);
+            mockDice.Verify(d => d.Roll("1d2"), Times.Exactly(3));
+            mockDice.Verify(d => d.Roll("3d4"), Times.Exactly(3));
         }
     }
 }

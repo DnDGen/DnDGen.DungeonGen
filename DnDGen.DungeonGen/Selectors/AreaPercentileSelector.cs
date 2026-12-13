@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
@@ -16,11 +16,8 @@ namespace DnDGen.DungeonGen.Selectors
                 Descriptions = selection.Descriptions,
             };
 
-            var length = dice.Roll(selection.Length);
-            area.Length = length.AsSum();
-
-            var width = dice.Roll(selection.Width);
-            area.Width = width.AsSum();
+            area.Length = dice.Roll(selection.Length).AsSum();
+            area.Width = dice.Roll(selection.Width).AsSum();
 
             area.Contents.Miscellaneous = selection.Contents;
 
