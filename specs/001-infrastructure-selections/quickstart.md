@@ -26,7 +26,12 @@ rates for `DnDGen.DungeonGen.dll` with the baseline recorded in `tasks.md`. Neit
 git grep -n "IndexOf('\|Split('/')" -- DnDGen.DungeonGen/Selectors DnDGen.DungeonGen/Generators
 ```
 
-Expected after the last model: no output.
+Expected after the last model: no output. Also, none of these may remain in the generators (each is a
+repurposed field this change removes):
+
+```powershell
+git grep -n "Width--\|Break DC\|Miscellaneous.First()\|Miscellaneous.Skip(1)" -- DnDGen.DungeonGen/Generators
+```
 
 ## Same values (SC-003)
 

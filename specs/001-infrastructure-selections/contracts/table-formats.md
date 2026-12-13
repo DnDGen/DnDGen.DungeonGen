@@ -37,3 +37,46 @@ items. Neither appears anywhere in the data.
 
 A row with the wrong section count makes `DataHelper` throw `Need N sections, got M`, so a table
 with a malformed row fails every read, and its tables test.
+
+## Dungeon-area rows (`DungeonAreaFromDoor`, `DungeonAreaFromHall`) and the descriptor table
+
+Rows are `Descriptor@Roll`; the descriptor table's entries are area rows (`Type@Descriptions@Contents@Length@Width`).
+
+| Old row | New row | Descriptor entry |
+|---|---|---|
+| `Door@@@0@1d3` | `Door@1d3` | `Door@@@0@0` |
+| `Hall@Straight ahead@@30@0` | `Hall, straight ahead@1` | `Hall@Straight ahead@@30@0` |
+| `Side passage@@@30@1` | `Side passage@1` | `Side passage@@@30@0` |
+| `Dead end@Check for secret doors along already mapped walls@@0@0` | `Dead end@1` | `Dead end@Check for secret doors along already mapped walls@@0@0` |
+| `General@@Trap@0@0` | `General, trap@1` | `General@@Trap@0@0` |
+
+## Door rows (`DoorTypes`)
+
+`Type@Descriptions@HasTrap@StuckDC@LockedDC`: `Door@Simple|Wooden@@13@0` becomes
+`Door@Simple|Wooden@false@13@0`; `Door@Good|Wooden@Trap@0@18` becomes `Door@Good|Wooden@true@0@18`.
+The `Special` rows' shape is decided in their phase (research R11).
+
+## Stairs rows
+
+`Descriptions@HasChamber@LevelChange@DeadEndChance`: `Stairs@@@1@5` becomes `@false@1@5`;
+`Stairs@@Chamber@1@0` becomes `@true@1@0`; `Stairs@Chimney@@-1@0` becomes `Chimney@false@-1@0`.
+
+## Area contents rows (`Contents`)
+
+`Contents@MinorFeatureQuantity@MajorFeatureQuantity`: `@@Encounter|Treasure@1d6-2@1d8-4` becomes
+`Encounter|Treasure@1d6-2@1d8-4`; the empty row `@@@0@0` becomes `@0@0`.
+
+## Exit rows (`RoomExits`, `ChamberExits`)
+
+`Type@AreaSizeThreshold@Quantity`: `Door@@@600@1` becomes `Door@600@1`; `Hall@@@0@1d4` becomes
+`Hall@0@1d4`.
+
+## Special area sizes
+
+`Size@RollAgain`: `@@@500@0` becomes `500@false`; `@@@0@2000` becomes `2000@true`.
+
+## Caves
+
+`Descriptions@Contents@Length@Width@SecondCavernLength@SecondCavernWidth@SecondCavernContents`:
+`Cave@@@40@60` becomes `@@40@60@0@0@`; `Cave@Double cavern@80|90|Pool@35@50` becomes
+`Double cavern@@35@50@80@90@Pool`.

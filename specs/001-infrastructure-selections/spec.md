@@ -31,6 +31,20 @@ DungeonGen parses three kinds of row by hand today:
   (`{20x20}`).
 - **`/`-joined lists.** `Lakes` and `Pools` rows (`Lake/Encounter`, `Pool/Treasure`) are split on
   `/` by `CaveGenerator` and `DomainPoolGenerator`.
+- **Dimensions that are not dimensions.** The area encoding's length and width, and its contents,
+  carry other meanings in most of the tables that use it (found by reading the generators on
+  2026-12-14; the traps above are one case). Only `Halls`, `Rooms`, `Chambers`, `SpecialHall`,
+  and the single caves use them as a length and a width.
+
+| Table(s) | Rows | `Length` is | `Width` is | Read by |
+|---|---|---|---|---|
+| `DungeonAreaFromDoor`, `DungeonAreaFromHall` | 15 | the area's length (`30`; read only for pass-through halls) | how many of the type to generate (`1d3` doors); `0` for types with no specific generator | `DungeonGenerator` |
+| `DoorTypes` | 34 | the "Stuck" Break DC; on `Special` rows, a DC bonus | the "Locked" Break DC; on `Special` rows, the bonus for non-wooden doors | `DoorGenerator` |
+| `Stairs` | 9 | levels down (negative is up) | percent chance of a dead end | `StairsGenerator` |
+| `Contents` | 16 | how many minor features (a roll) | how many major features (a roll) | `DomainContentsGenerator` |
+| `RoomExits`, `ChamberExits` | 14 | the area size above which one more exit is added | how many exits (a roll) | `RoomExitGenerator`, `ChamberExitGenerator` |
+| `SpecialAreaSizes` | 7 | the size | an amount to add, and non-zero means roll again | `SpecialAreaGenerator` |
+| `Caves` | 8 | the length | the width; and on double caverns the first two contents are the second cavern's length and width | `CaveGenerator` |
 
 ## Clarifications
 
@@ -45,6 +59,20 @@ DungeonGen parses three kinds of row by hand today:
   (confirmed 2026-12-14). A trap row is `Name@descriptions@CR@SearchDC@DisableDeviceDC`, in its own
   selection. Same values, same table names, no public change. All 105 trap rows have whole-number
   DCs, so nothing is rolled.
+- Q: Should the other repurposed uses of length, width, and contents be fixed in this change? → A:
+  Yes, added to this pull request (confirmed 2026-12-14). Each meaning gets its own selection, with
+  named fields, so no selection reuses a field for something else. `AreaDataSelection` stays, for the
+  tables where length and width are a length and a width.
+- Q: How should the dungeon-area tables (`DungeonAreaFromDoor`, `DungeonAreaFromHall`) read "how many"?
+  → A: Each row is a descriptor and a quantity, `Descriptor@Roll`, read through
+  `IPercentileTypeAndAmountSelector` (which rolls the quantity). The descriptor is a plain name
+  (`Hall, straight ahead`, `Door`) that keys an `AreaDataSelection` in a new collection table, as
+  EncounterGen keys `CreatureData` by creature name. No new selection type (confirmed 2026-12-14).
+- Q: Do the `30` lengths and `0` widths in those rows mean anything? → A: Yes, and they are kept as
+  they are. A length of `30` is how long that stretch is (read for pass-through halls, and a
+  description of the stretch where the generator makes its own). A width of `0` means "the same width
+  as before"; a width means a new hall or a changed width. In an `AreaDataSelection`, `0` is
+  "unspecified", not a measurement.
 - Q: Should `Lakes` and `Pools` become rows read through a selection with a `|`-separated list, or
   stay plain `/` strings? → A: Selection with a `|` list (confirmed 2026-12-14). A list inside any
   row is one `|`-joined section, as in CharacterGen and EncounterGen, and the `/` encoding goes.
@@ -98,8 +126,9 @@ CharacterGen, and EncounterGen do. Each row shape is an internal `XDataSelection
 repeated in the others.
 
 **Independent Test**: No hand-rolled selection, delimiter scan (`IndexOf('(')` and the like), or
-`/`-split of a row remains. Each new selection type has unit tests for its defaults, section
-count, and `Map` in both directions.
+`/`-split of a row remains, and no selection holds a value under a name that means something else
+(no `Width` that is a count, no contents that are sizes). Each new selection type has unit tests for
+its defaults, section count, and `Map` in both directions.
 
 **Acceptance Scenarios**:
 
@@ -161,6 +190,16 @@ at least the baseline.
 - **FR-004**: Lists inside a row (the descriptions and contents of an area or trap, and the entries
   of `Lakes` and `Pools`) MUST be `|`-joined sections, and `CaveGenerator`'s and
   `DomainPoolGenerator`'s `Split('/')` MUST be removed.
+- **FR-009**: A table's rows MUST NOT reuse a field for another meaning. Each meaning in the table
+  above MUST be its own named field of its own selection: dungeon areas (a descriptor and a quantity,
+  FR-010), doors, stairs, area contents (feature counts), exits, special area sizes, and caves
+  (double-cavern second cavern).
+- **FR-010**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows MUST be `Descriptor@Roll`, read
+  through `IPercentileTypeAndAmountSelector`, and each descriptor MUST key one `AreaDataSelection` in
+  a new collection table, read through `ICollectionDataSelector<AreaDataSelection>`. Descriptors are
+  plain names. Every descriptor a row uses MUST have an entry.
+- **FR-011**: A length of `30` and a width of `0` MUST keep their meaning and values wherever they
+  are now (Clarifications).
 - **FR-005**: Every rewritten table MUST hold the same values as before, as its tables test
   asserts. Tables tests MUST build expected entries with `DataHelper.Parse(new XDataSelection{...})`
   in place of `AreaPercentile(...)`'s string assembly.
@@ -182,6 +221,18 @@ Counts are from `DnDGen.DungeonGen.csproj` and the test projects on `main` at `b
 | 2 | Trap as an area: challenge rating in `Contents`, DCs as dimensions | `TrapDataSelection` (`Name@d\|d@CR@SearchDC@DisableDeviceDC`) via `IPercentileDataSelector<T>` | `LowLevelTraps`, `MidLevelTraps`, `HighLevelTraps`, 105 rows | `TrapGenerator` | the three traps tables tests, `TrapGeneratorTests` |
 | 3 | `/`-joined lists split by `CaveGenerator` and `DomainPoolGenerator` | a list section (`\|`) in a selection read through `IPercentileDataSelector<T>` | `Lakes`, `Pools` (5 rows each) | `CaveGenerator`, `DomainPoolGenerator` | `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests` |
 
+| 4 | Dungeon area rows (`Type{LxW}` with `W` a count) | `TypeAndAmountDataSelection` (`Descriptor@Roll`) and a descriptor table of `AreaDataSelection` | `DungeonAreaFromDoor`, `DungeonAreaFromHall` (15 rows), new descriptor table (14 entries) | `DungeonGenerator` | `DungeonAreaFromDoorTests`, `DungeonAreaFromHallTests`, new descriptor tests, `DungeonGeneratorTests` |
+| 5 | Door rows (DCs as length and width; `Special` rows as bonuses) | `DoorDataSelection` | `DoorTypes` (34 rows) | `DoorGenerator` | `DoorTypesTests`, `DoorGeneratorTests` |
+| 6 | Stairs rows (levels and chance as length and width; chamber as contents) | `StairsDataSelection` | `Stairs` (9 rows) | `StairsGenerator` | `StairsTests`, `StairsGeneratorTests` |
+| 7 | Area contents rows (feature counts as length and width) | `AreaContentsDataSelection` | `Contents` (16 rows) | `DomainContentsGenerator` | `ContentsTests`, `DomainContentsGeneratorTests` |
+| 8 | Exit rows (size threshold and count as length and width) | `ExitDataSelection` | `RoomExits`, `ChamberExits` (14 rows) | `RoomExitGenerator`, `ChamberExitGenerator` | the two exits tests, the two generators' tests |
+| 9 | Special size rows (size and "roll again" as length and width) | `SpecialAreaSizeDataSelection` | `SpecialAreaSizes` (7 rows) | `SpecialAreaGenerator` | `SpecialAreaSizesTests`, `SpecialAreaGeneratorTests` |
+| 10 | Cave rows (second cavern's size as the first two contents) | `CaveDataSelection` | `Caves` (8 rows) | `CaveGenerator` | `CavesTests`, `CaveGeneratorTests` |
+
+Models 1 to 3 are the area, trap, and list models of the first three commits (`AreaDataSelection`
+for the tables whose length and width are real: `Halls`, `Rooms`, `Chambers`, `SpecialHall`, and
+the descriptor entries).
+
 Not in scope: plain string percentile tables (`MajorFeatures`, `MinorFeatures`, `Turns`,
 `SidePassages`, `DoorLocations`, `ExitLocation`, `ExitDirection`, `SpecialAreaShapes`, the stairs
 and crossing tables, `Treasure*`, and the `MagicPool*` tables), which stay on `IPercentileSelector`
@@ -192,7 +243,9 @@ the full public API and the theme song (#55), which are their own changes (III.3
 ## Success Criteria *(mandatory)*
 
 - **SC-001**: No hand-rolled row parsing remains: no delimiter scan of a row, no `/`-split list,
-  and no trap value read from an area's dimensions or contents.
+  and no value read from an area's dimensions or contents that means something else (no door DC, stair
+  level, feature count, exit count, special size, trap value, or second-cavern size, and no `Width`
+  used as a count).
 - **SC-002**: Every integration and stress test passes, unchanged apart from the tables tests'
   expected-row construction.
 - **SC-003**: Every value the code read before the change is still asserted by a tables test

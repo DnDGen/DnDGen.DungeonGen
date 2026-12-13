@@ -16,7 +16,10 @@ directions, and unit tests for defaults, `SectionCount`, and `Map` both ways.
 | 4 | `Width` | string | A roll or whole number; `0` when absent |
 
 Mapped to `Area` by `AreaPercentileSelector`: `Type`, `Descriptions`, `Contents.Miscellaneous`, and
-`Length` and `Width` rolled with `Dice` once per read.
+`Length` and `Width` rolled with `Dice` once per read. After commits 5 to 11 it is used only where
+length and width are real (`Halls`, `Rooms`, `Chambers`, `SpecialHall`, the descriptor entries). A
+length of `30` is how long the stretch is; a width of `0` means "the same width as before"; `0`
+means "unspecified", never a measurement.
 
 ## TrapDataSelection (`SectionCount` 5)
 
@@ -39,10 +42,77 @@ Mapped to `Trap` by `TrapGenerator`.
 Read for `Lakes` and `Pools` by `CaveGenerator` and `DomainPoolGenerator`, replacing their
 `Split('/')`.
 
+## DungeonArea rows (TypeAndAmountDataSelection and a descriptor table)
+
+`DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are `Descriptor@Roll` (`Type` and `Roll` of
+Infrastructure's `TypeAndAmountDataSelection`; `Amount` is rolled on every read). The new descriptor
+table has one entry per descriptor, an `AreaDataSelection` (R10).
+
+## DoorDataSelection (`SectionCount` 5, shape confirmed in its phase, R11)
+
+| Field | Type | Was |
+|---|---|---|
+| `Type` | string | `Door` or `Special` |
+| `Descriptions` | `IEnumerable<string>` | descriptions |
+| `HasTrap` | bool | contents `Trap` |
+| `StuckDC` | int | length (a bonus on `Special` rows) |
+| `LockedDC` | int | width (the non-wooden bonus on `Special` rows) |
+
+## StairsDataSelection (`SectionCount` 4)
+
+| Field | Type | Was |
+|---|---|---|
+| `Descriptions` | `IEnumerable<string>` | descriptions (`Chimney`, `Trap door`) |
+| `HasChamber` | bool | contents `Chamber` |
+| `LevelChange` | int | length (negative is up) |
+| `DeadEndChance` | int | width (a percent) |
+
+## AreaContentsDataSelection (`SectionCount` 3)
+
+| Field | Type | Was |
+|---|---|---|
+| `Contents` | `IEnumerable<string>` | contents |
+| `MinorFeatureQuantity` | string (a roll) | length |
+| `MajorFeatureQuantity` | string (a roll) | width |
+
+## ExitDataSelection (`SectionCount` 3)
+
+| Field | Type | Was |
+|---|---|---|
+| `Type` | string | type (`Door`, `Hall`) |
+| `AreaSizeThreshold` | int | length |
+| `Quantity` | string (a roll) | width |
+
+## SpecialAreaSizeDataSelection (`SectionCount` 2)
+
+| Field | Type | Was |
+|---|---|---|
+| `Size` | int | length plus width |
+| `RollAgain` | bool | width greater than zero |
+
+## CaveDataSelection (`SectionCount` 7)
+
+| Field | Type | Was |
+|---|---|---|
+| `Descriptions` | `IEnumerable<string>` | descriptions (`Double cavern`) |
+| `Contents` | `IEnumerable<string>` | contents (`Pool`, `Lake`) |
+| `Length` | string (a roll) | length |
+| `Width` | string (a roll) | width |
+| `SecondCavernLength` | string (a roll) | first content of a double cavern |
+| `SecondCavernWidth` | string (a roll) | second content of a double cavern |
+| `SecondCavernContents` | `IEnumerable<string>` | the rest of a double cavern's contents |
+
 ## Tables
 
 | Table | Rows | Selection |
 |---|---|---|
-| `Caves`, `Chambers`, `DoorTypes`, `Halls`, `Rooms`, `SpecialHall`, `Stairs`, `Contents`, `SpecialAreaSizes`, `DungeonAreaFromDoor`, `DungeonAreaFromHall`, `ChamberExits`, `RoomExits` | 133 | `AreaDataSelection` |
+| `Chambers`, `Halls`, `Rooms`, `SpecialHall`, and the descriptor table (14 entries) | 30 and 14 | `AreaDataSelection` |
+| `DungeonAreaFromDoor`, `DungeonAreaFromHall` | 15 | `TypeAndAmountDataSelection` |
+| `DoorTypes` | 34 | `DoorDataSelection` |
+| `Stairs` | 9 | `StairsDataSelection` |
+| `Contents` | 16 | `AreaContentsDataSelection` |
+| `RoomExits`, `ChamberExits` | 14 | `ExitDataSelection` |
+| `SpecialAreaSizes` | 7 | `SpecialAreaSizeDataSelection` |
+| `Caves` | 8 | `CaveDataSelection` |
 | `LowLevelTraps`, `MidLevelTraps`, `HighLevelTraps` | 105 | `TrapDataSelection` |
 | `Lakes`, `Pools` | 10 | `ContentsDataSelection` |

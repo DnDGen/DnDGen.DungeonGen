@@ -69,7 +69,7 @@ protected member with constants' values (136 lines on `main`).
   (default configuration, without coverage)
 - [X] T005 Write the public-surface snapshot: a throwaway script in the scratchpad that lists every
   exported type and public member of the built `DnDGen.DungeonGen.dll` into
-  `public-surface-before.txt` in the scratchpad (compared in T040)
+  `public-surface-before.txt` in the scratchpad (compared in T099)
 - [X] T006 [US3] Commit and stop: "Record the coverage and stress baseline" (`tasks.md` only). Wait
   for the maintainer's review. If T003 found random-only lines, the maintainer decides whether
   unit cases for them come before Phase 2
@@ -166,7 +166,7 @@ pass descriptions and contents as arrays (no `/`-joined strings), and the select
   T019 passes
 - [X] T025 [US3] Verify; record the Coverage log row
 
-- [ ] T026 [US3] Commit and stop: "Read area rows through AreaDataSelection". Wait for the
+- [X] T026 [US3] Commit and stop: "Read area rows through AreaDataSelection". Wait for the
   maintainer's review
 
 ## Phase 4: Lists (commit 4) [US1] [US2] [US3]
@@ -206,35 +206,175 @@ and the IoC test pass.
 - [ ] T036 [US3] Commit and stop: "Read the lake and pool lists through ContentsDataSelection". Wait
   for the maintainer's review
 
-## Phase 5: Release (commit 5) [US3]
+## Phase 5: Dungeon areas (commit 5) [US1] [US2] [US3]
 
-- [ ] T037 Set `<Version>` to `6.0.1` and replace `<PackageReleaseNotes>` with notes for this release
-  only in `DnDGen.DungeonGen/DnDGen.DungeonGen.csproj`
-- [ ] T038 Run the SC-001 search in [quickstart.md](quickstart.md); it must print nothing
-- [ ] T039 Verify SC-004: final merged coverage is at least the baseline row, line and branch
-- [ ] T040 Rebuild, regenerate the public surface as in T005, and diff it against
-  `public-surface-before.txt`; the only difference allowed is none (contracts/public-api.md)
-- [ ] T041 Record the stress run time under **Stress log** as the "after" figure; no change beyond
-  the ±10% noise (I.2.b)
-- [ ] T042 Draft the PR description (250 words or fewer, from the actual diff against `main`, stating
-  what was verified and what was not), titled `6.0.1: <summary>`, reviewer `cidthecoatrack`
-- [ ] T043 Commit and stop: "6.0.1: release notes and version". Wait for the maintainer's go-ahead
-  before pushing or opening the PR
+**Goal**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are `Descriptor@Roll` read by `IPercentileTypeAndAmountSelector`; each descriptor keys an `AreaDataSelection` in a new table; `DungeonGenerator` stops using `Width` as a count.
+
+**Independent test**: The two tables tests, the new descriptors test, `DungeonGeneratorTests`, and the IoC tests pass; integration and stress are unchanged and green.
+
+**Open**: where the descriptor-to-`Area` mapping lives (a shared mapper class or a method both selectors call) is decided in this phase and recorded in `research.md` (R10).
+
+### Tests first
+
+- [ ] T037 [P] [US2] Add a `CollectionTests` base to `DnDGen.DungeonGen.Tests.Integration.Tables` (modelled on EncounterGen's) and `DungeonAreaDescriptorsTests` in `Areas/`: each of the 14 descriptors maps to its `AreaDataSelection` (keeping every `30` length and `0` width, spec Clarifications), and the table's entries are exactly the descriptors the two percentile tables use; see it fail
+- [ ] T038 [P] [US2] Add an `AssertTypeAndAmountPercentile` helper (protected, non-virtual) in `Tests.Integration.Tables` and rewrite `Areas/DungeonAreaFromDoorTests.cs` and `DungeonAreaFromHallTests.cs` to assert each row as `DataHelper.Parse(new TypeAndAmountDataSelection { Type, Roll })`, dropping the `HasSpecificGenerator == width` assertion (each row's amount is explicit: `1d3` for `Door`, `1` otherwise); see them fail
+- [ ] T039 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/DungeonGeneratorTests.cs` for the new selector: quantity as a count of generator runs (0, 1, many), pass-through types, `NeedToGenerateNewHall`, the lone-hall width reset; see them fail
+- [ ] T040 [P] [US2] Add IoC tests that `IPercentileTypeAndAmountSelector` and `ICollectionDataSelector<AreaDataSelection>` resolve, and a unit test for the new `TableNameConstants` value (`AreaDescriptors`); see them fail
+
+### Implementation
+
+- [ ] T041 [US2] Add `AreaDescriptors.xml` under `DnDGen.DungeonGen/Tables/Areas` with its `<EmbeddedResource>` and `TableNameConstants.AreaDescriptors`, writing the 14 entries with a throwaway script that reads today's rows (each entry equals the old row's type, descriptions, contents, length, and width with the width set to `0`)
+- [ ] T042 [US2] Add a small internal selector that reads a descriptor and quantity from a table and returns the `Area` and the quantity, sharing one `AreaDataSelection`-to-`Area` mapping with `AreaPercentileSelector` (extracted, not copied); bind it in `SelectorsModule.cs`
+- [ ] T043 [US2] Change `DnDGen.DungeonGen/Generators/DungeonGenerator.cs` to use it: loop the quantity instead of `area.Width-- > 0`, keep every other branch as it is; the generator tests pass
+- [ ] T044 [US2] Rewrite the two tables to `Descriptor@Roll` with the script (the quantity of a type with no specific generator is `1`, research R10); the tables tests pass
+- [ ] T045 [US3] Verify; record the Coverage log row
+- [ ] T046 [US3] Commit and stop: "Read dungeon areas as a descriptor and a quantity". Wait for the maintainer's review
+
+## Phase 6: Doors (commit 6) [US1] [US2] [US3]
+
+**Goal**: `DoorGenerator` reads a `DoorDataSelection` with named stuck and locked DCs and a trap flag; no door DC is read from a length or width.
+
+**Independent test**: `DoorTypesTests`, `DoorGeneratorTests`, `DoorDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T047 [P] [US2] Agree the `Special` rows' shape with the maintainer (research R11: modifiers as a second selection in the table or as fields on `DoorDataSelection`), and record it in `research.md` and `data-model.md` before writing tests
+- [ ] T048 [P] [US2] Add `DoorDataSelectionTests` (and the modifier selection's tests if separate): defaults, `SectionCount`, `Map` both ways, trap and no trap, stuck only, locked only, both, none. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add an empty shell so they compile; see them fail
+- [ ] T049 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/AreaGenerators/DoorGeneratorTests.cs` to mock the door selector: stuck and locked descriptions from named DCs, special doors (slides, reinforced, non-wooden), re-rolling a second special, trap contents; see them fail
+- [ ] T050 [P] [US2] Rewrite `DoorTypesTests.cs` to assert rows through `DataHelper.Parse` of the door selection(s), and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T051 [US2] Implement the door selection(s) and indices; bind them in `SelectorsModule.cs`
+- [ ] T052 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/DoorGenerator.cs` to read them and build the `Area`, with no `Length > 0` or `Width > 0` DC logic; the generator tests pass
+- [ ] T053 [US2] Rewrite `DoorTypes.xml` with the script (current `AreaDataSelection` rows to the door grammar); the tables test passes
+- [ ] T054 [US3] Verify; record the Coverage log row
+- [ ] T055 [US3] Commit and stop: "Read door rows through DoorDataSelection". Wait for the maintainer's review
+
+## Phase 7: Stairs (commit 7) [US1] [US2] [US3]
+
+**Goal**: `StairsGenerator` reads a `StairsDataSelection` with a level change, a dead-end chance, and a chamber flag.
+
+**Independent test**: `StairsTests`, `StairsGeneratorTests`, `StairsDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T056 [P] [US2] Add `StairsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, chamber and none, up (negative) and down levels, dead-end chance 0, 5, and 15, chimney and trap-door descriptions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [ ] T057 [P] [US2] Rewrite `StairsGeneratorTests.cs` to mock the stairs selector (level change, passive stairs, ending above level 1, chamber, dead-end chance); see them fail
+- [ ] T058 [P] [US2] Rewrite `Areas/Halls/StairsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T059 [US2] Implement `StairsDataSelection` and its indices; bind it
+- [ ] T060 [US2] Change `StairsGenerator.cs` to read it, with no `stairs.Length` or `stairs.Width` reuse and no `Contents.Miscellaneous.Contains(Chamber)`; the generator tests pass
+- [ ] T061 [US2] Rewrite `Stairs.xml` with the script; the tables test passes
+- [ ] T062 [US3] Verify; record the Coverage log row
+- [ ] T063 [US3] Commit and stop: "Read stairs rows through StairsDataSelection". Wait for the maintainer's review
+
+## Phase 8: Area contents (commit 8) [US1] [US2] [US3]
+
+**Goal**: `DomainContentsGenerator` reads an `AreaContentsDataSelection` with named minor and major feature quantities.
+
+**Independent test**: `ContentsTests`, `DomainContentsGeneratorTests`, `AreaContentsDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T064 [P] [US2] Add `AreaContentsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, empty contents, one and many contents, rolls and `0` quantities. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [ ] T065 [P] [US2] Rewrite the feature-count cases of `DomainContentsGeneratorTests.cs` (0, 1, many features, each roll rolled once per read); see them fail
+- [ ] T066 [P] [US2] Rewrite `Areas/Rooms/ContentsTests.cs` through `DataHelper.Parse`, including the empty row, and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T067 [US2] Implement `AreaContentsDataSelection` and its indices; bind it; decide and record where the quantity rolls happen (research R13)
+- [ ] T068 [US2] Change `DomainContentsGenerator.cs` to read it; the generator tests pass
+- [ ] T069 [US2] Rewrite `Contents.xml` with the script; the tables test passes
+- [ ] T070 [US3] Verify; record the Coverage log row
+- [ ] T071 [US3] Commit and stop: "Read area contents rows through AreaContentsDataSelection". Wait for the maintainer's review
+
+## Phase 9: Exits (commit 9) [US1] [US2] [US3]
+
+**Goal**: `RoomExitGenerator` and `ChamberExitGenerator` read an `ExitDataSelection` with an area-size threshold and a quantity.
+
+**Independent test**: The two exits tables tests, the two generators' tests, `ExitDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T072 [P] [US2] Add `ExitDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, door and hall, threshold 0, 600, 1200, and 1600, quantity `1`, `3`, and `1d4`. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [ ] T073 [P] [US2] Rewrite `RoomExitGeneratorTests.cs` and `ChamberExitGeneratorTests.cs` for the exit selector (threshold met and not met, the area size at the boundary, quantity 0, 1, many); see them fail
+- [ ] T074 [P] [US2] Rewrite `RoomExitsTests.cs` and `ChamberExitsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T075 [US2] Implement `ExitDataSelection` and its indices; bind it
+- [ ] T076 [US2] Change both exit generators to read it, with no `selectedExit.Width++` or `Width--`; the generator tests pass
+- [ ] T077 [US2] Rewrite `RoomExits.xml` and `ChamberExits.xml` with the script; the tables tests pass
+- [ ] T078 [US3] Verify; record the Coverage log row
+- [ ] T079 [US3] Commit and stop: "Read exit rows through ExitDataSelection". Wait for the maintainer's review
+
+## Phase 10: Special area sizes (commit 10) [US1] [US2] [US3]
+
+**Goal**: `SpecialAreaGenerator` reads a `SpecialAreaSizeDataSelection` with a size and a roll-again flag.
+
+**Independent test**: `SpecialAreaSizesTests`, `SpecialAreaGeneratorTests`, `SpecialAreaSizeDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T080 [P] [US2] Add `SpecialAreaSizeDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, roll again and not. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [ ] T081 [P] [US2] Rewrite the size cases of `SpecialAreaGeneratorTests.cs` (one size, roll again once, roll again many times, sizes accumulate); see them fail
+- [ ] T082 [P] [US2] Rewrite `SpecialAreaSizesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T083 [US2] Implement `SpecialAreaSizeDataSelection` and its indices; bind it
+- [ ] T084 [US2] Change `SpecialAreaGenerator.cs` to read it, with no `size.Width > 0` roll-again test; the generator tests pass
+- [ ] T085 [US2] Rewrite `SpecialAreaSizes.xml` with the script; the tables test passes
+- [ ] T086 [US3] Verify; record the Coverage log row
+- [ ] T087 [US3] Commit and stop: "Read special area sizes through SpecialAreaSizeDataSelection". Wait for the maintainer's review
+
+## Phase 11: Caves (commit 11) [US1] [US2] [US3]
+
+**Goal**: `CaveGenerator` reads a `CaveDataSelection` whose double cavern has named second-cavern fields; no content is read as a size.
+
+**Independent test**: `CavesTests`, `CaveGeneratorTests`, `CaveDataSelectionTests`, and the IoC test pass.
+
+### Tests first
+
+- [ ] T088 [P] [US2] Add `CaveDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, a single cave, a double cavern with and without a pool, a lake, roll dimensions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [ ] T089 [P] [US2] Rewrite the double-cavern cases of `CaveGeneratorTests.cs` (second cavern dimensions and contents, the first cave's contents cleared, `DoubleCavern` removed from the description); see them fail
+- [ ] T090 [P] [US2] Rewrite `Areas/Rooms/CavesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+
+### Implementation
+
+- [ ] T091 [US2] Implement `CaveDataSelection` and its indices; bind it
+- [ ] T092 [US2] Change `CaveGenerator.cs` to read it, with no `Contents.Miscellaneous.First()` or `Skip(1)` as sizes; the generator tests pass
+- [ ] T093 [US2] Rewrite `Caves.xml` with the script; the tables test passes
+- [ ] T094 [US3] Verify; record the Coverage log row
+- [ ] T095 [US3] Commit and stop: "Read cave rows through CaveDataSelection". Wait for the maintainer's review
+
+## Phase 12: Release (commit 12) [US3]
+
+- [ ] T096 [US3] Set `<Version>` to `6.0.1` and replace `<PackageReleaseNotes>` with notes for this release only in `DnDGen.DungeonGen/DnDGen.DungeonGen.csproj`
+- [ ] T097 [US3] Run the SC-001 searches in [quickstart.md](quickstart.md); both must print nothing
+- [ ] T098 [US3] Verify SC-004: final merged coverage is at least the baseline row, line and block
+- [ ] T099 [US3] Rebuild, regenerate the public surface as in T005, and diff it against `public-surface-before.txt`; the only difference allowed is none (contracts/public-api.md)
+- [ ] T100 [US3] Record the stress run time under **Stress log** as the "after" figure; no change beyond the ±10% noise (I.2.b)
+- [ ] T101 [US3] Draft the PR description (250 words or fewer, from the actual diff against `main`, stating what was verified and what was not), titled `6.0.1: <summary>`, reviewer `cidthecoatrack`
+- [ ] T102 [US3] Commit and stop: "6.0.1: release notes and version". Wait for the maintainer's go-ahead before pushing or opening the PR
 
 ## Dependencies & Execution Order
 
-- Phase 1 first. Phases 2, 3, and 4 are sequential (each commit lands green on the last); they
+- Phase 1 first. Phases 2 to 11 are sequential (each commit lands green on the last); they
   share `SelectorsModule.cs`, `DataIndexConstants.cs`, and `SelectorModuleTests.cs`, so they are
   not parallel.
 - Inside a phase, the tests-first tasks marked [P] touch different files and can run together; the
   implementation tasks follow in order.
-- Phase 5 after Phase 4.
+- Phase 12 after Phase 11.
 
 ## Implementation Strategy
 
-Phase 3 (areas) removes the biggest hand-rolled parser (US2) and is the heart of the change; Phase 2
-(traps) goes first only because `TrapGenerator` depends on the area selector. Phase 4 repeats the
-pattern on the smallest model. Stop after each commit for review (FR-007).
+Phases 2 and 3 (traps, areas) remove the hand-rolled parsers (US2). Phases 4 to 11 repeat the pattern on
+the lists and on each table whose length, width, or contents meant something else (FR-009), simplest
+and most self-contained first; phase 5 (dungeon areas) is the one that changes how "how many" is read. Stop after each commit for review (FR-007).
 
 ## Coverage log
 

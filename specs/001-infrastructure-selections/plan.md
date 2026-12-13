@@ -7,11 +7,14 @@
 
 ## Summary
 
-Read area rows, trap rows, and the `Lakes` and `Pools` lists through DnDGen.Infrastructure 8's
-`IPercentileDataSelector<T>` (#42). Three internal selections replace the hand-rolled parsing:
-`AreaDataSelection`, `TrapDataSelection`, and `ContentsDataSelection`. Lists inside a row are
-`|`-joined sections. `IAreaPercentileSelector` stays, so the area generators do not change.
-Internal only: released as 6.0.1, with one pull request and one commit per model.
+Read every structured row through DnDGen.Infrastructure 8's selectors (#42), and give each meaning its
+own named field. Internal selections replace the hand-rolled parsing: `AreaDataSelection` (real
+lengths and widths), `TrapDataSelection`, `ContentsDataSelection` (lists), `DoorDataSelection`,
+`StairsDataSelection`, `AreaContentsDataSelection`, `ExitDataSelection`,
+`SpecialAreaSizeDataSelection`, and `CaveDataSelection`. The dungeon-area tables read a descriptor
+and a quantity as `TypeAndAmountDataSelection`, with the descriptor keying an `AreaDataSelection`.
+Lists inside a row are `|`-joined sections. Internal only: released as 6.0.1, with one pull request
+and one commit per model.
 
 ## Technical Context
 
@@ -36,7 +39,7 @@ character scan to a `string.Split`, on rows of under 200 characters.
 **Constraints**: Coverage never drops (II.2.c (DungeonGen)); no consumer-visible change (spec
 Clarifications, Q: public API)
 
-**Scale/Scope**: 3 models, 16 tables rewritten (13 area, 3 trap) plus 2 list tables, 248 rows
+**Scale/Scope**: 10 models, 21 tables rewritten, 1 table added (the descriptor table), 248 rows
 
 ## Constitution Check
 
@@ -46,7 +49,7 @@ Clarifications, Q: public API)
 |---|---|---|
 | I.1 | Emulates EncounterGen 7, CharacterGen 17, TreasureGen, and CreatureGen: `XDataSelection` in `Selectors/Selections`, `DataIndexConstants`, `Kernel.BindDataSelection`, tables tests with `DataHelper.Parse`. | Pass |
 | I.2 | No new pattern: each is already in at least two DnDGen libraries. `IPercentileDataSelector<T>` itself is Infrastructure's, used here for the first time outside it (R1). | Pass |
-| I.3 | No new comments. `AreaPercentileSelector` and the generators have none to keep. No nested calls: each step on its own line. | Pass |
+| I.3 | No new comments. `AreaPercentileSelector` and the generators have none to keep. No nested calls: each step on its own line. Each concern in its own place: a selection per meaning, so no field is reused (the point of commits 5 to 11). | Pass |
 | II (tests first) | Each commit changes its tests first and sees them fail for the expected reason. | Planned in tasks |
 | II.2.a | Tables tests assert every row of every rewritten table. | Pass |
 | II.3.a | Selections compared whole (`DataHelper.Parse` strings, `Is.EqualTo` on the whole `Area`), not field by field. | Pass |
@@ -62,23 +65,31 @@ inherent to changing what they read.
 
 ## Commits
 
-One commit per model, each pausing for the maintainer's review, in this order:
+One commit per model, each pausing for the maintainer's review. Commits 1 to 3 are done.
 
-1. **Baseline**: record merged line and branch coverage and the stress run time on `main` before
-   any change (in `tasks.md`, no code).
-2. **Traps**: `TrapDataSelection`, `TrapGenerator` reads it, 3 tables rewritten, a trap helper in
-   the tables tests.
-3. **Areas**: `AreaDataSelection`, `AreaPercentileSelector` reads it and rolls the dimensions, 13
-   tables rewritten, `AreaPercentileTests` builds expected rows with `DataHelper.Parse`.
+1. **Baseline**: merged coverage and stress run time on `main` (in `tasks.md`, no code). Done.
+2. **Traps**: `TrapDataSelection`. Done. Traps go before areas because `TrapGenerator` read its tables
+   through `IAreaPercentileSelector`; converting areas first made it reject the old trap rows, which
+   only the integration and stress tiers caught.
+3. **Areas**: `AreaDataSelection` for every table that used the area encoding. Done. It mirrors
+   today's values, so it still carries the repurposed length and width of commits 5 to 11.
+4. **Lists**: `ContentsDataSelection`, `Lakes` and `Pools`.
+5. **Dungeon areas**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows become `Descriptor@Roll`
+   (`IPercentileTypeAndAmountSelector`), with a new descriptor table of `AreaDataSelection`.
+6. **Doors**: `DoorDataSelection`, `DoorTypes`.
+7. **Stairs**: `StairsDataSelection`, `Stairs`.
+8. **Area contents**: `AreaContentsDataSelection`, `Contents`.
+9. **Exits**: `ExitDataSelection`, `RoomExits` and `ChamberExits`.
+10. **Special area sizes**: `SpecialAreaSizeDataSelection`, `SpecialAreaSizes`.
+11. **Caves**: `CaveDataSelection`, `Caves` (the double cavern's second cavern gets its own fields).
+12. **Release**: `<Version>` 6.0.1, `<PackageReleaseNotes>`, final coverage and stress time, the PR
+    description.
 
-   Traps go first because `TrapGenerator` reads its tables through `IAreaPercentileSelector`.
-   Converting the area selector first made it reject the still-old trap rows, which only the
-   integration and stress tiers caught (the unit tests mock the selector; the tables tests do not
-   call it). With traps first, each commit is green on its own.
-4. **Lists**: `ContentsDataSelection`, `CaveGenerator` and `DomainPoolGenerator` read it, `Lakes`
-   and `Pools` rewritten.
-5. **Release**: `<Version>` 6.0.1, `<PackageReleaseNotes>`, final coverage and stress time, the PR
-   description.
+Commits 4 to 11 are independent of each other except in the files they share (`SelectorsModule.cs`,
+`DataIndexConstants.cs`, `SelectorModuleTests.cs`, and `AreaPercentileSelector`, which loses a
+consumer with each), so they run in the order above, simplest and most self-contained first. Each
+commit reads its tables' current (area-grammar) rows with a throwaway script and rewrites them, so
+each table is rewritten twice in total (commit 3, then its own).
 
 ## Project Structure
 
@@ -101,15 +112,19 @@ specs/001-infrastructure-selections/
 
 ```text
 DnDGen.DungeonGen/
-├── Generators/          # TrapGenerator, CaveGenerator, DomainPoolGenerator change;
+├── Generators/          # TrapGenerator, CaveGenerator, DomainPoolGenerator, DungeonGenerator,
+│                        # DoorGenerator, StairsGenerator, DomainContentsGenerator, the two
+│                        # exit generators, and SpecialAreaGenerator change;
 │                        # the other generators are untouched
 ├── IoC/Modules/         # SelectorsModule: Kernel.BindDataSelection<T>() x3
 ├── Selectors/
-│   ├── Selections/      # AreaDataSelection, TrapDataSelection, ContentsDataSelection (new)
+│   ├── Selections/      # AreaDataSelection, TrapDataSelection, ContentsDataSelection,
+│   │                    # DoorDataSelection, StairsDataSelection, AreaContentsDataSelection,
+│   │                    # ExitDataSelection, SpecialAreaSizeDataSelection, CaveDataSelection (new)
 │   └── AreaPercentileSelector.cs   # reads AreaDataSelection; delimiter scanning deleted
 └── Tables/
     ├── DataIndexConstants.cs       # new
-    └── Areas/           # 18 XML tables rewritten
+    └── Areas/           # 21 XML tables rewritten, 1 added (the dungeon-area descriptors)
 
 DnDGen.DungeonGen.Tests.Unit/                 # selection, selector, and generator tests
 DnDGen.DungeonGen.Tests.Integration.IoC/      # BindDataSelection resolution

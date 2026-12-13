@@ -83,3 +83,73 @@ decisions, with what was checked on 2026-12-14.
 - **Rationale**: 6.0.0 is released (2026-12-11). The constitution makes internal changes a PATCH.
   Coverage is measured with `CodeCoverage.runsettings` per project and merged with
   `dotnet-coverage merge -f cobertura`.
+
+## R9: Scope extended to every repurposed field (2026-12-14)
+
+- **Decision**: Fix every table whose length, width, or contents mean something else (spec,
+  Clarifications and the table in the introduction), in this pull request, one commit per model.
+- **Rationale**: Found by reading the generators after the area commit. `AreaDataSelection` mirrors
+  today's values, so it carried the confusion forward under neutral names. The maintainer decided to
+  fix it here. Each fix is data-model only: the same values, read under named fields.
+- **Alternatives**: One issue and follow-up pull requests, one per model. Rejected by the maintainer;
+  it would also leave `AreaDataSelection` documenting fields it should not have.
+
+## R10: Dungeon areas read a descriptor and a quantity
+
+- **Decision**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are `Descriptor@Roll`, read
+  through `IPercentileTypeAndAmountSelector`. The descriptor keys an `AreaDataSelection` in a new
+  collection table, read through `ICollectionDataSelector<AreaDataSelection>.SelectOneFrom`.
+  Descriptors are plain names. The quantity of a type with no specific generator is `1`
+  (`DungeonGenerator` ignores it for them, so nothing a consumer sees changes).
+- **Rationale**: The quantity is a roll (`1d3` doors), and the whole row is a type and an amount, so
+  Infrastructure rolls it (`PercentileTypeAndAmountSelector`). It is EncounterGen's pattern: a name
+  keys the data. A flat selection of its own was the alternative; it needed a new type and a name
+  that is hard to tell from `AreaDataSelection`. A nested type-and-amount plus area selection was
+  rejected: it duplicates the type, carries a dead width, and nothing rolls a nested amount.
+- **Descriptors (14)**: `Parallel passage`, `Hall, straight ahead`, `Hall, 45 degrees left`,
+  `Hall, 45 degrees right`, `Room`, `Chamber` (in both tables), `Hall`, `Door`, `Side passage`,
+  `Turn`, `Stairs`, `Dead end`, `General, trap`, `General, encounter`.
+- **Meaning kept**: a length of `30` is how long the stretch is, and a width of `0` means "the same
+  width as before" (spec, Clarifications). Both stay as they are in the entries.
+
+## R11: Doors
+
+- **Decision**: `DoorDataSelection` with `Type`, `Descriptions`, `HasTrap` (was contents `Trap`),
+  `StuckDC` (was length), and `LockedDC` (was width); `0` means none. The four `Special` rows
+  (`Slides to one side`, `Slides down`, `Slides up`, `Magically reinforced`) are modifiers, not doors:
+  their length is a DC bonus and their width the bonus for non-wooden doors, and `Magically
+  reinforced` replaces the DC where the others add. The phase decides, with the maintainer, whether
+  modifiers are a second selection in the same table (the percentile ranges are shared) or fields on
+  `DoorDataSelection` (`DcBonus`, `NonWoodenDcBonus`, `SetsDC`), and checks `DoorGenerator`'s
+  `Magically reinforced` string comparison.
+- **Rationale**: Both DCs and the trap flag are plain, named values. The modifiers are the only
+  hard part, because one table holds two row shapes.
+
+## R12: Stairs
+
+- **Decision**: `StairsDataSelection` with `Descriptions` (`Chimney`, `Trap door`), `HasChamber` (was
+  contents `Chamber`), `LevelChange` (was length; negative is up), and `DeadEndChance` (was width,
+  a percent).
+
+## R13: Area contents
+
+- **Decision**: `AreaContentsDataSelection` with `Contents` (a list of `Encounter`, `Treasure`,
+  `Trap`), `MinorFeatureQuantity` and `MajorFeatureQuantity` (rolls, was length and width).
+- **Open**: who rolls them. The rolls were rolled by `AreaPercentileSelector`. The phase puts the
+  rolling in one place with `Dice`, as `AreaPercentileSelector` does, and tests that each is rolled
+  once per read.
+
+## R14: Exits
+
+- **Decision**: `ExitDataSelection` with `Type` (`Door` or `Hall`), `AreaSizeThreshold` (was length:
+  an area bigger than this gets one more exit; `0` means never) and `Quantity` (a roll, was width).
+  `RoomExits` and `ChamberExits` have the same shape.
+
+## R15: Special area sizes and caves
+
+- **Decision**: `SpecialAreaSizeDataSelection` with `Size` (was length) and `RollAgain` (was
+  "width greater than zero"; that row's `2000` is added to the size, so it becomes `Size` 2000 and
+  `RollAgain` true). `CaveDataSelection` with `Descriptions`, `Contents`, `Length`, `Width`, and for
+  a double cavern the second cavern's `Length`, `Width`, and `Contents` (was the first two items and
+  the rest of the contents), so `DescriptionConstants.DoubleCavern` as a description stays what it
+  is today and the generator reads named fields.
