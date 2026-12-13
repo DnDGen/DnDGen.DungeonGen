@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-14
 
-**Status**: Draft, awaiting `/speckit-clarify`
+**Status**: Draft, clarified 2026-12-14
 
 **Input**: "Update Infrastructure: use the new TypeAndAmount selectors and Data selectors"
 ([#42](https://github.com/DnDGen/DnDGen.DungeonGen/issues/42)).
@@ -36,9 +36,8 @@ DungeonGen parses three kinds of row by hand today:
 
 ### Session 2026-12-14
 
-Still proposed, confirmed one at a time with `/speckit-clarify`: Q1 and Q4 below.
-
-- Q1: Public API? → A: Unchanged. `Area`, `Trap`, `Contents`, and every `*Constants` class keep
+- Q: Does the public API change? → A: No (not asked: it follows from the DnDGen constitution, which
+  makes internal changes a PATCH). Unchanged. `Area`, `Trap`, `Contents`, and every `*Constants` class keep
   their members and values. The tables are undocumented embedded resources and the selectors are
   `internal`, so the change is invisible to a consumer. A PATCH release (6.0.1) per the DnDGen
   constitution ("internal changes").
@@ -50,8 +49,9 @@ Still proposed, confirmed one at a time with `/speckit-clarify`: Q1 and Q4 below
   stay plain `/` strings? → A: Selection with a `|` list (confirmed 2026-12-14). A list inside any
   row is one `|`-joined section, as in CharacterGen and EncounterGen, and the `/` encoding goes.
   Empty "nothing" rows still read, as an empty list.
-- Q4: Delivery? → A: One pull request, one commit per model (area, trap, list), with work paused
-  after each commit for the maintainer's review, as in EncounterGen.
+- Q: One pull request with a commit per model, or a pull request per model? → A: One pull request,
+  one commit per model (area, trap, list), work paused after each commit for the maintainer's
+  review, one release, 6.0.1 (confirmed 2026-12-14).
 
 ### Background to the questions
 
