@@ -3,82 +3,82 @@
 <percentiles>
   <percentile>
     <lower>1</lower>
-    <content>[Encounter]</content>
+    <content>@@Encounter@0@0</content>
     <upper>18</upper>
   </percentile>
   <percentile>
     <lower>19</lower>
-    <content>[Encounter]{1d6-2x1d8-4}</content>
+    <content>@@Encounter@1d6-2@1d8-4</content>
     <upper>44</upper>
   </percentile>
   <percentile>
     <lower>45</lower>
-    <content>[Encounter/Treasure]</content>
+    <content>@@Encounter|Treasure@0@0</content>
     <upper>45</upper>
   </percentile>
   <percentile>
     <lower>46</lower>
-    <content>[Encounter/Trap]</content>
+    <content>@@Encounter|Trap@0@0</content>
     <upper>46</upper>
   </percentile>
   <percentile>
     <lower>47</lower>
-    <content>[Encounter/Treasure]{1d6-2x1d8-4}</content>
+    <content>@@Encounter|Treasure@1d6-2@1d8-4</content>
     <upper>47</upper>
   </percentile>
   <percentile>
     <lower>48</lower>
-    <content>[Encounter/Trap]{1d6-2x1d8-4}</content>
+    <content>@@Encounter|Trap@1d6-2@1d8-4</content>
     <upper>48</upper>
   </percentile>
   <percentile>
     <lower>49</lower>
-    <content>[Encounter/Treasure/Trap]</content>
+    <content>@@Encounter|Treasure|Trap@0@0</content>
     <upper>49</upper>
   </percentile>
   <percentile>
     <lower>50</lower>
-    <content>[Encounter/Treasure/Trap]{1d6-2x1d8-4}</content>
+    <content>@@Encounter|Treasure|Trap@1d6-2@1d8-4</content>
     <upper>50</upper>
   </percentile>
   <percentile>
     <lower>51</lower>
-    <content>{1d6-2x1d8-4}</content>
+    <content>@@@1d6-2@1d8-4</content>
     <upper>76</upper>
   </percentile>
   <percentile>
     <lower>77</lower>
-    <content>[Treasure]{1d6-2x1d8-4}</content>
+    <content>@@Treasure@1d6-2@1d8-4</content>
     <upper>77</upper>
   </percentile>
   <percentile>
     <lower>78</lower>
-    <content>[Trap]{1d6-2x1d8-4}</content>
+    <content>@@Trap@1d6-2@1d8-4</content>
     <upper>78</upper>
   </percentile>
   <percentile>
     <lower>79</lower>
-    <content>[Treasure/Trap]{1d6-2x1d8-4}</content>
+    <content>@@Treasure|Trap@1d6-2@1d8-4</content>
     <upper>79</upper>
   </percentile>
   <percentile>
     <lower>80</lower>
-    <content>[Treasure]</content>
+    <content>@@Treasure@0@0</content>
     <upper>80</upper>
   </percentile>
   <percentile>
     <lower>81</lower>
-    <content>[Treasure/Trap]</content>
+    <content>@@Treasure|Trap@0@0</content>
     <upper>81</upper>
   </percentile>
   <percentile>
     <lower>82</lower>
-    <content>[Trap]</content>
+    <content>@@Trap@0@0</content>
     <upper>82</upper>
   </percentile>
   <percentile>
     <lower>83</lower>
-    <content></content>
+    <content>@@@0@0</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

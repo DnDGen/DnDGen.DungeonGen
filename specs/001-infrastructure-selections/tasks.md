@@ -127,40 +127,44 @@ and the integration and stress tiers are unchanged and green.
 
 ### Tests first (must fail for the expected reason)
 
-- [ ] T017 [P] [US2] Add `AreaDataSelectionTests` in
+Review rules applied here: `AssertAreaPercentile` is `protected` and non-virtual, the 13 tables tests
+pass descriptions and contents as arrays (no `/`-joined strings), and the selection tests join with
+`AreaDataSelection.Delimiter`.
+
+- [X] T017 [P] [US2] Add `AreaDataSelectionTests` in
   `DnDGen.DungeonGen.Tests.Unit/Selectors/Selections/AreaDataSelectionTests.cs`: defaults
   (`Type` empty, lists empty, dimensions `"0"`), `SectionCountIsFive`, `Map` both ways, empty
   descriptions and contents, a list of one and of many, a roll dimension
   (`1d12*5+250`). Create `DataIndexConstants.cs` and an empty `AreaDataSelection` shell so the tests
   compile; see them fail
-- [ ] T018 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Selectors/AreaPercentileSelectorTests.cs`
+- [X] T018 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Selectors/AreaPercentileSelectorTests.cs`
   to mock `IPercentileDataSelector<AreaDataSelection>` and `Dice`, keeping every case it has today
   (type only, descriptions, contents, length, width, length only, width only, no dimensions, roll
   expressions, many descriptions and contents); see them fail
-- [ ] T019 [P] [US2] Change the `AreaPercentile(...)` overloads in
+- [X] T019 [P] [US2] Change the `AreaPercentile(...)` overloads in
   `DnDGen.DungeonGen.Tests.Integration.Tables/AreaPercentileTests.cs` to build the expected row
   with `DataHelper.Parse(new AreaDataSelection { ... })` (splitting the `/` description and
   contents arguments into lists, dimensions as strings), so the 13 area tables tests need no
   edit; see them fail against the old tables
-- [ ] T020 [P] [US2] Add to `DnDGen.DungeonGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
+- [X] T020 [P] [US2] Add to `DnDGen.DungeonGen.Tests.Integration.IoC/Modules/SelectorModuleTests.cs`
   a test that `IPercentileDataSelector<AreaDataSelection>` resolves; see it fail
 
 ### Implementation
 
-- [ ] T021 [US2] Implement `AreaDataSelection` in
+- [X] T021 [US2] Implement `AreaDataSelection` in
   `DnDGen.DungeonGen/Selectors/Selections/AreaDataSelection.cs` and its indices in
   `DnDGen.DungeonGen/Tables/DataIndexConstants.cs` (data-model.md); T017 passes
-- [ ] T022 [US2] Bind it in `DnDGen.DungeonGen/IoC/Modules/SelectorsModule.cs` with
+- [X] T022 [US2] Bind it in `DnDGen.DungeonGen/IoC/Modules/SelectorsModule.cs` with
   `Kernel.BindDataSelection<AreaDataSelection>()`; T020 passes
-- [ ] T023 [US2] Rewrite `DnDGen.DungeonGen/Selectors/AreaPercentileSelector.cs` to take
+- [X] T023 [US2] Rewrite `DnDGen.DungeonGen/Selectors/AreaPercentileSelector.cs` to take
   `IPercentileDataSelector<AreaDataSelection>` and `Dice`, map the selection to `Area`, and roll
   length and width once per read; delete every `IndexOf`, `Substring`, and `Split`; T018 passes
-- [ ] T024 [US1] Write the throwaway conversion script and rewrite the 13 tables under
+- [X] T024 [US1] Write the throwaway conversion script and rewrite the 13 tables under
   `DnDGen.DungeonGen/Tables/Areas` (`Caves`, `Chambers`, `DoorTypes`, `Halls`, `Rooms`, `SpecialHall`,
   `Stairs`, `Contents`, `SpecialAreaSizes`, `DungeonAreaFromDoor`, `DungeonAreaFromHall`,
   `ChamberExits`, `RoomExits`) to the area grammar, including the empty `Contents` row as `@@@0@0`;
   T019 passes
-- [ ] T025 [US3] Verify; record the Coverage log row
+- [X] T025 [US3] Verify; record the Coverage log row
 
 - [ ] T026 [US3] Commit and stop: "Read area rows through AreaDataSelection". Wait for the
   maintainer's review
@@ -239,6 +243,8 @@ pattern on the smallest model. Stop after each commit for review (FR-007).
 | Baseline (`main`, `ba5e3ea`) | 100% (821 of 821) | no branch data in the Cobertura report; blocks 100% (1,193 of 1,193) | The CI report (`dotnet-coverage merge`, Cobertura) carries no branch rates, so "branch" is held by block coverage, which is 100%. Both must stay 100% |
 
 | Traps (commit 2) | 100% (858 of 858) | blocks 100%, 0 not covered | 374 unit, 22 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical to the baseline snapshot |
+
+| Areas (commit 3) | 100% (840 of 840) | blocks 100%, 0 not covered | 434 unit, 23 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; only the two list `Split('/')` calls remain |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

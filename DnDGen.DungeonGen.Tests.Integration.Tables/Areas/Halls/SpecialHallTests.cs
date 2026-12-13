@@ -21,18 +21,18 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
             AssertTableIsComplete();
         }
 
-        [TestCase(1, 20, AreaTypeConstants.Hall, "", "Columns down center", 30, 40)]
-        [TestCase(21, 35, AreaTypeConstants.Hall, "", "Double row of columns", 30, 40)]
-        [TestCase(36, 50, AreaTypeConstants.Hall, "", "Double row of columns", 30, 50)]
-        [TestCase(51, 60, AreaTypeConstants.Hall, "", ContentsConstants.Gallery, 30, 50)]
-        [TestCase(61, 75, AreaTypeConstants.Hall, "", ContentsConstants.Stream, 30, 10)]
-        [TestCase(76, 85, AreaTypeConstants.Hall, "", ContentsConstants.River, 40, 10)]
-        [TestCase(86, 90, AreaTypeConstants.Hall, "", ContentsConstants.River, 60, 10)]
-        [TestCase(91, 95, AreaTypeConstants.Hall, "", ContentsConstants.River, 80, 10)]
-        [TestCase(96, 100, AreaTypeConstants.Hall, "", ContentsConstants.Chasm, 40, 10)]
-        public override void AreaPercentile(int lower, int upper, string areaType, string description, string contents, int length, int width)
+        [TestCase(1, 20, AreaTypeConstants.Hall, new string[0], new[] { "Columns down center" }, 30, 40)]
+        [TestCase(21, 35, AreaTypeConstants.Hall, new string[0], new[] { "Double row of columns" }, 30, 40)]
+        [TestCase(36, 50, AreaTypeConstants.Hall, new string[0], new[] { "Double row of columns" }, 30, 50)]
+        [TestCase(51, 60, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.Gallery }, 30, 50)]
+        [TestCase(61, 75, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.Stream }, 30, 10)]
+        [TestCase(76, 85, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.River }, 40, 10)]
+        [TestCase(86, 90, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.River }, 60, 10)]
+        [TestCase(91, 95, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.River }, 80, 10)]
+        [TestCase(96, 100, AreaTypeConstants.Hall, new string[0], new[] { ContentsConstants.Chasm }, 40, 10)]
+        public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
         {
-            base.AreaPercentile(lower, upper, areaType, description, contents, length, width);
+            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
         }
     }
 }

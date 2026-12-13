@@ -3,47 +3,47 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Hall[Columns down center]{30x40}</content>
+        <content>Hall@@Columns down center@30@40</content>
         <upper>20</upper>
     </percentile>
   <percentile>
     <lower>21</lower>
-    <content>Hall[Double row of columns]{30x40}</content>
+    <content>Hall@@Double row of columns@30@40</content>
     <upper>35</upper>
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>Hall[Double row of columns]{30x50}</content>
+    <content>Hall@@Double row of columns@30@50</content>
     <upper>50</upper>
   </percentile>
   <percentile>
     <lower>51</lower>
-    <content>Hall[columns 10' on right and left, supporting 10' wide upper galleries 20' up]{30x50}</content>
+    <content>Hall@@columns 10' on right and left, supporting 10' wide upper galleries 20' up@30@50</content>
     <upper>60</upper>
   </percentile>
   <percentile>
     <lower>61</lower>
-    <content>Hall[Stream bisects the passage]{30x10}</content>
+    <content>Hall@@Stream bisects the passage@30@10</content>
     <upper>75</upper>
   </percentile>
     <percentile>
         <lower>76</lower>
-        <content>Hall[River bisects the passage]{40x10}</content>
+        <content>Hall@@River bisects the passage@40@10</content>
         <upper>85</upper>
     </percentile>
     <percentile>
         <lower>86</lower>
-      <content>Hall[River bisects the passage]{60x10}</content>
+      <content>Hall@@River bisects the passage@60@10</content>
         <upper>90</upper>
     </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Hall[River bisects the passage]{80x10}</content>
+    <content>Hall@@River bisects the passage@80@10</content>
     <upper>95</upper>
   </percentile>
   <percentile>
     <lower>96</lower>
-    <content>Hall[Chasm bisects the passage]{40x10}</content>
+    <content>Hall@@Chasm bisects the passage@40@10</content>
     <upper>100</upper>
     </percentile>
 </percentiles>

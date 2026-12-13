@@ -27,15 +27,15 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
             AssertTableIsComplete();
         }
 
-        [TestCase(1, 20, SidePassageConstants.ParallelPassage, "", "", 30, 1)]
-        [TestCase(21, 40, AreaTypeConstants.Hall, "Straight ahead", "", 30, 0)]
-        [TestCase(41, 45, AreaTypeConstants.Hall, "45 degrees left", "", 30, 0)]
-        [TestCase(46, 50, AreaTypeConstants.Hall, "45 degrees right", "", 30, 0)]
-        [TestCase(51, 90, AreaTypeConstants.Room, "", "", 0, 1)]
-        [TestCase(91, 100, AreaTypeConstants.Chamber, "", "", 0, 1)]
-        public override void AreaPercentile(int lower, int upper, string areaType, string description, string contents, int length, int width)
+        [TestCase(1, 20, SidePassageConstants.ParallelPassage, new string[0], new string[0], 30, 1)]
+        [TestCase(21, 40, AreaTypeConstants.Hall, new[] { "Straight ahead" }, new string[0], 30, 0)]
+        [TestCase(41, 45, AreaTypeConstants.Hall, new[] { "45 degrees left" }, new string[0], 30, 0)]
+        [TestCase(46, 50, AreaTypeConstants.Hall, new[] { "45 degrees right" }, new string[0], 30, 0)]
+        [TestCase(51, 90, AreaTypeConstants.Room, new string[0], new string[0], 0, 1)]
+        [TestCase(91, 100, AreaTypeConstants.Chamber, new string[0], new string[0], 0, 1)]
+        public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
         {
-            base.AreaPercentile(lower, upper, areaType, description, contents, length, width);
+            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
 
             var expectedWidth = Convert.ToInt32(AreaGeneratorFactory.HasSpecificGenerator(areaType));
             Assert.That(width, Is.EqualTo(expectedWidth));

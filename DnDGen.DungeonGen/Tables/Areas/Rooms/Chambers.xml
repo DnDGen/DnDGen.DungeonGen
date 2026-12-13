@@ -3,37 +3,37 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Chamber{20x20}</content>
+        <content>Chamber@@@20@20</content>
         <upper>20</upper>
     </percentile>
   <percentile>
     <lower>21</lower>
-    <content>Chamber{30x30}</content>
+    <content>Chamber@@@30@30</content>
     <upper>30</upper>
   </percentile>
     <percentile>
         <lower>31</lower>
-        <content>Chamber{40x40}</content>
+        <content>Chamber@@@40@40</content>
         <upper>40</upper>
     </percentile>
     <percentile>
         <lower>41</lower>
-        <content>Chamber{20x30}</content>
+        <content>Chamber@@@20@30</content>
         <upper>65</upper>
     </percentile>
     <percentile>
         <lower>66</lower>
-        <content>Chamber{30x50}</content>
+        <content>Chamber@@@30@50</content>
         <upper>75</upper>
     </percentile>
     <percentile>
         <lower>76</lower>
-        <content>Chamber{40x60}</content>
+        <content>Chamber@@@40@60</content>
         <upper>85</upper>
     </percentile>
   <percentile>
     <lower>86</lower>
-    <content>Special</content>
+    <content>Special@@@0@0</content>
     <upper>100</upper>
     </percentile>
 </percentiles>

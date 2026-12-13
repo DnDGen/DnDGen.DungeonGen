@@ -3,42 +3,42 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Cave{40x60}</content>
+        <content>Cave@@@40@60</content>
         <upper>25</upper>
     </percentile>
   <percentile>
     <lower>26</lower>
-    <content>Cave{50x75}</content>
+    <content>Cave@@@50@75</content>
     <upper>35</upper>
   </percentile>
     <percentile>
         <lower>36</lower>
-        <content>Cave(Double cavern)[60/60]{20x30}</content>
+        <content>Cave@Double cavern@60|60@20@30</content>
         <upper>45</upper>
     </percentile>
     <percentile>
         <lower>46</lower>
-        <content>Cave(Double cavern)[80/90/Pool]{35x50}</content>
+        <content>Cave@Double cavern@80|90|Pool@35@50</content>
         <upper>55</upper>
     </percentile>
     <percentile>
         <lower>56</lower>
-        <content>Cave[Pool]{95x125}</content>
+        <content>Cave@@Pool@95@125</content>
         <upper>70</upper>
     </percentile>
     <percentile>
         <lower>71</lower>
-        <content>Cave{125x150}</content>
+        <content>Cave@@@125@150</content>
         <upper>80</upper>
     </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Cave{150x200}</content>
+    <content>Cave@@@150@200</content>
     <upper>90</upper>
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Cave[Lake]{1d12*5+250x1d12*5+350}</content>
+    <content>Cave@@Lake@1d12*5+250@1d12*5+350</content>
     <upper>100</upper>
     </percentile>
 </percentiles>
