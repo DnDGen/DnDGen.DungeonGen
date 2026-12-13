@@ -13,19 +13,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         [Inject]
         internal AreaGeneratorFactory AreaGeneratorFactory { get; set; }
 
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.DungeonAreaFromDoor;
-            }
-        }
+        protected override string tableName => TableNameConstants.DungeonAreaFromDoor;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 20, SidePassageConstants.ParallelPassage, new string[0], new string[0], 30, 1)]
         [TestCase(21, 40, AreaTypeConstants.Hall, new[] { "Straight ahead" }, new string[0], 30, 0)]

@@ -7,19 +7,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class RoomExitsTests : AreaPercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.RoomExits;
-            }
-        }
+        protected override string tableName => TableNameConstants.RoomExits;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 15, AreaTypeConstants.Door, new string[0], new string[0], 600, 1)]
         [TestCase(16, 30, AreaTypeConstants.Door, new string[0], new string[0], 600, 2)]
@@ -28,14 +19,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(61, 75, AreaTypeConstants.Door, new string[0], new string[0], 1600, 0)]
         [TestCase(91, 100, AreaTypeConstants.Hall, new string[0], new string[0], 0, 1)]
         public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
-        {
-            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
-        }
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
 
         [TestCase(76, 90, AreaTypeConstants.Door, new string[0], new string[0], 0, "1d4")]
         public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, string width)
-        {
-            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
-        }
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

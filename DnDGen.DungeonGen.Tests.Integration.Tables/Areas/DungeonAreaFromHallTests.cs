@@ -13,19 +13,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         [Inject]
         internal AreaGeneratorFactory AreaGeneratorFactory { get; set; }
 
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.DungeonAreaFromHall;
-            }
-        }
+        protected override string tableName => TableNameConstants.DungeonAreaFromHall;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 10, AreaTypeConstants.Hall, new string[0], new string[0], 30, 0)]
         [TestCase(26, 50, AreaTypeConstants.SidePassage, new string[0], new string[0], 30, 1)]
@@ -45,8 +36,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
 
         [TestCase(11, 25, AreaTypeConstants.Door, new string[0], new string[0], 0, "1d3")]
         public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, string width)
-        {
-            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
-        }
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

@@ -6,19 +6,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class SpecialAreaSizesTests : AreaPercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.SpecialAreaSizes;
-            }
-        }
+        protected override string tableName => TableNameConstants.SpecialAreaSizes;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 15, "", new string[0], new string[0], 500, 0)]
         [TestCase(16, 30, "", new string[0], new string[0], 900, 0)]
@@ -28,8 +19,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(61, 70, "", new string[0], new string[0], 3400, 0)]
         [TestCase(71, 100, "", new string[0], new string[0], 0, 2000)]
         public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
-        {
-            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
-        }
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

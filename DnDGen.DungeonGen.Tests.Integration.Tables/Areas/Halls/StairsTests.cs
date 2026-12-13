@@ -7,19 +7,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class StairsTests : AreaPercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.Stairs;
-            }
-        }
+        protected override string tableName => TableNameConstants.Stairs;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 30, AreaTypeConstants.Stairs, new string[0], new string[0], 1, 5)]
         [TestCase(31, 35, AreaTypeConstants.Stairs, new string[0], new string[0], 2, 10)]
@@ -31,8 +22,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         [TestCase(81, 85, AreaTypeConstants.Stairs, new[] { DescriptionConstants.TrapDoor }, new string[0], 2, 0)]
         [TestCase(86, 100, AreaTypeConstants.Stairs, new string[0], new[] { AreaTypeConstants.Chamber }, 1, 0)]
         public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
-        {
-            AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
-        }
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }
