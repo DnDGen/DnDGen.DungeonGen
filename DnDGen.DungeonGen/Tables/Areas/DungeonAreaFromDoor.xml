@@ -3,32 +3,32 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Parallel passage@@@30@1</content>
+        <content>Parallel passage@1</content>
         <upper>20</upper>
     </percentile>
     <percentile>
         <lower>21</lower>
-        <content>Hall@Straight ahead@@30@0</content>
+        <content>Hall, straight ahead@1</content>
         <upper>40</upper>
     </percentile>
     <percentile>
         <lower>41</lower>
-        <content>Hall@45 degrees left@@30@0</content>
+        <content>Hall, 45 degrees left@1</content>
         <upper>45</upper>
     </percentile>
     <percentile>
         <lower>46</lower>
-        <content>Hall@45 degrees right@@30@0</content>
+        <content>Hall, 45 degrees right@1</content>
         <upper>50</upper>
     </percentile>
     <percentile>
         <lower>51</lower>
-        <content>Room@@@0@1</content>
+        <content>Room@1</content>
         <upper>90</upper>
     </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Chamber@@@0@1</content>
+    <content>Chamber@1</content>
     <upper>100</upper>
     </percentile>
 </percentiles>

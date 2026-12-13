@@ -218,22 +218,22 @@ rule is in the conventions above.
 
 **Independent test**: The two tables tests, the new descriptors test, `DungeonGeneratorTests`, and the IoC tests pass; integration and stress are unchanged and green.
 
-**Open**: where the descriptor-to-`Area` mapping lives (a shared mapper class or a method both selectors call) is decided in this phase and recorded in `research.md` (R10).
+**Decided**: the `AreaDataSelection`-to-`Area` mapping (with the dimension rolls) is an injected `IAreaDataMapper`, shared by `AreaPercentileSelector` and the new `DungeonAreaSelector`, which returns an `AreaQuantity` (the area and its quantity). The 20 mapping tests moved to `AreaDataMapperTests` (research R10).
 
 ### Tests first
 
-- [ ] T037 [P] [US2] Add a `CollectionTests` base to `DnDGen.DungeonGen.Tests.Integration.Tables` (modelled on EncounterGen's) and `DungeonAreaDescriptorsTests` in `Areas/`: each of the 14 descriptors maps to its `AreaDataSelection` (keeping every `30` length and `0` width, spec Clarifications), and the table's entries are exactly the descriptors the two percentile tables use; see it fail
-- [ ] T038 [P] [US2] Add an `AssertTypeAndAmountPercentile` helper (protected, non-virtual) in `Tests.Integration.Tables` and rewrite `Areas/DungeonAreaFromDoorTests.cs` and `DungeonAreaFromHallTests.cs` to assert each row as `DataHelper.Parse(new TypeAndAmountDataSelection { Type, Roll })`, dropping the `HasSpecificGenerator == width` assertion (each row's amount is explicit: `1d3` for `Door`, `1` otherwise); see them fail
-- [ ] T039 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/DungeonGeneratorTests.cs` for the new selector: quantity as a count of generator runs (0, 1, many), pass-through types, `NeedToGenerateNewHall`, the lone-hall width reset; see them fail
-- [ ] T040 [P] [US2] Add IoC tests that `IPercentileTypeAndAmountSelector` and `ICollectionDataSelector<AreaDataSelection>` resolve, and a unit test for the new `TableNameConstants` value (`AreaDescriptors`); see them fail
+- [X] T037 [P] [US2] Add a `CollectionTests` base to `DnDGen.DungeonGen.Tests.Integration.Tables` (modelled on EncounterGen's) and `DungeonAreaDescriptorsTests` in `Areas/`: each of the 14 descriptors maps to its `AreaDataSelection` (keeping every `30` length and `0` width, spec Clarifications), and the table's entries are exactly the descriptors the two percentile tables use; see it fail
+- [X] T038 [P] [US2] Add an `AssertTypeAndAmountPercentile` helper (protected, non-virtual) in `Tests.Integration.Tables` and rewrite `Areas/DungeonAreaFromDoorTests.cs` and `DungeonAreaFromHallTests.cs` to assert each row as `DataHelper.Parse(new TypeAndAmountDataSelection { Type, Roll })`, dropping the `HasSpecificGenerator == width` assertion (each row's amount is explicit: `1d3` for `Door`, `1` otherwise); see them fail
+- [X] T039 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/DungeonGeneratorTests.cs` for the new selector: quantity as a count of generator runs (0, 1, many), pass-through types, `NeedToGenerateNewHall`, the lone-hall width reset; see them fail
+- [X] T040 [P] [US2] Add IoC tests that `IPercentileTypeAndAmountSelector` and `ICollectionDataSelector<AreaDataSelection>` resolve, and a unit test for the new `TableNameConstants` value (`AreaDescriptors`); see them fail
 
 ### Implementation
 
-- [ ] T041 [US2] Add `AreaDescriptors.xml` under `DnDGen.DungeonGen/Tables/Areas` with its `<EmbeddedResource>` and `TableNameConstants.AreaDescriptors`, writing the 14 entries with a throwaway script that reads today's rows (each entry equals the old row's type, descriptions, contents, length, and width with the width set to `0`)
-- [ ] T042 [US2] Add a small internal selector that reads a descriptor and quantity from a table and returns the `Area` and the quantity, sharing one `AreaDataSelection`-to-`Area` mapping with `AreaPercentileSelector` (extracted, not copied); bind it in `SelectorsModule.cs`
-- [ ] T043 [US2] Change `DnDGen.DungeonGen/Generators/DungeonGenerator.cs` to use it: loop the quantity instead of `area.Width-- > 0`, keep every other branch as it is; the generator tests pass
-- [ ] T044 [US2] Rewrite the two tables to `Descriptor@Roll` with the script (the quantity of a type with no specific generator is `1`, research R10); the tables tests pass
-- [ ] T045 [US3] Verify; record the Coverage log row
+- [X] T041 [US2] Add `AreaDescriptors.xml` under `DnDGen.DungeonGen/Tables/Areas` with its `<EmbeddedResource>` and `TableNameConstants.AreaDescriptors`, writing the 14 entries with a throwaway script that reads today's rows (each entry equals the old row's type, descriptions, contents, length, and width with the width set to `0`)
+- [X] T042 [US2] Add a small internal selector that reads a descriptor and quantity from a table and returns the `Area` and the quantity, sharing one `AreaDataSelection`-to-`Area` mapping with `AreaPercentileSelector` (extracted, not copied); bind it in `SelectorsModule.cs`
+- [X] T043 [US2] Change `DnDGen.DungeonGen/Generators/DungeonGenerator.cs` to use it: loop the quantity instead of `area.Width-- > 0`, keep every other branch as it is; the generator tests pass
+- [X] T044 [US2] Rewrite the two tables to `Descriptor@Roll` with the script (the quantity of a type with no specific generator is `1`, research R10); the tables tests pass
+- [X] T045 [US3] Verify; record the Coverage log row
 - [ ] T046 [US3] Commit and stop: "Read dungeon areas as a descriptor and a quantity". Wait for the maintainer's review
 
 ## Phase 6: Doors (commit 6) [US1] [US2] [US3]
@@ -393,6 +393,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Areas (commit 3) | 100% (840 of 840) | blocks 100%, 0 not covered | 434 unit, 23 IoC, 565 tables, 1 integration, 2 stress tests pass; public surface identical; only the two list `Split('/')` calls remain |
 
 | Lists (commit 4, redone with collection tables) | 100% (837 of 837) | blocks 100%, 0 not covered | 437 unit, 23 IoC, 577 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
+
+| Dungeon areas (commit 5) | 100% (855 of 855) | blocks 100%, 0 not covered | 446 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutations of the loop bound and the amount are each caught |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

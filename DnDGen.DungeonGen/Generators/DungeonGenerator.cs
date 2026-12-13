@@ -13,21 +13,21 @@ namespace DnDGen.DungeonGen.Generators
 {
     internal class DungeonGenerator : IDungeonGenerator
     {
-        private readonly IAreaPercentileSelector areaPercentileSelector;
+        private readonly IDungeonAreaSelector dungeonAreaSelector;
         private readonly AreaGeneratorFactory areaGeneratorFactory;
         private readonly ITrapGenerator trapGenerator;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEnumerable<string> waterContents;
         private readonly IEncounterGenerator encounterGenerator;
 
-        public DungeonGenerator(IAreaPercentileSelector areaPercentileSelector,
+        public DungeonGenerator(IDungeonAreaSelector dungeonAreaSelector,
             AreaGeneratorFactory areaGeneratorFactory,
             ITrapGenerator trapGenerator,
             IPercentileSelector percentileSelector,
             IEncounterGenerator encounterGenerator)
         {
             this.areaGeneratorFactory = areaGeneratorFactory;
-            this.areaPercentileSelector = areaPercentileSelector;
+            this.dungeonAreaSelector = dungeonAreaSelector;
             this.trapGenerator = trapGenerator;
             this.percentileSelector = percentileSelector;
             this.encounterGenerator = encounterGenerator;
@@ -103,7 +103,8 @@ namespace DnDGen.DungeonGen.Generators
 
         private IEnumerable<Area> GenerateAreas(int dungeonLevel, EncounterSpecifications environment, string tableName)
         {
-            var area = areaPercentileSelector.SelectFrom(tableName);
+            var selection = dungeonAreaSelector.SelectFrom(tableName);
+            var area = selection.Area;
 
             if (NeedToGenerateNewHall(area, tableName))
             {
@@ -120,7 +121,7 @@ namespace DnDGen.DungeonGen.Generators
             var areaGenerator = areaGeneratorFactory.Build(area.Type);
             var specificAreas = new List<Area>();
 
-            while (area.Width-- > 0)
+            for (var i = 0; i < selection.Quantity; i++)
             {
                 var newAreas = areaGenerator.Generate(dungeonLevel, environment);
                 specificAreas.AddRange(newAreas);

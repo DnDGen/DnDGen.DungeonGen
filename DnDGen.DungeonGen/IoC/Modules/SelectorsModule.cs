@@ -10,6 +10,8 @@ namespace DnDGen.DungeonGen.IoC.Modules
         public override void Load()
         {
             Bind<IAreaPercentileSelector>().To<AreaPercentileSelector>();
+            Bind<IAreaDataMapper>().To<AreaDataMapper>();
+            Bind<IDungeonAreaSelector>().To<DungeonAreaSelector>();
 
             Kernel.BindDataSelection<AreaDataSelection>();
             Kernel.BindDataSelection<TrapDataSelection>();

@@ -18,7 +18,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
     public class DungeonGeneratorTests
     {
         private IDungeonGenerator dungeonGenerator;
-        private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
+        private Mock<IDungeonAreaSelector> mockDungeonAreaSelector;
         private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
         private Mock<ITrapGenerator> mockTrapGenerator;
@@ -26,17 +26,19 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         private Mock<AreaGenerator> mockHallGenerator;
         private EncounterSpecifications specifications;
 
+        private static AreaQuantity Selected(Area area, int quantity = 1) => new(area, quantity);
+
         [SetUp]
         public void Setup()
         {
-            mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
+            mockDungeonAreaSelector = new Mock<IDungeonAreaSelector>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
             mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
             mockTrapGenerator = new Mock<ITrapGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockHallGenerator = new Mock<AreaGenerator>();
             dungeonGenerator = new DungeonGenerator(
-                mockAreaPercentileSelector.Object,
+                mockDungeonAreaSelector.Object,
                 mockAreaGeneratorFactory.Object,
                 mockTrapGenerator.Object,
                 mockPercentileSelector.Object,
@@ -55,7 +57,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateHallAreasFromTable()
         {
             var areaFromHall = new Area();
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall));
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
             Assert.That(areas, Contains.Item(areaFromHall));
@@ -74,8 +76,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromHall.Type = "area type";
             areaFromHall.Contents.Miscellaneous = new[] { "contents 3", "contents 4" };
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(areaReroll).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(areaReroll)).Returns(Selected(areaFromHall));
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
             var firstArea = areas.First();
@@ -111,8 +113,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromHall.Type = "area type";
             areaFromHall.Contents.Miscellaneous = new[] { "contents 3", "contents 4" };
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(areaReroll).Returns(otherAreaReroll).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(areaReroll)).Returns(Selected(otherAreaReroll)).Returns(Selected(areaFromHall));
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
             Assert.That(areas.Count, Is.EqualTo(3));
@@ -138,9 +140,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -162,8 +163,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -195,10 +195,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(generalArea).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -224,10 +223,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(generalArea).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -283,10 +281,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(generalArea).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -348,10 +345,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(generalArea).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -383,8 +379,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -415,8 +410,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -457,8 +451,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -497,7 +490,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromHall.Width = 42;
             areaFromHall.Length = 600;
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall));
 
             var area = dungeonGenerator.GenerateFromHall(9266, specifications).Single();
             Assert.That(area, Is.EqualTo(areaFromHall));
@@ -518,8 +511,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromHall.Width = 42;
             areaFromHall.Length = 600;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
-                .Returns(generalArea).Returns(areaFromHall);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromHall));
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
             Assert.That(areas, Contains.Item(generalArea));
@@ -537,8 +530,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -568,9 +560,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromHall)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -598,7 +589,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateDoorAreasFromTable()
         {
             var areaFromDoor = new Area();
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(areaFromDoor);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(Selected(areaFromDoor));
 
             var areas = dungeonGenerator.GenerateFromDoor(9266, specifications);
             Assert.That(areas, Contains.Item(areaFromDoor));
@@ -617,8 +608,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromDoor.Type = "area type";
             areaFromDoor.Contents.Miscellaneous = new[] { "contents 3", "contents 4" };
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(areaReroll).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(areaReroll)).Returns(Selected(areaFromDoor));
 
             var areas = dungeonGenerator.GenerateFromDoor(9266, specifications);
             var firstArea = areas.First();
@@ -654,8 +645,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromDoor.Type = "area type";
             areaFromDoor.Contents.Miscellaneous = new[] { "contents 3", "contents 4" };
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(areaReroll).Returns(otherAreaReroll).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(areaReroll)).Returns(Selected(otherAreaReroll)).Returns(Selected(areaFromDoor));
 
             var areas = dungeonGenerator.GenerateFromDoor(9266, specifications).ToList();
             Assert.That(areas.Count, Is.EqualTo(3));
@@ -681,9 +672,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 1;
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(areaFromDoor);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(Selected(areaFromDoor, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -704,8 +694,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 2;
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(areaFromDoor);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(Selected(areaFromDoor, 2));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -737,10 +726,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(generalArea).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromDoor, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -766,10 +754,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(generalArea).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromDoor, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -825,10 +812,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(generalArea).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromDoor, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -890,10 +876,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areaFromDoor = new Area();
             areaFromDoor.Type = "area type";
-            areaFromDoor.Width = 1;
 
-            mockAreaPercentileSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
-                .Returns(generalArea).Returns(areaFromDoor);
+            mockDungeonAreaSelector.SetupSequence(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor))
+                .Returns(Selected(generalArea)).Returns(Selected(areaFromDoor, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -925,9 +910,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         {
             var areaFromHall = new Area();
             areaFromHall.Type = "area type";
-            areaFromHall.Width = 1;
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(areaFromHall);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(Selected(areaFromHall, 1));
 
             var mockAreaGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
@@ -960,7 +944,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             areaFromDoor.Length = 600;
             areaFromDoor.Descriptions = new[] { "a u-turn of chaos" };
 
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(areaFromDoor);
+            mockDungeonAreaSelector.Setup(s => s.SelectFrom(TableNameConstants.DungeonAreaFromDoor)).Returns(Selected(areaFromDoor));
 
             var newHall = new Area();
             newHall.Length = 1337;

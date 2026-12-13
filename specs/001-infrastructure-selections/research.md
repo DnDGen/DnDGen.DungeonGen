@@ -118,6 +118,10 @@ decisions, with what was checked on 2026-12-14.
   keys the data. A flat selection of its own was the alternative; it needed a new type and a name
   that is hard to tell from `AreaDataSelection`. A nested type-and-amount plus area selection was
   rejected: it duplicates the type, carries a dead width, and nothing rolls a nested amount.
+- **Mapping (decided in the phase)**: the `AreaDataSelection`-to-`Area` mapping and its dimension rolls
+  are an injected `IAreaDataMapper`, shared by `AreaPercentileSelector` and the new
+  `DungeonAreaSelector`; the latter returns an `AreaQuantity` (the area and its quantity), which
+  `DungeonGenerator` loops. `DungeonGenerator` no longer uses `IAreaPercentileSelector`.
 - **Descriptors (14)**: `Parallel passage`, `Hall, straight ahead`, `Hall, 45 degrees left`,
   `Hall, 45 degrees right`, `Room`, `Chamber` (in both tables), `Hall`, `Door`, `Side passage`,
   `Turn`, `Stairs`, `Dead end`, `General, trap`, `General, encounter`.
