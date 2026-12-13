@@ -1,11 +1,13 @@
 ﻿using DnDGen.DungeonGen.Generators.ContentGenerators;
 using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
+using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -13,21 +15,27 @@ namespace DnDGen.DungeonGen.Generators
 {
     internal class DungeonGenerator : IDungeonGenerator
     {
-        private readonly IDungeonAreaSelector dungeonAreaSelector;
+        private readonly IPercentileTypeAndAmountSelector typeAndAmountSelector;
+        private readonly ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector;
+        private readonly Dice dice;
         private readonly AreaGeneratorFactory areaGeneratorFactory;
         private readonly ITrapGenerator trapGenerator;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEnumerable<string> waterContents;
         private readonly IEncounterGenerator encounterGenerator;
 
-        public DungeonGenerator(IDungeonAreaSelector dungeonAreaSelector,
+        public DungeonGenerator(IPercentileTypeAndAmountSelector typeAndAmountSelector,
+            ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector,
+            Dice dice,
             AreaGeneratorFactory areaGeneratorFactory,
             ITrapGenerator trapGenerator,
             IPercentileSelector percentileSelector,
             IEncounterGenerator encounterGenerator)
         {
             this.areaGeneratorFactory = areaGeneratorFactory;
-            this.dungeonAreaSelector = dungeonAreaSelector;
+            this.typeAndAmountSelector = typeAndAmountSelector;
+            this.areaDescriptorSelector = areaDescriptorSelector;
+            this.dice = dice;
             this.trapGenerator = trapGenerator;
             this.percentileSelector = percentileSelector;
             this.encounterGenerator = encounterGenerator;
@@ -103,31 +111,37 @@ namespace DnDGen.DungeonGen.Generators
 
         private IEnumerable<Area> GenerateAreas(int dungeonLevel, EncounterSpecifications environment, string tableName)
         {
-            var selection = dungeonAreaSelector.SelectFrom(tableName);
-            var area = selection.Area;
+            var typeAndAmount = typeAndAmountSelector.SelectFrom(Config.Name, tableName);
+            var areas = new List<Area>();
 
+            for (var i = 0; i < typeAndAmount.Amount; i++)
+            {
+                var selection = areaDescriptorSelector.SelectOneFrom(Config.Name, TableNameConstants.AreaDescriptors, typeAndAmount.Type);
+                var area = Area.From(selection, dice);
+                var newAreas = GenerateArea(area, dungeonLevel, environment, tableName);
+
+                areas.AddRange(newAreas);
+            }
+
+            return areas;
+        }
+
+        private IEnumerable<Area> GenerateArea(Area area, int dungeonLevel, EncounterSpecifications environment, string tableName)
+        {
             if (NeedToGenerateNewHall(area, tableName))
             {
                 var hallGenerator = areaGeneratorFactory.Build(AreaTypeConstants.Hall);
                 var newHall = hallGenerator.Generate(dungeonLevel, environment).Single();
                 newHall.Descriptions = newHall.Descriptions.Union(area.Descriptions);
 
-                return new[] { newHall };
+                return [newHall];
             }
 
             if (areaGeneratorFactory.HasSpecificGenerator(area.Type) == false)
-                return new[] { area };
+                return [area];
 
             var areaGenerator = areaGeneratorFactory.Build(area.Type);
-            var specificAreas = new List<Area>();
-
-            for (var i = 0; i < selection.Quantity; i++)
-            {
-                var newAreas = areaGenerator.Generate(dungeonLevel, environment);
-                specificAreas.AddRange(newAreas);
-            }
-
-            return specificAreas;
+            return areaGenerator.Generate(dungeonLevel, environment);
         }
 
         private bool NeedToGenerateNewHall(Area area, string tablename)

@@ -38,6 +38,10 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
+- A selection becomes a model through an internal static `Model.From(selection, ...)` factory, with an
+  injected `Dice` where the selection holds rolls, as `Attack.From`, `Feat.From`, and `Damage.From` do
+  (I.1). No `*Mapper` classes (the name belongs to Infrastructure's mappers). A selection that holds
+  rolls is read again, and rolled again, for each model built from it (review of commit 5).
 - A selection whose only field is a list is a collection. Where the table is a percentile table, the
   percentile row returns a plain key and a collection table holds the list; where several fields sit
   in one row, a selection is right (review of commit 4).
@@ -218,7 +222,7 @@ rule is in the conventions above.
 
 **Independent test**: The two tables tests, the new descriptors test, `DungeonGeneratorTests`, and the IoC tests pass; integration and stress are unchanged and green.
 
-**Decided**: the `AreaDataSelection`-to-`Area` mapping (with the dimension rolls) is an injected `IAreaDataMapper`, shared by `AreaPercentileSelector` and the new `DungeonAreaSelector`, which returns an `AreaQuantity` (the area and its quantity). The 20 mapping tests moved to `AreaDataMapperTests` (research R10).
+**Decided (review)**: no mapper or selector class. `Area.From(selection, dice)` is an internal static factory (as `Attack.From`, `Feat.From`, `Damage.From` in CreatureGen and TreasureGen); `AreaPercentileSelector` takes a `Dice`; `DungeonGenerator` reads the type and amount, then selects the `AreaDataSelection` and builds the `Area` for each of the quantity (research R10).
 
 ### Tests first
 
@@ -230,8 +234,8 @@ rule is in the conventions above.
 ### Implementation
 
 - [X] T041 [US2] Add `AreaDescriptors.xml` under `DnDGen.DungeonGen/Tables/Areas` with its `<EmbeddedResource>` and `TableNameConstants.AreaDescriptors`, writing the 14 entries with a throwaway script that reads today's rows (each entry equals the old row's type, descriptions, contents, length, and width with the width set to `0`)
-- [X] T042 [US2] Add a small internal selector that reads a descriptor and quantity from a table and returns the `Area` and the quantity, sharing one `AreaDataSelection`-to-`Area` mapping with `AreaPercentileSelector` (extracted, not copied); bind it in `SelectorsModule.cs`
-- [X] T043 [US2] Change `DnDGen.DungeonGen/Generators/DungeonGenerator.cs` to use it: loop the quantity instead of `area.Width-- > 0`, keep every other branch as it is; the generator tests pass
+- [X] T042 [US2] Add the internal static `Area.From(AreaDataSelection selection, Dice dice)` factory (`Models/Area.cs`), with its tests in `AreaFromTests`, and build `AreaPercentileSelector` with a `Dice` that it passes to the factory
+- [X] T043 [US2] Change `DnDGen.DungeonGen/Generators/DungeonGenerator.cs` to read the type and amount from `IPercentileTypeAndAmountSelector` and, for each of the quantity, select the `AreaDataSelection` from the descriptor table and build the `Area` with `Area.From(selection, dice)`; keep every other branch as it is; the generator tests pass
 - [X] T044 [US2] Rewrite the two tables to `Descriptor@Roll` with the script (the quantity of a type with no specific generator is `1`, research R10); the tables tests pass
 - [X] T045 [US3] Verify; record the Coverage log row
 - [ ] T046 [US3] Commit and stop: "Read dungeon areas as a descriptor and a quantity". Wait for the maintainer's review
@@ -394,7 +398,7 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Lists (commit 4, redone with collection tables) | 100% (837 of 837) | blocks 100%, 0 not covered | 437 unit, 23 IoC, 577 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
 
-| Dungeon areas (commit 5) | 100% (855 of 855) | blocks 100%, 0 not covered | 446 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutations of the loop bound and the amount are each caught |
+| Dungeon areas (commit 5, redone with `Area.From`) | 100% (849 of 849) | blocks 100%, 0 not covered | 446 unit, 25 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutating the loop bound fails 56 tests, and selecting once instead of per quantity fails the 3 per-quantity tests |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

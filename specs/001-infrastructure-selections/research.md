@@ -118,10 +118,23 @@ decisions, with what was checked on 2026-12-14.
   keys the data. A flat selection of its own was the alternative; it needed a new type and a name
   that is hard to tell from `AreaDataSelection`. A nested type-and-amount plus area selection was
   rejected: it duplicates the type, carries a dead width, and nothing rolls a nested amount.
-- **Mapping (decided in the phase)**: the `AreaDataSelection`-to-`Area` mapping and its dimension rolls
-  are an injected `IAreaDataMapper`, shared by `AreaPercentileSelector` and the new
-  `DungeonAreaSelector`; the latter returns an `AreaQuantity` (the area and its quantity), which
-  `DungeonGenerator` loops. `DungeonGenerator` no longer uses `IAreaPercentileSelector`.
+- **Mapping (decided in review)**: no mapper or dungeon-area selector class. `Area` has an internal
+  static factory, `Area.From(AreaDataSelection selection, Dice dice)`, which builds a new `Area` and
+  rolls the dimensions. It is the pattern CreatureGen and TreasureGen already use (`Attack.From`,
+  `Feat.From`, `Damage.From`), so I.1 settles factory-on-the-model over a method on the selection. A
+  `*Mapper` class would also share a name with Infrastructure's mappers. `AreaPercentileSelector` is
+  built with a `Dice` and calls the factory. `DungeonGenerator` reads the type and amount from
+  `IPercentileTypeAndAmountSelector`, and then for each of the quantity it selects the
+  `AreaDataSelection` again from the descriptor table (`ICollectionDataSelector<AreaDataSelection>`)
+  and builds the `Area` with `Area.From(selection, dice)`, so any rolled value in the selection is
+  rolled independently for each. Each area then goes to its specific generator, the new-hall rule, or
+  is returned as it is.
+- **Quantity for every type**: the quantity now applies to types with no specific generator too
+  (before, `DungeonGenerator` returned one area whatever the width said). No row needs it today,
+  because those rows are `1`.
+- **Can the selection hold rolls?**: Yes. `Length` and `Width` are rolls, and today `Caves`
+  (`1d12*5+250`), `Contents` (`1d6-2`), and the exits (`1d4`) use them. `Halls`, `Rooms`, `Chambers`,
+  `SpecialHall`, and the descriptors do not, so per-quantity rolling changes no output today.
 - **Descriptors (14)**: `Parallel passage`, `Hall, straight ahead`, `Hall, 45 degrees left`,
   `Hall, 45 degrees right`, `Room`, `Chamber` (in both tables), `Hall`, `Door`, `Side passage`,
   `Turn`, `Stairs`, `Dead end`, `General, trap`, `General, encounter`.

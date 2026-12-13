@@ -1,24 +1,21 @@
 ﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.RollGen;
 using Moq;
 using NUnit.Framework;
 using System;
 
-namespace DnDGen.DungeonGen.Tests.Unit.Selectors
+namespace DnDGen.DungeonGen.Tests.Unit.Models
 {
     [TestFixture]
-    public class AreaDataMapperTests
+    public class AreaFromTests
     {
-        private IAreaDataMapper mapper;
         private Mock<Dice> mockDice;
 
         [SetUp]
         public void Setup()
         {
             mockDice = new Mock<Dice>();
-            mapper = new AreaDataMapper(mockDice.Object);
 
             mockDice.Setup(d => d.Roll(It.IsAny<string>())).Returns((string s) => ParseRoll(s));
         }
@@ -75,7 +72,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -85,7 +82,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection();
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, string.Empty, [], [], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -95,7 +92,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Descriptions = ["description"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", ["description"], [], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -105,7 +102,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Descriptions = ["description", "other description"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", ["description", "other description"], [], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -119,7 +116,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
                 Descriptions = ["description of 1d2 things", "other description of 3d4 things"],
             };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", ["description of 1d2 things", "other description of 3d4 things"], [], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -129,7 +126,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Length = "9266" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 9266, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -140,7 +137,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             SetUpRoll("1d2", 9266);
             var selection = new AreaDataSelection { Type = "area type", Length = "1d2" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 9266, 0);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -150,7 +147,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Width = "90210" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 0, 90210);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -161,7 +158,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             SetUpRoll("3d4", 90210);
             var selection = new AreaDataSelection { Type = "area type", Width = "3d4" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 0, 90210);
             Assert.That(area.Contents.IsEmpty, Is.True);
         }
@@ -173,7 +170,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             SetUpRoll("1d12*5+350", 90210);
             var selection = new AreaDataSelection { Type = "area type", Length = "1d12*5+250", Width = "1d12*5+350" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], [], 9266, 90210);
         }
 
@@ -184,7 +181,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             SetUpRoll("3d4", 90210);
             var selection = new AreaDataSelection { Type = "area type", Length = "1d2", Width = "3d4" };
 
-            mapper.Map(selection);
+            Area.From(selection, mockDice.Object);
 
             mockDice.Verify(d => d.Roll("1d2"), Times.Once);
             mockDice.Verify(d => d.Roll("3d4"), Times.Once);
@@ -195,7 +192,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Contents = ["contents"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], ["contents"], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.False);
         }
@@ -205,7 +202,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Contents = ["contents", "more contents", "even more contents"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], ["contents", "more contents", "even more contents"], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.False);
         }
@@ -215,7 +212,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Contents = ["42", "600"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], ["42", "600"], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.False);
         }
@@ -225,7 +222,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Contents = ["42", "600", "even more contents"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], ["42", "600", "even more contents"], 0, 0);
             Assert.That(area.Contents.IsEmpty, Is.False);
         }
@@ -235,7 +232,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type", Contents = ["60", "60"] };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", [], ["60", "60"], 0, 0);
         }
 
@@ -244,7 +241,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Contents = ["Encounter"], Length = "9266", Width = "90210" };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, string.Empty, [], ["Encounter"], 9266, 90210);
         }
 
@@ -262,7 +259,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
                 Width = "3d4",
             };
 
-            var area = mapper.Map(selection);
+            var area = Area.From(selection, mockDice.Object);
             AssertArea(area, "area type", ["description", "other description"], ["contents", "more contents", "even more contents"], 9266, 90210);
             Assert.That(area.Contents.IsEmpty, Is.False);
         }
@@ -272,8 +269,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
         {
             var selection = new AreaDataSelection { Type = "area type" };
 
-            var first = mapper.Map(selection);
-            var second = mapper.Map(selection);
+            var first = Area.From(selection, mockDice.Object);
+            var second = Area.From(selection, mockDice.Object);
 
             Assert.That(second, Is.Not.SameAs(first));
         }
@@ -285,8 +282,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors
             SetUpRollSequence("3d4", 90210, 600);
             var selection = new AreaDataSelection { Type = "area type", Length = "1d2", Width = "3d4" };
 
-            var first = mapper.Map(selection);
-            var second = mapper.Map(selection);
+            var first = Area.From(selection, mockDice.Object);
+            var second = Area.From(selection, mockDice.Object);
 
             AssertArea(first, "area type", [], [], 9266, 90210);
             AssertArea(second, "area type", [], [], 42, 600);

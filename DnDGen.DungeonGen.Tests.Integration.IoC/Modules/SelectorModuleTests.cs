@@ -16,18 +16,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void AreaDataMapperIsNotASingleton()
-        {
-            AssertInstanceOf<IAreaDataMapper, AreaDataMapper>();
-        }
-
-        [Test]
-        public void DungeonAreaSelectorIsNotASingleton()
-        {
-            AssertInstanceOf<IDungeonAreaSelector, DungeonAreaSelector>();
-        }
-
-        [Test]
         public void TypeAndAmountPercentileSelectorResolves()
         {
             AssertInstanceOf<IPercentileTypeAndAmountSelector>();
