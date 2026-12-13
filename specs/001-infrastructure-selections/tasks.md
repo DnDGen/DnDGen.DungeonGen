@@ -41,16 +41,23 @@ labels map to the spec:
 
 ## Phase 1: Setup: baselines (commit 1)
 
-- [ ] T001 Run all five tiers on `main` with `--collect "Code Coverage" --settings
+Run on 2026-12-14 with `dotnet test <project> -c Debug --collect "Code Coverage" --settings
+CodeCoverage.runsettings`, merged with `dotnet-coverage merge -f cobertura`. The stress tier ran in
+Debug (the default configuration), not the CI's `Stress` configuration, which runs for much longer.
+The public-surface snapshot (T005) is a one-file C# app, `dotnet run Surface.cs`, referencing the
+project; it lists every exported type, its base type and interfaces, and every public and
+protected member with constants' values (136 lines on `main`).
+
+- [X] T001 Run all five tiers on `main` with `--collect "Code Coverage" --settings
   CodeCoverage.runsettings` and confirm each report covers only `DnDGen.DungeonGen.dll`
-- [ ] T002 Merge the five reports with `dotnet-coverage merge -f cobertura` and record the baseline
+- [X] T002 Merge the five reports with `dotnet-coverage merge -f cobertura` and record the baseline
   line and branch rates as the first row of **Coverage log**
-- [ ] T003 Compare the per-tier reports: list, under **Random-only lines**, every line and branch
+- [X] T003 Compare the per-tier reports: list, under **Random-only lines**, every line and branch
   of `DnDGen.DungeonGen.dll` reached only by the integration or stress tiers (these make merged
   coverage vary between runs)
-- [ ] T004 Record the stress tests' run time on `main` under **Stress log** as the "before" figure
+- [X] T004 Record the stress tests' run time on `main` under **Stress log** as the "before" figure
   (default configuration, without coverage)
-- [ ] T005 Write the public-surface snapshot: a throwaway script in the scratchpad that lists every
+- [X] T005 Write the public-surface snapshot: a throwaway script in the scratchpad that lists every
   exported type and public member of the built `DnDGen.DungeonGen.dll` into
   `public-surface-before.txt` in the scratchpad (compared in T040)
 - [ ] T006 [US3] Commit and stop: "Record the coverage and stress baseline" (`tasks.md` only). Wait
@@ -213,12 +220,18 @@ rows. Phases 3 and 4 repeat it on smaller models. Stop after each commit for rev
 
 | Commit | Lines | Branches | Notes |
 |---|---|---|---|
-| Baseline (`main`) | | | |
+| Baseline (`main`, `ba5e3ea`) | 100% (821 of 821) | no branch data in the Cobertura report; blocks 100% (1,193 of 1,193) | The CI report (`dotnet-coverage merge`, Cobertura) carries no branch rates, so "branch" is held by block coverage, which is 100%. Both must stay 100% |
 
-**Random-only lines**: (T003)
+**Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
+(785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
+330, 21, 565, 1, 2.
+
+**Random-only lines** (T003): none found. Comparing line hits, every line the integration and stress
+tiers reach is also reached by the unit, IoC, and tables tiers together, so merged coverage does
+not depend on random generation.
 
 ## Stress log
 
 | Run | Before (`main`) | After (6.0.1) |
 |---|---|---|
-| Stress tests | | |
+| Stress tests (2 tests, Debug configuration) | 2 s (7 s with build and coverage start-up) | |
