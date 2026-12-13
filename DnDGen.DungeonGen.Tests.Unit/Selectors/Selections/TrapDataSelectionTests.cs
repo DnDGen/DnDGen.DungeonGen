@@ -106,17 +106,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
             return data;
         }
 
-        private static TrapDataSelection BuildSelection(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
+        private static TrapDataSelection BuildSelection(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC) => new()
         {
-            return new TrapDataSelection
-            {
-                Name = name,
-                Descriptions = descriptions,
-                ChallengeRating = challengeRating,
-                SearchDC = searchDC,
-                DisableDeviceDC = disableDeviceDC,
-            };
-        }
+            Name = name,
+            Descriptions = descriptions,
+            ChallengeRating = challengeRating,
+            SearchDC = searchDC,
+            DisableDeviceDC = disableDeviceDC,
+        };
 
         private static void AssertSelection(TrapDataSelection actual, string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
         {

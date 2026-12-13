@@ -1,24 +1,17 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class TrapGenerator : ITrapGenerator
+    internal class TrapGenerator(IPercentileDataSelector<TrapDataSelection> trapSelector) : ITrapGenerator
     {
-        private readonly IPercentileDataSelector<TrapDataSelection> trapSelector;
-
-        public TrapGenerator(IPercentileDataSelector<TrapDataSelection> trapSelector)
-        {
-            this.trapSelector = trapSelector;
-        }
-
         public Trap Generate(int partyLevel)
         {
             var selectedTrap = SelectTrap(partyLevel);
 
-            var trap = new Trap
+            return new Trap
             {
                 Name = selectedTrap.Name,
                 Descriptions = selectedTrap.Descriptions,
@@ -26,8 +19,6 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
                 DisableDeviceDC = selectedTrap.DisableDeviceDC,
                 ChallengeRating = selectedTrap.ChallengeRating,
             };
-
-            return trap;
         }
 
         private TrapDataSelection SelectTrap(int partyLevel)

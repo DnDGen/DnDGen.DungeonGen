@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Tables;
+﻿using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Models;
 using System;
 using System.Collections.Generic;
@@ -38,12 +38,9 @@ namespace DnDGen.DungeonGen.Selectors.Selections
             };
         }
 
-        private static IEnumerable<string> Split(string data)
-        {
-            return data
-                .Split(Delimiter)
-                .Where(d => d != string.Empty);
-        }
+        private static IEnumerable<string> Split(string data) => data
+            .Split(Delimiter)
+            .Where(d => d != string.Empty);
 
         public static string[] Map(TrapDataSelection selection)
         {

@@ -6,19 +6,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
     [TestFixture]
     public class LowLevelTrapsTests : TrapPercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.LowLevelTraps;
-            }
-        }
+        protected override string tableName => TableNameConstants.LowLevelTraps;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 3, "Basic arrow trap", 1, 20, 20, "Mechanical", "proximity trigger", "manual reset", "BA +10 ranged, 1d6 arrow damage, crit x3")]
         [TestCase(4, 6, "Camouflaged pit trap", 1, 20, 23, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "10' deep, 1d6 fall damage")]

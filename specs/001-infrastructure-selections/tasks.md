@@ -38,6 +38,16 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
+- Review rules from the traps commit, applied to every phase:
+  - Tables-test helpers are `protected` and non-virtual, named `AssertXPercentile` (not
+    `XPercentile`), and take lists as arrays, never `/`-joined strings that are split again.
+  - Selection tests join lists with the selection's `Delimiter`, never a hardcoded `'|'`.
+  - Test values differ between cases that stand for different objects (low, mid, high).
+  - Do not test states the data cannot produce (every trap row has 4 to 9 descriptions).
+  - Collection properties on selections are `IEnumerable<string>`, as in EncounterGen,
+    CreatureGen, and CharacterGen.
+  - Modernize the files a phase touches (primary constructors, collection expressions,
+    expression-bodied members) in their own commit after the phase's review fixes (III.2).
 
 ## Phase 1: Setup: baselines (commit 1)
 
@@ -104,7 +114,7 @@ rating and DCs are no longer read from an area's contents and dimensions.
 - [X] T014 [US1] Rewrite the three trap tables under `DnDGen.DungeonGen/Tables/Areas/Traps` with the
   script; T009 passes
 - [X] T015 [US3] Verify; record the Coverage log row
-- [ ] T016 [US3] Commit and stop: "Read trap rows through TrapDataSelection". Wait for the
+- [X] T016 [US3] Commit and stop: "Read trap rows through TrapDataSelection". Wait for the
   maintainer's review
 
 ## Phase 3: Areas (commit 3) [US1] [US2] [US3]

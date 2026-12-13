@@ -6,19 +6,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
     [TestFixture]
     public class MidLevelTrapsTests : TrapPercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.MidLevelTraps;
-            }
-        }
+        protected override string tableName => TableNameConstants.MidLevelTraps;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public override void TableIsComplete() => AssertTableIsComplete();
 
         [TestCase(1, 2, "Bestow curse trap", 4, 28, 28, "Magic device", "touch trigger, detect chaos", "automatic reset", "spell effect: bestow curse, 5th-level cleric, DC 14 Will save negates")]
         [TestCase(3, 5, "Camouflaged pit trap", 4, 25, 17, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "40' deep, 4d6 fall damage", "multiple targets: first 2 within 5'")]
