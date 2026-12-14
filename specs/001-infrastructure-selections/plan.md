@@ -59,7 +59,7 @@ Clarifications, Q: public API)
 | III.1.b | Replaces hand-rolled parsing with the agreed selectors. | Pass |
 | III.2 | Each model and the release are their own commits. | Pass |
 | III.3 | No behaviour change. Any defect found is filed as an issue (the double-cavern contents, R6, is recorded, not fixed). | Pass |
-| Release | PATCH 6.0.1: no public member, default, or dependency change ([contracts/public-api.md](contracts/public-api.md)). Notes in `<PackageReleaseNotes>`; PR titled `6.0.1: <summary>`. | Planned in tasks |
+| Release | MINOR 6.1.0: one public constant added (`AreaTypeConstants.EntranceExit`), no default or dependency change ([contracts/public-api.md](contracts/public-api.md)). Notes in `<PackageReleaseNotes>`; PR titled `6.1.0: <summary>`. | Planned in tasks |
 
 Post-design re-check: the design adds no violation. The one open risk is that the unit tests of
 `TrapGenerator`, `CaveGenerator`, and `DomainPoolGenerator` change their mocks (R7), which is

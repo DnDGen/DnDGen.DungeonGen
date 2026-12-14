@@ -22,15 +22,12 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             var allStairAreas = new List<Area>();
 
             if (selection.Descriptions.Intersect(passiveStairs).Any())
-            {
                 allStairAreas.Add(GetOriginalHall());
 
-                if (endLevel < 1)
-                    return allStairAreas;
-            }
-            else if (endLevel < 1)
+            if (endLevel < 1)
             {
-                return [GetDeadEnd()];
+                allStairAreas.Add(GetSurfaceExit(selection));
+                return allStairAreas;
             }
 
             var stairs = new Area
@@ -48,9 +45,12 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 
                 allStairAreas.AddRange(chambers);
             }
-            else if (dice.Roll().Percentile().AsSum() <= selection.DeadEndChance)
+            else
             {
-                allStairAreas.Add(GetDeadEnd());
+                var hallContinues = dice.Roll().Percentile().AsTrueOrFalse(selection.DeadEndChance + 1);
+
+                if (!hallContinues)
+                    allStairAreas.Add(GetDeadEnd());
             }
 
             return allStairAreas;
@@ -60,6 +60,12 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
         {
             Type = AreaTypeConstants.Hall,
             Length = 30,
+        };
+
+        private static Area GetSurfaceExit(StairsDataSelection selection) => new()
+        {
+            Type = AreaTypeConstants.EntranceExit,
+            Descriptions = selection.Descriptions.Union(["Up to the surface"]),
         };
 
         private static Area GetDeadEnd() => new() { Type = AreaTypeConstants.DeadEnd };

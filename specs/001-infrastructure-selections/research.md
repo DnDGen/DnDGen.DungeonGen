@@ -174,9 +174,15 @@ decisions, with what was checked on 2026-12-14.
   contents `Chamber`), `LevelChange` (was length; negative is up), and `DeadEndChance` (was width,
   a percent).
 - **Behaviour kept**: chimneys and trap doors also let the hall continue; stairs that would end above
-  level 1 become a dead end (only the hall, for a chimney or trap door); a chamber suppresses the
-  dead-end roll. The generator builds a new `Area` for the stairs instead of reusing the selected
+  level 1 stay as they were until the amendment below; a chamber suppresses the dead-end roll. The generator builds a new `Area` for the stairs instead of reusing the selected
   one and zeroing its length and width.
+- **Amended (2026-12-15, maintainer)**: stairs that would end at level 0 or above are no longer a dead
+  end: they are an `Entrance/Exit` area (new public `AreaTypeConstants.EntranceExit`) described `Up to
+  the surface`, and a chimney does the same after its continuing hall (a trap door goes down, so it
+  never does). The chamber is dropped there, as before. This is a behaviour change, so the release
+  is 6.1.0. The dead-end chance now rolls `AsTrueOrFalse(DeadEndChance + 1)` (true means the hall
+  continues): the integer overload is exact, while the `double` overload with `chance / 100d` is off
+  by one for 29, 57 and 58.
 
 ## R13: Area contents
 

@@ -36,12 +36,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             mockAreaGeneratorFactory.Setup(f => f.Build(AreaTypeConstants.Chamber)).Returns(mockChamberGenerator.Object);
             mockStairsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Stairs)).Returns(selectedStairs);
-            SetUpDeadEndRoll(1);
+            mockDice.Setup(d => d.Roll(1).d(100).AsTrueOrFalse(It.IsAny<int>())).Returns(true);
         }
 
-        private void SetUpDeadEndRoll(int roll)
+        private void SetUpHallContinues(int deadEndChance, bool hallContinues)
         {
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(roll);
+            mockDice.Setup(d => d.Roll(1).d(100).AsTrueOrFalse(deadEndChance + 1)).Returns(hallContinues);
         }
 
         private static void AssertStairs(Area stairs, params string[] descriptions)
@@ -60,6 +60,15 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(deadEnd.Descriptions, Is.Empty);
             Assert.That(deadEnd.Length, Is.EqualTo(0));
             Assert.That(deadEnd.Width, Is.EqualTo(0));
+        }
+
+        private static void AssertEntranceExit(Area exit, params string[] descriptions)
+        {
+            Assert.That(exit.Type, Is.EqualTo(AreaTypeConstants.EntranceExit));
+            Assert.That(exit.Descriptions, Is.EquivalentTo(descriptions));
+            Assert.That(exit.Contents.IsEmpty, Is.True);
+            Assert.That(exit.Length, Is.EqualTo(0));
+            Assert.That(exit.Width, Is.EqualTo(0));
         }
 
         private static void AssertContinuingHall(Area hall)
@@ -87,13 +96,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             AssertStairs(stairs, "Down to level 9866");
         }
 
-        [TestCase(41)]
-        [TestCase(42)]
-        public void Generate_StairsWithDeadEndChanceAndRollWithinChance_ReturnsStairsAndDeadEnd(int roll)
+        [Test]
+        public void Generate_StairsWithDeadEndChanceAndHallDoesNotContinue_ReturnsStairsAndDeadEnd()
         {
             selectedStairs.LevelChange = 600;
             selectedStairs.DeadEndChance = 42;
-            SetUpDeadEndRoll(roll);
+            SetUpHallContinues(42, false);
 
             var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
 
@@ -103,23 +111,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_StairsWithDeadEndChanceAndRollAboveChance_ReturnsOnlyStairs()
+        public void Generate_StairsWithDeadEndChanceAndHallContinues_ReturnsOnlyStairs()
         {
             selectedStairs.LevelChange = 600;
             selectedStairs.DeadEndChance = 42;
-            SetUpDeadEndRoll(43);
-
-            var stairs = stairsGenerator.Generate(9266, specifications).Single();
-
-            AssertStairs(stairs, "Down to level 9866");
-        }
-
-        [Test]
-        public void Generate_StairsWithoutDeadEndChance_ReturnsOnlyStairs()
-        {
-            selectedStairs.LevelChange = 600;
-            selectedStairs.DeadEndChance = 0;
-            SetUpDeadEndRoll(1);
+            SetUpHallContinues(42, true);
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
 
@@ -138,13 +134,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
         [TestCase(-9266)]
         [TestCase(-9267)]
-        public void Generate_StairsUpPastTheSurface_ReturnsDeadEnd(int levelChange)
+        public void Generate_StairsUpToTheSurfaceOrBeyond_ReturnsEntranceExit(int levelChange)
         {
             selectedStairs.LevelChange = levelChange;
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
 
-            AssertDeadEnd(stairs);
+            AssertEntranceExit(stairs, "Up to the surface");
         }
 
         [Test]
@@ -185,14 +181,16 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
         [TestCase(-9266)]
         [TestCase(-9267)]
-        public void Generate_ChimneyPastTheSurface_ReturnsOnlyHall(int levelChange)
+        public void Generate_ChimneyUpToTheSurfaceOrBeyond_ReturnsHallAndEntranceExit(int levelChange)
         {
             selectedStairs.LevelChange = levelChange;
             selectedStairs.Descriptions = [DescriptionConstants.Chimney];
 
-            var stairs = stairsGenerator.Generate(9266, specifications).Single();
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
 
-            AssertContinuingHall(stairs);
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertContinuingHall(stairs[0]);
+            AssertEntranceExit(stairs[1], DescriptionConstants.Chimney, "Up to the surface");
         }
 
         [Test]
@@ -232,6 +230,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             selectedStairs.LevelChange = 600;
             selectedStairs.HasChamber = true;
             selectedStairs.DeadEndChance = 100;
+            SetUpHallContinues(100, false);
 
             var chamber = new Area { Type = AreaTypeConstants.Chamber };
             mockChamberGenerator.Setup(g => g.Generate(9266, specifications)).Returns([chamber]);
@@ -244,14 +243,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_StairsWithChamberPastTheSurface_ReturnsDeadEnd()
+        public void Generate_StairsWithChamberUpToTheSurface_ReturnsEntranceExit()
         {
             selectedStairs.LevelChange = -9266;
             selectedStairs.HasChamber = true;
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
 
-            AssertDeadEnd(stairs);
+            AssertEntranceExit(stairs, "Up to the surface");
         }
     }
 }

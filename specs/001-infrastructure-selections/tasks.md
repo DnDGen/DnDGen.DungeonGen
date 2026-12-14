@@ -394,13 +394,13 @@ rule is in the conventions above.
 
 ## Phase 12: Release (commit 12) [US3]
 
-- [ ] T096 [US3] Set `<Version>` to `6.0.1` and replace `<PackageReleaseNotes>` with notes for this release only in `DnDGen.DungeonGen/DnDGen.DungeonGen.csproj`
+- [ ] T096 [US3] Set `<Version>` to `6.1.0` and replace `<PackageReleaseNotes>` with notes for this release only in `DnDGen.DungeonGen/DnDGen.DungeonGen.csproj`
 - [ ] T097 [US3] Run the SC-001 searches in [quickstart.md](quickstart.md); both must print nothing
 - [ ] T098 [US3] Verify SC-004: final merged coverage is at least the baseline row, line and block
-- [ ] T099 [US3] Rebuild, regenerate the public surface as in T005, and diff it against `public-surface-before.txt`; the only difference allowed is none (contracts/public-api.md)
+- [ ] T099 [US3] Rebuild, regenerate the public surface as in T005, and diff it against `public-surface-before.txt`; the only difference allowed is the one added constant `AreaTypeConstants.EntranceExit` (contracts/public-api.md)
 - [ ] T100 [US3] Record the stress run time under **Stress log** as the "after" figure; no change beyond the ±10% noise (I.2.b)
-- [ ] T101 [US3] Draft the PR description (250 words or fewer, from the actual diff against `main`, stating what was verified and what was not), titled `6.0.1: <summary>`, reviewer `cidthecoatrack`
-- [ ] T102 [US3] Commit and stop: "6.0.1: release notes and version". Wait for the maintainer's go-ahead before pushing or opening the PR
+- [ ] T101 [US3] Draft the PR description (250 words or fewer, from the actual diff against `main`, stating what was verified and what was not), titled `6.1.0: <summary>`, reviewer `cidthecoatrack`
+- [ ] T102 [US3] Commit and stop: "6.1.0: release notes and version". Wait for the maintainer's go-ahead before pushing or opening the PR
 
 ## Dependencies & Execution Order
 
@@ -435,6 +435,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Stairs (commit 7) | 100% (892 of 892) | blocks 100%, 0 not covered | 546 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; eleven mutations of the stairs logic caught, after adding the chimney-to-level-1 case; the twelfth (`>` to `>=` in the direction label) differs only for a level change of 0, which no row has, so it is left uncaught rather than pinning an unintended behaviour |
 
+| Stairs, surface exit (commit 7 amendment) | 100% (895 of 895) | blocks 100%, 0 not covered | 544 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the stairs logic caught |
+
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
 330, 21, 565, 1, 2.
@@ -445,6 +447,6 @@ not depend on random generation.
 
 ## Stress log
 
-| Run | Before (`main`) | After (6.0.1) |
+| Run | Before (`main`) | After (6.1.0) |
 |---|---|---|
 | Stress tests (2 tests, Debug configuration) | 2 s (7 s with build and coverage start-up) | |

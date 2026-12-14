@@ -6,6 +6,7 @@
         public const string Chamber = "Chamber";
         public const string DeadEnd = "Dead end";
         public const string Door = "Door";
+        public const string EntranceExit = "Entrance/Exit";
         public const string General = "General";
         public const string Hall = "Hall";
         public const string Room = "Room";

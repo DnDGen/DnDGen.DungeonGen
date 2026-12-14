@@ -48,6 +48,15 @@ DungeonGen parses three kinds of row by hand today:
 
 ## Clarifications
 
+### Session 2026-12-15 (amendment)
+
+- Q: Stairs and chimneys that would go above level 1: dead end, or a way out? → A: A way out, and the
+  release becomes **6.1.0** (maintainer is the table designer and approved a MINOR). This adds one
+  public constant, `AreaTypeConstants.EntranceExit` (`"Entrance/Exit"`), so "Public API unchanged"
+  below applies to everything else. Stairs (and a chimney, which also keeps the hall) that reach
+  level 0 or above return an `Entrance/Exit` area described `Up to the surface` instead of a dead
+  end. The dead end remains for the dead-end chance.
+
 ### Session 2026-12-14
 
 - Q: Does the public API change? → A: No (not asked: it follows from the DnDGen constitution, which
@@ -211,9 +220,10 @@ at least the baseline.
   and the IoC tests MUST assert that it resolves.
 - **FR-007**: The change MUST be one pull request with one commit per model, and work MUST pause
   after each commit for the maintainer's review.
-- **FR-008**: The change MUST be released as 6.0.1 (a PATCH: no public member, default, or minimum
-  dependency changes), titled `6.0.1: <summary>`, and `<PackageReleaseNotes>` MUST cover it. The
-  README MUST be updated if, and only if, a public type or member changes.
+- **FR-008**: The change MUST be released as 6.1.0 (a MINOR: the public constant
+  `AreaTypeConstants.EntranceExit` is added; no default or minimum dependency changes), titled
+  `6.1.0: <summary>`, and `<PackageReleaseNotes>` MUST cover it. The README MUST be updated if, and
+  only if, a public type or member changes.
 
 ### Key Entities: the hand-rolled models and their blast radius
 
@@ -262,5 +272,5 @@ the full public API and the theme song (#55), which are their own changes (III.3
 - Infrastructure 8.0.1, already referenced, has everything this change needs
   (`IPercentileDataSelector<T>`, `DataHelper`, `BindDataSelection`).
 - The SC-004 baseline is measured with `CodeCoverage.runsettings`, before the first model's commit.
-- 6.0.0 is released (2026-12-11), so the next release is 6.0.1.
+- 6.0.0 is released (2026-12-11), so the next release is 6.1.0 (it was 6.0.1 until the `Entrance/Exit` area type was added, 2026-12-15).
 - No package in the pipeline changes: no new dependency and no major version raised.
