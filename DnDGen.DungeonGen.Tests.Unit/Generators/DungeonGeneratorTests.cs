@@ -108,7 +108,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             => new() { Type = AreaTypeConstants.General, Contents = contents };
 
         [Test]
-        public void GenerateHallAreasFromTable()
+        public void GenerateFromHall_PassThroughArea_ReturnsAreaWithRolledDimensions()
         {
             mockDice.SetUpRoll("length roll", 600);
             mockDice.SetUpRoll("width roll", 42);
@@ -123,7 +123,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateGeneralAreaFromHall()
+        public void GenerateFromHall_GeneralAreaThenOtherArea_RerollsAndReturnsBothAreas()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var areaSelection = new AreaDataSelection { Type = "area type", Contents = ["contents 3", "contents 4"] };
@@ -141,7 +141,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateMultipleGeneralAreasFromHall()
+        public void GenerateFromHall_MultipleGeneralAreas_RerollsUntilAnotherAreaIsSelected()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var otherGeneralSelection = BuildGeneralSelection("contents a", "contents b");
@@ -162,7 +162,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateSpecificAreaFromHall()
+        public void GenerateFromHall_SpecificAreaType_ReturnsAreasFromTheSpecificGenerator()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, areaSelection);
@@ -177,7 +177,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateMultipleSpecificAreasFromHall()
+        public void GenerateFromHall_SpecificAreaTypeWithQuantityOfTwo_ReturnsAreasFromEachGeneration()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -197,7 +197,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateGeneralAndSpecificAreasFromHall()
+        public void GenerateFromHall_GeneralAreaThenSpecificArea_ReturnsGeneralAreaAndGeneratedAreas()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -251,7 +251,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateEncountersFromHall()
+        public void GenerateFromHall_AreasWithEncounterContents_GeneratesAnEncounterForEach()
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Encounter, ContentsTypeConstants.Encounter);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -302,7 +302,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         [TestCase(ContentsTypeConstants.Pool, true)]
         [TestCase(ContentsTypeConstants.Trap, false)]
         [TestCase(ContentsTypeConstants.Treasure, false)]
-        public void EncountersFromHallIncludeAquatic(string content, bool hasAquatic)
+        public void GenerateFromHall_EncounterAlongsideOtherContent_IncludesAquaticOnlyForWaterContent(string content, bool hasAquatic)
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Encounter, ContentsTypeConstants.Encounter);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -352,7 +352,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateTrapsFromHall()
+        public void GenerateFromHall_AreasWithTrapContents_GeneratesATrapForEach()
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Trap, ContentsTypeConstants.Trap);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -379,7 +379,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void SetDoorLocationFromHall()
+        public void GenerateFromHall_DoorsOnly_AddsADoorLocationToEachDoor()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -400,7 +400,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void DoorsToSideAlsoHaveHallContinuing()
+        public void GenerateFromHall_DoorsToTheSide_AddsTheContinuingHall()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -431,7 +431,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void DoorStraightAheadPreventsHallContinuing()
+        public void GenerateFromHall_DoorStraightAhead_DoesNotAddTheContinuingHall()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -451,7 +451,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void ContinuingHallHasSameWidth()
+        public void GenerateFromHall_LoneHall_ResetsWidthToContinueAtTheSameWidth()
         {
             mockDice.SetUpRoll("length roll", 600);
             mockDice.SetUpRoll("width roll", 42);
@@ -466,7 +466,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void HallsWithGeneralAreasContinueWithSameWidth()
+        public void GenerateFromHall_GeneralAreaAndLoneHall_ResetsHallWidthToContinueAtTheSameWidth()
         {
             mockDice.SetUpRoll("length roll", 600);
             mockDice.SetUpRoll("width roll", 42);
@@ -486,7 +486,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void NewHallsHaveNewWidth()
+        public void GenerateFromHall_MultipleGeneratedAreas_KeepsTheirGeneratedWidths()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -509,7 +509,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void DoNotApplyDoorLocationToChamberDoors()
+        public void GenerateFromHall_DoorAmongOtherAreas_DoesNotAddADoorLocation()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, areaSelection);
@@ -526,7 +526,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateDoorAreasFromTable()
+        public void GenerateFromDoor_PassThroughArea_ReturnsAreaWithRolledDimensions()
         {
             mockDice.SetUpRoll("length roll", 600);
             mockDice.SetUpRoll("width roll", 42);
@@ -541,7 +541,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateGeneralAreaFromDoor()
+        public void GenerateFromDoor_GeneralAreaThenOtherArea_RerollsAndReturnsBothAreas()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var areaSelection = new AreaDataSelection { Type = "area type", Contents = ["contents 3", "contents 4"] };
@@ -559,7 +559,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateMultipleGeneralAreasFromDoor()
+        public void GenerateFromDoor_MultipleGeneralAreas_RerollsUntilAnotherAreaIsSelected()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var otherGeneralSelection = BuildGeneralSelection("contents a", "contents b");
@@ -580,7 +580,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateSpecificAreaFromDoor()
+        public void GenerateFromDoor_SpecificAreaType_ReturnsAreasFromTheSpecificGenerator()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelections(TableNameConstants.DungeonAreaFromDoor, areaSelection);
@@ -595,7 +595,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateMultipleSpecificAreasFromDoor()
+        public void GenerateFromDoor_SpecificAreaTypeWithQuantityOfTwo_ReturnsAreasFromEachGeneration()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromDoor, areaSelection, 2);
@@ -615,7 +615,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateGeneralAndSpecificAreasFromDoor()
+        public void GenerateFromDoor_GeneralAreaThenSpecificArea_ReturnsGeneralAreaAndGeneratedAreas()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -634,7 +634,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateEncountersFromDoor()
+        public void GenerateFromDoor_AreasWithEncounterContents_GeneratesAnEncounterForEach()
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Encounter, ContentsTypeConstants.Encounter);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -685,7 +685,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         [TestCase(ContentsTypeConstants.Pool, true)]
         [TestCase(ContentsTypeConstants.Trap, false)]
         [TestCase(ContentsTypeConstants.Treasure, false)]
-        public void EncountersFromDoorIncludeAquatic(string content, bool hasAquatic)
+        public void GenerateFromDoor_EncounterAlongsideOtherContent_IncludesAquaticOnlyForWaterContent(string content, bool hasAquatic)
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Encounter, ContentsTypeConstants.Encounter);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -735,7 +735,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateTrapsFromDoor()
+        public void GenerateFromDoor_AreasWithTrapContents_GeneratesATrapForEach()
         {
             var generalSelection = BuildGeneralSelection(ContentsTypeConstants.Trap, ContentsTypeConstants.Trap);
             var areaSelection = new AreaDataSelection { Type = "area type" };
@@ -762,7 +762,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void DoNotApplyDoorLocationToRoomDoors()
+        public void GenerateFromDoor_DoorAmongOtherAreas_DoesNotAddADoorLocation()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelections(TableNameConstants.DungeonAreaFromDoor, areaSelection);
@@ -779,7 +779,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void HallBehindDoorHasNewWidth()
+        public void GenerateFromDoor_HallBehindDoor_ReturnsTheNewHallWithTheDescriptionsMerged()
         {
             mockDice.SetUpRoll("length roll", 600);
             mockDice.SetUpRoll("width roll", 42);

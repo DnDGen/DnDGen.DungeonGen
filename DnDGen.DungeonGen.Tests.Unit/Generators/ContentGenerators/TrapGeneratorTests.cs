@@ -37,7 +37,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(4)]
         [TestCase(5)]
         [TestCase(6)]
-        public void GenerateLowLevelTrap(int partyLevel)
+        public void Generate_PartyLevelOfSixOrLess_ReturnsLowLevelTrap(int partyLevel)
         {
             selectedLowLevelTrap.Name = "trap of trappiness";
             selectedLowLevelTrap.ChallengeRating = 2;
@@ -59,7 +59,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(10)]
         [TestCase(11)]
         [TestCase(12)]
-        public void GenerateMidLevelTrap(int partyLevel)
+        public void Generate_PartyLevelFromSevenToTwelve_ReturnsMidLevelTrap(int partyLevel)
         {
             selectedMidLevelTrap.Name = "trap of midlevelness";
             selectedMidLevelTrap.ChallengeRating = 5;
@@ -83,7 +83,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(18)]
         [TestCase(19)]
         [TestCase(20)]
-        public void GenerateHighLevelTrap(int partyLevel)
+        public void Generate_PartyLevelAboveTwelve_ReturnsHighLevelTrap(int partyLevel)
         {
             selectedHighLevelTrap.Name = "trap of highness";
             selectedHighLevelTrap.ChallengeRating = 10;

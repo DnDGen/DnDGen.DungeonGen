@@ -40,7 +40,10 @@ labels map to the spec:
 - No nested calls and no comments in new code (I.3).
 - Test names follow `<Method>_<Context>_<Outcome>` where a class has a method under test
   (`From_SelectionWithLengthRoll_ReturnsAreaWithRolledLength`), and the class is `<Class>Tests`
-  (`AreaTests`, not `AreaFromTests`). Existing names are left as they are.
+  (`AreaTests`, not `AreaFromTests`). Names are not renamed in bulk (III.2): a test file that a phase
+  rewrites wholesale gets the pattern in that phase (`DungeonGeneratorTests`, `TrapGeneratorTests`),
+  and the pattern itself, including how IoC and table tests are named, is proposed to the DnDGen
+  constitution in its own session. Any other existing name is left as it is.
 - Test setup is not nested either: a helper that sets up a mock is a statement of its own
   (`SetUpAreaDescriptor`, `SetUpAreaSelections`), and never takes another setup call's result.
 - Dice are set up with `mockDice.SetUpRoll("length roll", 9266)` and `SetUpRollSequence` (in
