@@ -15,7 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         protected override string tableName => TableNameConstants.AreaDescriptors;
 
         [Test]
-        public override void EntriesAreComplete()
+        public void AreaDescriptors_Names_AreComplete()
         {
             var percentileMapper = GetNewInstanceOf<PercentileMapper>();
             var doorRows = percentileMapper.Map(Config.Name, TableNameConstants.DungeonAreaFromDoor).Values;

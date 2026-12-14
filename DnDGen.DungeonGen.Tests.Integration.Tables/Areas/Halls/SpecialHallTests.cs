@@ -16,7 +16,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void SpecialHall_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 20, AreaTypeConstants.Hall, new string[0], new[] { "Columns down center" }, 30, 40)]
         [TestCase(21, 35, AreaTypeConstants.Hall, new string[0], new[] { "Double row of columns" }, 30, 40)]

@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void TreasureContainers_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 10, "Bags")]
         [TestCase(11, 20, "Sacks")]

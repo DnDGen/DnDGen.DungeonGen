@@ -9,7 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         protected override string tableName => TableNameConstants.DungeonAreaFromDoor;
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void DungeonAreaFromDoor_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 20, "Parallel passage", "1")]
         [TestCase(21, 40, "Hall, straight ahead", "1")]

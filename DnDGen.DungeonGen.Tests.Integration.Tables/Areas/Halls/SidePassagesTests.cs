@@ -16,10 +16,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void SidePassages_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 10, SidePassageConstants.Left90Degrees)]
         [TestCase(11, 20, SidePassageConstants.Right90Degrees)]

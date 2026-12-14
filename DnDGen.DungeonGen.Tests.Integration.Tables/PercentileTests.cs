@@ -17,8 +17,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             table = percentileMapper.Map(Config.Name, tableName);
         }
 
-        public abstract void TableIsComplete();
-
         protected void AssertTableIsComplete()
         {
             for (var roll = 100; roll > 0; roll--)

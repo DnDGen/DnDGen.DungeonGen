@@ -12,7 +12,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         protected override string tableName => TableNameConstants.PoolContents;
 
         [Test]
-        public override void EntriesAreComplete()
+        public void PoolContents_Names_AreComplete()
         {
             var percentileMapper = GetNewInstanceOf<PercentileMapper>();
             var pools = percentileMapper.Map(Config.Name, TableNameConstants.Pools);

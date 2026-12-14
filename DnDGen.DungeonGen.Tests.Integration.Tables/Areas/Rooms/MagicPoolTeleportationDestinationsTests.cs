@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void MagicPoolTeleportationDestinations_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 35, "Back to the surface or outside")]
         [TestCase(36, 50, "Somewhere on the same level (same every time)")]

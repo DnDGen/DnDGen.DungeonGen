@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void ChasmCrossing_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 25, "Jumping place 1d6+4 feet across")]
         [TestCase(26, 100, "Bridge")]

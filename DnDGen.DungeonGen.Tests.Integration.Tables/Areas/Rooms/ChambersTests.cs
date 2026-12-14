@@ -9,7 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         protected override string tableName => TableNameConstants.Chambers;
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void Chambers_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 20, AreaTypeConstants.Chamber, new string[0], new string[0], 20, 20)]
         [TestCase(21, 30, AreaTypeConstants.Chamber, new string[0], new string[0], 30, 30)]

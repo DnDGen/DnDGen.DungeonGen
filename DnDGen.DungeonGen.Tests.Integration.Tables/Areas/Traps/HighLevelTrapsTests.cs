@@ -9,7 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         protected override string tableName => TableNameConstants.HighLevelTraps;
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void HighLevelTraps_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 4, "Acid fog trap", 7, 31, 31, "Magic device", "proximity trigger, alarm spell", "automatic reset", "spell effect: acid fog, 11th-level wizard, 2d6 acid damage per round for 11 rounds")]
         [TestCase(5, 7, "Blade barrier trap", 7, 31, 31, "Magic device", "proximity trigger, alarm spell", "automatic reset", "spell effect: blade barrier, 11th-level cleric, 11d6 slashing damage, DC 19 Reflex save for half damage")]

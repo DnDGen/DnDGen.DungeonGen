@@ -52,10 +52,12 @@ labels map to the spec:
   - **II.1.b.iii** a name changes only when its file is next changed, in its own commit. The tests in
     files this branch changed were renamed in `6a34fb6`; a phase renames the tests of any file it
     changes the same way, as its own commit; files a phase does not touch keep their names.
-  - **Open with the maintainer**: the merged text does not say what to do with a name a base class
-    dictates (`TableIsComplete` on every percentile table test, `EntriesAreComplete` on collection
-    table tests). They are left as they are. Either the constitution exempts them, or the base
-    classes stop dictating a name.
+  - **No dictated names (decided by the maintainer)**: a table test base class does not make its
+    derived classes override a test. `PercentileTests` and `CollectionTests` have protected
+    `AssertTableIsComplete()` and `AssertNamesAreComplete(entries)`, and each table test class writes its
+    own whole-table test with the name the rule gives it: `Lakes_Percentiles_AreComplete`,
+    `LakeContents_Names_AreComplete`. Done in the commit after `a133b30`. Still open: 16 classes
+    override the base's virtual `Percentile` test under that name; it is the same pattern.
 - Test setup is not nested either: a helper that sets up a mock is a statement of its own
   (`SetUpAreaDescriptor`, `SetUpAreaSelections`), and never takes another setup call's result.
 - Dice are set up with `mockDice.SetUpRoll("length roll", 9266)` and `SetUpRollSequence` (in

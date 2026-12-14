@@ -16,10 +16,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void SpecialAreaShapes_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 25, DescriptionConstants.Circular)]
         [TestCase(26, 40, "Triangular")]

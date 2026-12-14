@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void TreasureConcealment_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 15, "Invisibility spell")]
         [TestCase(16, 25, "Illusion")]

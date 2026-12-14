@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void MagicPoolAlignments_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 30, "Lawful Good")]
         [TestCase(31, 45, "Lawful Evil")]

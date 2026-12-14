@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void MinorFeatures_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 1, "Anvil")]
         [TestCase(2, 2, "Ash")]

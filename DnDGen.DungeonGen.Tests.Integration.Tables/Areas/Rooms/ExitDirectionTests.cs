@@ -15,10 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void ExitDirection_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 80, "Straight ahead")]
         [TestCase(81, 90, "45 degrees left")]

@@ -16,10 +16,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void GalleryStairs_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 75, ContentsConstants.GalleryStairs_End)]
         [TestCase(76, 100, ContentsConstants.GalleryStairs_Beginning)]

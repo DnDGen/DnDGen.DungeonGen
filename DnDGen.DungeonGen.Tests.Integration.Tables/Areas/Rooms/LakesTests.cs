@@ -9,7 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         protected override string tableName => TableNameConstants.Lakes;
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void Lakes_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 50, "None")]
         [TestCase(51, 75, "Lake")]

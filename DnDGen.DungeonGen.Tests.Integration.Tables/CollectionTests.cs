@@ -17,8 +17,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             table = collectionMapper.Map(Config.Name, tableName);
         }
 
-        public abstract void EntriesAreComplete();
-
         protected void AssertNamesAreComplete(IEnumerable<string> entries)
         {
             Assert.That(entries, Is.Unique);

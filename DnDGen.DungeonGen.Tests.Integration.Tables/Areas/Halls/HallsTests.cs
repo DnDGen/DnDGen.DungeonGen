@@ -10,7 +10,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         protected override string tableName => TableNameConstants.Halls;
 
         [Test]
-        public override void TableIsComplete() => AssertTableIsComplete();
+        public void Halls_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 60, AreaTypeConstants.Hall, new string[0], new string[0], 30, 10)]
         [TestCase(61, 80, AreaTypeConstants.Hall, new string[0], new string[0], 30, 20)]

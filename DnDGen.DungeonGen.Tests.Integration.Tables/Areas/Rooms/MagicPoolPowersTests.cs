@@ -16,10 +16,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void MagicPoolPowers_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 20, "Changes gold to lead one time")]
         [TestCase(21, 40, "Changes gold to platinum one time")]
