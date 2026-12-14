@@ -22,6 +22,13 @@
             public const int DeadEndChance = 3;
         }
 
+        internal static class AreaContentsData
+        {
+            public const int Contents = 0;
+            public const int MinorFeatureQuantity = 1;
+            public const int MajorFeatureQuantity = 2;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

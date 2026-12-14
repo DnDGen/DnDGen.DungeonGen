@@ -320,17 +320,17 @@ rule is in the conventions above.
 
 ### Tests first
 
-- [ ] T064 [P] [US2] Add `AreaContentsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, empty contents, one and many contents, rolls and `0` quantities. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [ ] T065 [P] [US2] Rewrite the feature-count cases of `DomainContentsGeneratorTests.cs` (0, 1, many features, each roll rolled once per read); see them fail
-- [ ] T066 [P] [US2] Rewrite `Areas/Rooms/ContentsTests.cs` through `DataHelper.Parse`, including the empty row, and add the IoC resolution test; see them fail
+- [X] T064 [P] [US2] Add `AreaContentsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, empty contents, one and many contents, rolls and `0` quantities. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [X] T065 [P] [US2] Rewrite the feature-count cases of `DomainContentsGeneratorTests.cs` (0, 1, many features, each roll rolled once per read); see them fail
+- [X] T066 [P] [US2] Rewrite `Areas/Rooms/ContentsTests.cs` through `DataHelper.Parse`, including the empty row, and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T067 [US2] Implement `AreaContentsDataSelection` and its indices; bind it; decide and record where the quantity rolls happen (research R13)
-- [ ] T068 [US2] Change `DomainContentsGenerator.cs` to read it; the generator tests pass
-- [ ] T069 [US2] Rewrite `Contents.xml` with the script; the tables test passes
-- [ ] T070 [US3] Verify; record the Coverage log row
-- [ ] T071 [US3] Commit and stop: "Read area contents rows through AreaContentsDataSelection". Wait for the maintainer's review
+- [X] T067 [US2] Implement `AreaContentsDataSelection` and its indices; bind it; decide and record where the quantity rolls happen (research R13)
+- [X] T068 [US2] Change `DomainContentsGenerator.cs` to read it; the generator tests pass
+- [X] T069 [US2] Rewrite `Contents.xml` with the script; the tables test passes
+- [X] T070 [US3] Verify; record the Coverage log row
+- [X] T071 [US3] Commit and stop: "Read area contents rows through AreaContentsDataSelection". Wait for the maintainer's review
 
 ## Phase 9: Exits (commit 9) [US1] [US2] [US3]
 
@@ -436,6 +436,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Stairs (commit 7) | 100% (892 of 892) | blocks 100%, 0 not covered | 546 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; eleven mutations of the stairs logic caught, after adding the chimney-to-level-1 case; the twelfth (`>` to `>=` in the direction label) differs only for a level change of 0, which no row has, so it is left uncaught rather than pinning an unintended behaviour |
 
 | Stairs, surface exit (commit 7 amendment) | 100% (895 of 895) | blocks 100%, 0 not covered | 544 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the stairs logic caught |
+
+| Contents (commit 8) | 100% (923 of 923) | blocks 100%, 0 not covered | 593 unit, 28 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; ten mutations of the contents logic caught |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

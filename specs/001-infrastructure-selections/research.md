@@ -188,9 +188,14 @@ decisions, with what was checked on 2026-12-14.
 
 - **Decision**: `AreaContentsDataSelection` with `Contents` (a list of `Encounter`, `Treasure`,
   `Trap`), `MinorFeatureQuantity` and `MajorFeatureQuantity` (rolls, was length and width).
-- **Open**: who rolls them. The rolls were rolled by `AreaPercentileSelector`. The phase puts the
-  rolling in one place with `Dice`, as `AreaPercentileSelector` does, and tests that each is rolled
-  once per read.
+- **Decided (Phase 8)**: `DomainContentsGenerator` rolls them. It takes `Dice`, reads the selection,
+  rolls `MinorFeatureQuantity` then `MajorFeatureQuantity` once each per `Generate` call (each call
+  is a fresh read, so a repeat call re-rolls), and builds a new `Contents` instead of editing the
+  selected `Area`. A roll of 0 or less adds no features. Treasure is generated when the row's own
+  contents include `Treasure`, not when a feature happens to be named `Treasure` (no feature row
+  is, so the real behaviour is the same).
+- **Found on the way**: the stairs commit left the integration tier's `AreaAsserter` unaware of
+  `Entrance/Exit`, which failed a random run (stairs up from level 1); fixed in its own commit.
 
 ## R14: Exits
 

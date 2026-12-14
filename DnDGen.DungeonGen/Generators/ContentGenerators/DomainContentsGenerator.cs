@@ -1,32 +1,31 @@
 ﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using DnDGen.RollGen;
 using DnDGen.TreasureGen.Generators;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class DomainContentsGenerator(IAreaPercentileSelector areaPercentileSelector, IPercentileSelector percentileSelector, JustInTimeFactory justInTimeFactory) : ContentsGenerator
+    internal class DomainContentsGenerator(IPercentileDataSelector<AreaContentsDataSelection> contentsSelector, Dice dice, IPercentileSelector percentileSelector, JustInTimeFactory justInTimeFactory) : ContentsGenerator
     {
         public Contents Generate(int partyLevel)
         {
-            var areaContents = areaPercentileSelector.SelectFrom(TableNameConstants.Contents);
+            var selection = contentsSelector.SelectFrom(Config.Name, TableNameConstants.Contents);
+            var minorFeatureQuantity = dice.Roll(selection.MinorFeatureQuantity).AsSum<int>();
+            var majorFeatureQuantity = dice.Roll(selection.MajorFeatureQuantity).AsSum<int>();
 
             var miscellaneousContents = new List<string>();
-            miscellaneousContents.AddRange(areaContents.Contents.Miscellaneous);
+            miscellaneousContents.AddRange(selection.Contents);
+            miscellaneousContents.AddRange(GetFeatures(minorFeatureQuantity, TableNameConstants.MinorFeatures));
+            miscellaneousContents.AddRange(GetFeatures(majorFeatureQuantity, TableNameConstants.MajorFeatures));
 
-            var minorFeatures = GetFeatures(areaContents.Length, TableNameConstants.MinorFeatures);
-            miscellaneousContents.AddRange(minorFeatures);
+            var contents = new Contents { Miscellaneous = miscellaneousContents };
 
-            var majorFeatures = GetFeatures(areaContents.Width, TableNameConstants.MajorFeatures);
-            miscellaneousContents.AddRange(majorFeatures);
-
-            areaContents.Contents.Miscellaneous = miscellaneousContents;
-
-            if (areaContents.Contents.Miscellaneous.Contains(ContentsTypeConstants.Treasure))
+            if (selection.Contents.Contains(ContentsTypeConstants.Treasure))
             {
                 var dungeonTreasure = new DungeonTreasure
                 {
@@ -37,10 +36,10 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
                 var treasureGenerator = justInTimeFactory.Build<ITreasureGenerator>();
                 dungeonTreasure.Treasure = treasureGenerator.GenerateAtLevel(partyLevel);
 
-                areaContents.Contents.Treasures = [dungeonTreasure];
+                contents.Treasures = [dungeonTreasure];
             }
 
-            return areaContents.Contents;
+            return contents;
         }
 
         private IEnumerable<string> GetFeatures(int quantity, string tableName)
