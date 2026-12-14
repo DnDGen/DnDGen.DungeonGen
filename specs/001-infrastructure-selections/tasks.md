@@ -38,12 +38,24 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
-- Test names follow `<Method>_<Context>_<Outcome>` where a class has a method under test
-  (`From_SelectionWithLengthRoll_ReturnsAreaWithRolledLength`), and the class is `<Class>Tests`
-  (`AreaTests`, not `AreaFromTests`). Names are not renamed in bulk (III.2): a test file that a phase
-  rewrites wholesale gets the pattern in that phase (`DungeonGeneratorTests`, `TrapGeneratorTests`),
-  and the pattern itself, including how IoC and table tests are named, is proposed to the DnDGen
-  constitution in its own session. Any other existing name is left as it is.
+- Test names follow the DnDGen constitution's II.1.b (1.2.0, merged in DnDGen/.github#19), and the
+  constitution is re-read at the start of each phase:
+  - **II.1.b.i** unit tests: the class is `<Class>Tests`, a test is `<Method>_<Context>_<Outcome>`
+    (`From_SelectionWithLengthRoll_ReturnsAreaWithRolledLength`). The context names a logical group,
+    never the input's values (`LowLevelParty`, not `PartyLevelOfSixOrLess`). `Constructor` and a
+    property's own name stand in for the method. A `[TestCase]` test is named for the one rule its
+    cases share, and a known defect keeps `BUG_`.
+  - **II.1.b.ii** no method under test: IoC tests are `<Service>_Resolves_<Outcome>`
+    (`AreaPercentileSelector_Resolves_AsNewInstance`); table tests are `<Table>_<Key>_<Outcome>`
+    (`Rooms_Percentile_ReturnsArea`, `LakeContents_Name_ContainsEntries`), with the plural of the key
+    for a whole-table test and the second table or constants as the key across two.
+  - **II.1.b.iii** a name changes only when its file is next changed, in its own commit. The tests in
+    files this branch changed were renamed in `6a34fb6`; a phase renames the tests of any file it
+    changes the same way, as its own commit; files a phase does not touch keep their names.
+  - **Open with the maintainer**: the merged text does not say what to do with a name a base class
+    dictates (`TableIsComplete` on every percentile table test, `EntriesAreComplete` on collection
+    table tests). They are left as they are. Either the constitution exempts them, or the base
+    classes stop dictating a name.
 - Test setup is not nested either: a helper that sets up a mock is a statement of its own
   (`SetUpAreaDescriptor`, `SetUpAreaSelections`), and never takes another setup call's result.
 - Dice are set up with `mockDice.SetUpRoll("length roll", 9266)` and `SetUpRollSequence` (in
