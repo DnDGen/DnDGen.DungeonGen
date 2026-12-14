@@ -20,9 +20,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(1, 80, "Straight ahead")]
         [TestCase(81, 90, "45 degrees left")]
         [TestCase(91, 100, "45 degrees right")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void ExitDirection_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

@@ -22,9 +22,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(46, 60, "Chaotic Good")]
         [TestCase(61, 85, "Chaotic Evil")]
         [TestCase(86, 100, "Any neutral alignment")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void MagicPoolAlignments_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

@@ -12,7 +12,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             var selection = new TypeAndAmountDataSelection { Type = type, Roll = roll };
 
             var percentileContents = DataHelper.Parse(selection);
-            Percentile(lower, upper, percentileContents);
+            AssertPercentile(lower, upper, percentileContents);
         }
     }
 }

@@ -28,9 +28,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         [TestCase(66, 75, SidePassageConstants.YIntersection)]
         [TestCase(76, 95, SidePassageConstants.CrossIntersection)]
         [TestCase(96, 100, SidePassageConstants.XIntersection)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void SidePassages_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

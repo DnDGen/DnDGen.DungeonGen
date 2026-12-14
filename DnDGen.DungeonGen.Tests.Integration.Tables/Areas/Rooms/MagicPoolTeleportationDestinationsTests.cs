@@ -23,9 +23,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(61, 75, "Somewhere down one level (same every time)")]
         [TestCase(76, 80, "Somewhere down one level (different every time)")]
         [TestCase(81, 100, "100 miles away, outdoors")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void MagicPoolTeleportationDestinations_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

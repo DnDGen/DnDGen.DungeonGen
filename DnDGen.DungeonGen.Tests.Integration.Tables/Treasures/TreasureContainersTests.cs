@@ -27,9 +27,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
         [TestCase(71, 80, "Stone containers")]
         [TestCase(81, 90, "Iron trunks")]
         [TestCase(91, 100, "")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void TreasureContainers_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

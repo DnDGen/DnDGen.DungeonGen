@@ -25,15 +25,15 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             Assert.That(table.Keys.Count, Is.EqualTo(100), tableName);
         }
 
-        public virtual void Percentile(int roll, string content)
+        protected void AssertPercentile(int roll, string content)
         {
-            AssertPercentile(content, roll);
+            AssertRoll(content, roll);
         }
 
-        public virtual void Percentile(int lower, int upper, string content)
+        protected void AssertPercentile(int lower, int upper, string content)
         {
             for (var roll = lower; roll <= upper; roll++)
-                AssertPercentile(content, roll);
+                AssertRoll(content, roll);
 
             if (lower > 1)
             {
@@ -48,7 +48,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             }
         }
 
-        private void AssertPercentile(string content, int roll)
+        private void AssertRoll(string content, int roll)
         {
             Assert.That(table.Keys, Contains.Item(roll), tableName);
 

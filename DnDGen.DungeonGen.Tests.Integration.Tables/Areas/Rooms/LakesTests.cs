@@ -16,6 +16,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(76, 90, "Lake and encounter")]
         [TestCase(91, 99, "Enchanted lake and encounter")]
         [TestCase(100, 100, "Enchanted lake")]
-        public void Lakes_Percentile_ReturnsLakeContentsName(int lower, int upper, string key) => Percentile(lower, upper, key);
+        public void Lakes_Percentile_ReturnsLakeContentsName(int lower, int upper, string key) => AssertPercentile(lower, upper, key);
     }
 }

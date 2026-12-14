@@ -17,17 +17,17 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             table = collectionMapper.Map(Config.Name, tableName);
         }
 
-        protected void AssertNamesAreComplete(IEnumerable<string> entries)
+        protected void AssertNamesAreComplete(IEnumerable<string> names)
         {
-            Assert.That(entries, Is.Unique);
+            Assert.That(names, Is.Unique);
             Assert.That(table.Keys, Is.Unique);
-            Assert.That(table.Keys, Is.EquivalentTo(entries));
+            Assert.That(table.Keys, Is.EquivalentTo(names));
         }
 
-        protected void AssertOrderedCollection(string entry, params string[] items)
+        protected void AssertOrderedCollection(string name, params string[] entries)
         {
-            Assert.That(table, Contains.Key(entry));
-            Assert.That(table[entry], Is.EqualTo(items));
+            Assert.That(table, Contains.Key(name));
+            Assert.That(table[name], Is.EqualTo(entries));
         }
     }
 }

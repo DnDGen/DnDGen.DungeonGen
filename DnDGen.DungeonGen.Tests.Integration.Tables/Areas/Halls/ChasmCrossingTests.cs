@@ -19,9 +19,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
 
         [TestCase(1, 25, "Jumping place 1d6+4 feet across")]
         [TestCase(26, 100, "Bridge")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void ChasmCrossing_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

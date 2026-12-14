@@ -20,9 +20,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
 
         [TestCase(1, 75, ContentsConstants.GalleryStairs_End)]
         [TestCase(76, 100, ContentsConstants.GalleryStairs_Beginning)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void GalleryStairs_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

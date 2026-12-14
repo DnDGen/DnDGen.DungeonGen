@@ -26,9 +26,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(76, 85, "Hexagonal")]
         [TestCase(86, 95, "Octagonal")]
         [TestCase(96, 100, AreaTypeConstants.Cave)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void SpecialAreaShapes_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

@@ -19,7 +19,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             };
 
             var percentileContents = DataHelper.Parse(selection);
-            Percentile(lower, upper, percentileContents);
+            AssertPercentile(lower, upper, percentileContents);
         }
     }
 }

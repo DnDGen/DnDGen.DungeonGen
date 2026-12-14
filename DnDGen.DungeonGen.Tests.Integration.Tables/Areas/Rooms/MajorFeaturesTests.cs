@@ -117,9 +117,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(98, 98, "Well")]
         [TestCase(99, 99, "Winch and pulley")]
         [TestCase(100, 100, "Workbench")]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void MajorFeatures_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

@@ -23,9 +23,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(41, 75, "Changes a stat (random per character, once per character: 50% raise, 50% lower, random stat (1d6), adjusted 1d3 points)")]
         [TestCase(76, 85, ContentsConstants.LikesAlignment)]
         [TestCase(86, 100, ContentsConstants.TeleportationPool)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void MagicPoolPowers_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

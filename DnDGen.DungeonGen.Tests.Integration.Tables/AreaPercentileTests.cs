@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Selectors.Selections;
+﻿using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
 
@@ -28,7 +28,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables
             };
 
             var percentileContents = DataHelper.Parse(selection);
-            Percentile(lower, upper, percentileContents);
+            AssertPercentile(lower, upper, percentileContents);
         }
     }
 }
