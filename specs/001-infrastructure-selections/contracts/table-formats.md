@@ -53,7 +53,7 @@ Rows are `Descriptor@Roll`; the descriptor table's entries are area rows (`Type@
 
 ## Door rows (`DoorTypes`)
 
-`Descriptions@HasTrap@StuckDC@LockedDC@IsSpecial@DcBonus@WoodenDcOverride@NonWoodenDcOverride`:
+`Descriptions@HasTrap@StuckDC@LockedDC@IsSpecial@DcBonus@WoodenMagicReinforcementDc@NonWoodenMagicReinforcementDc`:
 
 | Old | New |
 |---|---|

@@ -146,16 +146,21 @@ decisions, with what was checked on 2026-12-14.
 - **Decision (maintainer, 2026-12-15)**: one `DoorDataSelection` and one table. `DoorTypes` keeps its 34
   rows and percentile ranges. The selection has eight named fields: `Descriptions`, `HasTrap` (was
   contents `Trap`), `StuckDC` (was length), `LockedDC` (was width), `IsSpecial` (was type `Special`),
-  `DcBonus` (the slides rows' length), `WoodenDcOverride` and `NonWoodenDcOverride` (the reinforced
+  `DcBonus` (the slides rows' length), `WoodenMagicReinforcementDc` and `NonWoodenMagicReinforcementDc` (the reinforced
   row's length and width).
 - **Rationale**: Each field has a single meaning, which is what the repurposing fix is about. The
   alternatives were two selections in two tables (cleaner rows, a table split) and descriptor keys
   (no reuse among 30 mostly unique doors). The maintainer clarified that the problem with
   `AreaDataSelection` was fields reused for other meanings, not fields a row leaves empty.
-- **Behaviour kept**: a special door means re-roll until a non-special door, then modify that door,
-  and only a DC the door has (above 0) is changed. A bonus adds. An override sets, by material
-  (wooden if the door's own descriptions contain `Wooden`). "Reinforced" is no longer found by
-  comparing a description string: it is the row with the overrides.
+- **Behaviour**: a special door means keep rolling until a non-special door, then modify that
+  door, and only a DC the door has (above 0) is changed. **Special doors stack** (changed from
+  "ignore every special door after the first", at the maintainer's request): every special door
+  rolled is applied, a repeat of the same special door counts once, and all their descriptions are
+  kept for the DM to interpret. A DC is set to the highest magic-reinforcement DC for the door's
+  material (wooden if the door's own descriptions contain `Wooden`), if any special door has one,
+  and then every `DcBonus` is added, so the result does not depend on the order rolled.
+  "Reinforced" is no longer found by comparing a description string: it is the row with the
+  `WoodenMagicReinforcementDc`/`NonWoodenMagicReinforcementDc` values.
 - **Found on the way**: `DoorGeneratorTests` had two tests without a `[Test]` attribute
   (`GetMagicallyReinforcedSpecialWoodenDoor`, `...NonWoodenDoor`), so they never ran. They are real
   tests now, and a mutation check found that the old tests could not tell a re-roll loop from a

@@ -10,8 +10,8 @@
             public const int LockedDC = 3;
             public const int IsSpecial = 4;
             public const int DcBonus = 5;
-            public const int WoodenDcOverride = 6;
-            public const int NonWoodenDcOverride = 7;
+            public const int WoodenMagicReinforcementDc = 6;
+            public const int NonWoodenMagicReinforcementDc = 7;
         }
 
         internal static class AreaData

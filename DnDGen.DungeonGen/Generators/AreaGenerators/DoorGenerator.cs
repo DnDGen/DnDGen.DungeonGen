@@ -1,4 +1,4 @@
-﻿using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
@@ -14,22 +14,20 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
         {
+            var specialDoors = new List<DoorDataSelection>();
             var selectedDoor = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
-            var specialDoor = selectedDoor;
 
-            if (selectedDoor.IsSpecial)
-                selectedDoor = SelectNonSpecialDoor();
-
-            var descriptions = selectedDoor.Descriptions;
-            var stuckDc = selectedDoor.StuckDC;
-            var lockedDc = selectedDoor.LockedDC;
-
-            if (specialDoor.IsSpecial)
+            while (selectedDoor.IsSpecial)
             {
-                descriptions = descriptions.Union(specialDoor.Descriptions);
-                stuckDc = ApplySpecialDoor(specialDoor, selectedDoor, stuckDc);
-                lockedDc = ApplySpecialDoor(specialDoor, selectedDoor, lockedDc);
+                specialDoors.Add(selectedDoor);
+                selectedDoor = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
             }
+
+            specialDoors = [.. specialDoors.DistinctBy(d => string.Join(DoorDataSelection.Delimiter, d.Descriptions))];
+
+            var descriptions = selectedDoor.Descriptions.Union(specialDoors.SelectMany(d => d.Descriptions));
+            var stuckDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.StuckDC);
+            var lockedDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.LockedDC);
 
             if (stuckDc > 0)
                 descriptions = descriptions.Union([$"Stuck (Break DC {stuckDc})"]);
@@ -49,28 +47,18 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             return [door];
         }
 
-        private DoorDataSelection SelectNonSpecialDoor()
-        {
-            var door = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
-
-            while (door.IsSpecial)
-                door = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
-
-            return door;
-        }
-
-        private static int ApplySpecialDoor(DoorDataSelection specialDoor, DoorDataSelection door, int dc)
+        private static int ApplySpecialDoors(IEnumerable<DoorDataSelection> specialDoors, DoorDataSelection door, int dc)
         {
             if (dc <= 0)
                 return dc;
 
             var isWooden = door.Descriptions.Contains(DescriptionConstants.Wooden);
-            var dcOverride = isWooden ? specialDoor.WoodenDcOverride : specialDoor.NonWoodenDcOverride;
+            var magicReinforcementDcs = specialDoors
+                .Select(d => isWooden ? d.WoodenMagicReinforcementDc : d.NonWoodenMagicReinforcementDc)
+                .Where(reinforcedDc => reinforcedDc > 0);
+            var baseDc = magicReinforcementDcs.DefaultIfEmpty(dc).Max();
 
-            if (dcOverride > 0)
-                return dcOverride;
-
-            return dc + specialDoor.DcBonus;
+            return baseDc + specialDoors.Sum(d => d.DcBonus);
         }
     }
 }

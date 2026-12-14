@@ -14,8 +14,8 @@ namespace DnDGen.DungeonGen.Selectors.Selections
         public int LockedDC { get; set; }
         public bool IsSpecial { get; set; }
         public int DcBonus { get; set; }
-        public int WoodenDcOverride { get; set; }
-        public int NonWoodenDcOverride { get; set; }
+        public int WoodenMagicReinforcementDc { get; set; }
+        public int NonWoodenMagicReinforcementDc { get; set; }
 
         public override Func<string[], DoorDataSelection> MapTo => Map;
         public override Func<DoorDataSelection, string[]> MapFrom => Map;
@@ -36,8 +36,8 @@ namespace DnDGen.DungeonGen.Selectors.Selections
             LockedDC = Convert.ToInt32(splitData[DataIndexConstants.DoorData.LockedDC]),
             IsSpecial = Convert.ToBoolean(splitData[DataIndexConstants.DoorData.IsSpecial]),
             DcBonus = Convert.ToInt32(splitData[DataIndexConstants.DoorData.DcBonus]),
-            WoodenDcOverride = Convert.ToInt32(splitData[DataIndexConstants.DoorData.WoodenDcOverride]),
-            NonWoodenDcOverride = Convert.ToInt32(splitData[DataIndexConstants.DoorData.NonWoodenDcOverride]),
+            WoodenMagicReinforcementDc = Convert.ToInt32(splitData[DataIndexConstants.DoorData.WoodenMagicReinforcementDc]),
+            NonWoodenMagicReinforcementDc = Convert.ToInt32(splitData[DataIndexConstants.DoorData.NonWoodenMagicReinforcementDc]),
         };
 
         private static IEnumerable<string> Split(string data) => data
@@ -53,8 +53,8 @@ namespace DnDGen.DungeonGen.Selectors.Selections
             data[DataIndexConstants.DoorData.LockedDC] = selection.LockedDC.ToString();
             data[DataIndexConstants.DoorData.IsSpecial] = selection.IsSpecial.ToString();
             data[DataIndexConstants.DoorData.DcBonus] = selection.DcBonus.ToString();
-            data[DataIndexConstants.DoorData.WoodenDcOverride] = selection.WoodenDcOverride.ToString();
-            data[DataIndexConstants.DoorData.NonWoodenDcOverride] = selection.NonWoodenDcOverride.ToString();
+            data[DataIndexConstants.DoorData.WoodenMagicReinforcementDc] = selection.WoodenMagicReinforcementDc.ToString();
+            data[DataIndexConstants.DoorData.NonWoodenMagicReinforcementDc] = selection.NonWoodenMagicReinforcementDc.ToString();
 
             return data;
         }

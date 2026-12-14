@@ -60,8 +60,8 @@ field has one meaning, and a row sets only the fields its kind uses.
 | `LockedDC` | int | width of a door row |
 | `IsSpecial` | bool | type `Special` |
 | `DcBonus` | int | length of a slides row: added to a door's DCs |
-| `WoodenDcOverride` | int | length of the reinforced row: a wooden door's DCs become this |
-| `NonWoodenDcOverride` | int | width of the reinforced row: any other door's DCs become this |
+| `WoodenMagicReinforcementDc` | int | length of the reinforced row: a wooden door's DCs become this |
+| `NonWoodenMagicReinforcementDc` | int | width of the reinforced row: any other door's DCs become this |
 
 `0` means none. Booleans are written `True` and `False`, as in EncounterGen.
 

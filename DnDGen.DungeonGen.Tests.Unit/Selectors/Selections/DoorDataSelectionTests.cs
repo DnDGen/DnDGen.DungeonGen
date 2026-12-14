@@ -25,8 +25,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
             Assert.That(selection.LockedDC, Is.Zero);
             Assert.That(selection.IsSpecial, Is.False);
             Assert.That(selection.DcBonus, Is.Zero);
-            Assert.That(selection.WoodenDcOverride, Is.Zero);
-            Assert.That(selection.NonWoodenDcOverride, Is.Zero);
+            Assert.That(selection.WoodenMagicReinforcementDc, Is.Zero);
+            Assert.That(selection.NonWoodenMagicReinforcementDc, Is.Zero);
         }
 
         [Test]
@@ -60,44 +60,44 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void Map_FromString_ReturnsSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        public void Map_FromString_ReturnsSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
-            var data = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var data = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
 
             var newSelection = DoorDataSelection.Map(data);
-            AssertSelection(newSelection, descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            AssertSelection(newSelection, descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void Map_FromSelection_ReturnsString(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        public void Map_FromSelection_ReturnsString(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
-            var newSelection = BuildSelection(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var newSelection = BuildSelection(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
 
             var data = DoorDataSelection.Map(newSelection);
-            var expected = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var expected = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
             Assert.That(data, Is.EqualTo(expected));
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapTo_SplitData_ReturnsSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        public void MapTo_SplitData_ReturnsSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
-            var data = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var data = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
 
             var newSelection = selection.MapTo(data);
-            AssertSelection(newSelection, descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            AssertSelection(newSelection, descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapFrom_Selection_ReturnsSplitData(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        public void MapFrom_Selection_ReturnsSplitData(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
-            var newSelection = BuildSelection(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var newSelection = BuildSelection(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
 
             var data = selection.MapFrom(newSelection);
-            var expected = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenOverride, nonWoodenOverride);
+            var expected = BuildData(descriptions, hasTrap, stuckDc, lockedDc, isSpecial, dcBonus, woodenMagicReinforcementDc, nonWoodenMagicReinforcementDc);
             Assert.That(data, Is.EqualTo(expected));
         }
 
-        private string[] BuildData(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        private string[] BuildData(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.DoorData.Descriptions] = string.Join(DoorDataSelection.Delimiter, descriptions);
@@ -106,13 +106,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
             data[DataIndexConstants.DoorData.LockedDC] = lockedDc.ToString();
             data[DataIndexConstants.DoorData.IsSpecial] = isSpecial.ToString();
             data[DataIndexConstants.DoorData.DcBonus] = dcBonus.ToString();
-            data[DataIndexConstants.DoorData.WoodenDcOverride] = woodenOverride.ToString();
-            data[DataIndexConstants.DoorData.NonWoodenDcOverride] = nonWoodenOverride.ToString();
+            data[DataIndexConstants.DoorData.WoodenMagicReinforcementDc] = woodenMagicReinforcementDc.ToString();
+            data[DataIndexConstants.DoorData.NonWoodenMagicReinforcementDc] = nonWoodenMagicReinforcementDc.ToString();
 
             return data;
         }
 
-        private static DoorDataSelection BuildSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride) => new()
+        private static DoorDataSelection BuildSelection(string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc) => new()
         {
             Descriptions = descriptions,
             HasTrap = hasTrap,
@@ -120,11 +120,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
             LockedDC = lockedDc,
             IsSpecial = isSpecial,
             DcBonus = dcBonus,
-            WoodenDcOverride = woodenOverride,
-            NonWoodenDcOverride = nonWoodenOverride,
+            WoodenMagicReinforcementDc = woodenMagicReinforcementDc,
+            NonWoodenMagicReinforcementDc = nonWoodenMagicReinforcementDc,
         };
 
-        private static void AssertSelection(DoorDataSelection actual, string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenOverride, int nonWoodenOverride)
+        private static void AssertSelection(DoorDataSelection actual, string[] descriptions, bool hasTrap, int stuckDc, int lockedDc, bool isSpecial, int dcBonus, int woodenMagicReinforcementDc, int nonWoodenMagicReinforcementDc)
         {
             Assert.That(actual.Descriptions, Is.EqualTo(descriptions));
             Assert.That(actual.HasTrap, Is.EqualTo(hasTrap));
@@ -132,8 +132,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
             Assert.That(actual.LockedDC, Is.EqualTo(lockedDc));
             Assert.That(actual.IsSpecial, Is.EqualTo(isSpecial));
             Assert.That(actual.DcBonus, Is.EqualTo(dcBonus));
-            Assert.That(actual.WoodenDcOverride, Is.EqualTo(woodenOverride));
-            Assert.That(actual.NonWoodenDcOverride, Is.EqualTo(nonWoodenOverride));
+            Assert.That(actual.WoodenMagicReinforcementDc, Is.EqualTo(woodenMagicReinforcementDc));
+            Assert.That(actual.NonWoodenMagicReinforcementDc, Is.EqualTo(nonWoodenMagicReinforcementDc));
         }
     }
 }
