@@ -18,7 +18,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(51, 60, "", new string[0], new string[0], 2700, 0)]
         [TestCase(61, 70, "", new string[0], new string[0], 3400, 0)]
         [TestCase(71, 100, "", new string[0], new string[0], 0, 2000)]
-        public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
+        public void SpecialAreaSizes_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
             => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

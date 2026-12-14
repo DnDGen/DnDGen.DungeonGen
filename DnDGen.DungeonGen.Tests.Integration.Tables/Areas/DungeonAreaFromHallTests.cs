@@ -20,7 +20,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         [TestCase(86, 90, "Dead end", "1")]
         [TestCase(91, 95, "General, trap", "1")]
         [TestCase(96, 100, "General, encounter", "1")]
-        public void DungeonArea(int lower, int upper, string descriptor, string roll)
+        public void DungeonAreaFromHall_Percentile_ReturnsDescriptorAndQuantity(int lower, int upper, string descriptor, string roll)
             => AssertTypeAndAmountPercentile(lower, upper, descriptor, roll);
     }
 }

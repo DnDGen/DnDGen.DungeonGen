@@ -48,7 +48,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(92, 94, "Whirling poison blades", 6, 20, 20, "Mechanical", "timed trigger", "automatic reset", "hidden lock bypass: Search DC 25, Open Lock DC 30", "BA +10 melee, 1d4+4 dagger damage plus poison, crit 19-20 x2", "poison: purple worm poison, DC 24 Fortitude save, primary damage is 1d6 Strength, secondary damage is 2d6 Strength", "multiple targets: random 3 within 5'")]
         [TestCase(95, 97, "Wide-mouth pit trap", 6, 26, 25, "Mechanical", "location trigger", "manual reset", "DC 25 Reflex save avoids", "40' deep, 4d6 fall damage", "multiple targets: all targets within 10' x 10' area")]
         [TestCase(98, 100, "Wyvern arrow trap", 6, 20, 16, "Mechanical", "proximity trigger", "manual reset", "BA +14 ranged, 1d8 arrow damage plus poison", "poison: wyvern poison, DC 17 Fortitude save, primary damage is 2d6 Constitution, secondary damage is 2d6 Constitution")]
-        public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
+        public void MidLevelTraps_Percentile_ReturnsTrap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
             AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }

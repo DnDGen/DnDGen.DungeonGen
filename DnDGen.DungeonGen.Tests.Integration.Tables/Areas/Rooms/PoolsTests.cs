@@ -16,6 +16,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [TestCase(51, 60, "Encounter")]
         [TestCase(61, 90, "Encounter and treasure")]
         [TestCase(91, 100, "Magic pool")]
-        public void Pool(int lower, int upper, string key) => Percentile(lower, upper, key);
+        public void Pools_Percentile_ReturnsPoolContentsName(int lower, int upper, string key) => Percentile(lower, upper, key);
     }
 }

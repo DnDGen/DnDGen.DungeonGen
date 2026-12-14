@@ -177,7 +177,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateFromHall_SpecificAreaTypeWithQuantityOfTwo_ReturnsAreasFromEachGeneration()
+        public void GenerateFromHall_SpecificAreaTypeWithMultipleQuantity_ReturnsAreasFromEachGeneration()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
@@ -595,7 +595,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateFromDoor_SpecificAreaTypeWithQuantityOfTwo_ReturnsAreasFromEachGeneration()
+        public void GenerateFromDoor_SpecificAreaTypeWithMultipleQuantity_ReturnsAreasFromEachGeneration()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
             SetUpAreaSelection(TableNameConstants.DungeonAreaFromDoor, areaSelection, 2);

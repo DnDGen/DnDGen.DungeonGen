@@ -17,7 +17,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void TrapDataSelectionIsInitialized()
+        public void Constructor_Default_InitializesEmptySelection()
         {
             Assert.That(selection.Name, Is.Empty);
             Assert.That(selection.Descriptions, Is.Empty);
@@ -27,13 +27,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void SectionCountIs5()
+        public void SectionCount_Default_IsFive()
         {
             Assert.That(selection.SectionCount, Is.EqualTo(5));
         }
 
         [Test]
-        public void SeparatorsDoNotCollide()
+        public void Separator_Default_DoesNotCollideWithDelimiter()
         {
             Assert.That(selection.Separator, Is.EqualTo('@').And.Not.EqualTo(TrapDataSelection.Delimiter));
             Assert.That(TrapDataSelection.Delimiter, Is.EqualTo('|').And.Not.EqualTo(selection.Separator));
@@ -76,7 +76,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapTo_ReturnsSelection(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
+        public void MapTo_SplitData_ReturnsSelection(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
         {
             var data = BuildData(name, descriptions, challengeRating, searchDC, disableDeviceDC);
 
@@ -85,7 +85,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapFrom_ReturnsString(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
+        public void MapFrom_Selection_ReturnsSplitData(string name, string[] descriptions, int challengeRating, int searchDC, int disableDeviceDC)
         {
             var newSelection = BuildSelection(name, descriptions, challengeRating, searchDC, disableDeviceDC);
 

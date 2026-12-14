@@ -44,7 +44,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         [TestCase("Dead end", AreaTypeConstants.DeadEnd, new[] { "Check for secret doors along already mapped walls" }, new string[0], "0")]
         [TestCase("General, trap", AreaTypeConstants.General, new string[0], new[] { ContentsTypeConstants.Trap }, "0")]
         [TestCase("General, encounter", AreaTypeConstants.General, new string[0], new[] { ContentsTypeConstants.Encounter }, "0")]
-        public void Descriptor(string descriptor, string type, string[] descriptions, string[] contents, string length)
+        public void AreaDescriptors_Name_ContainsArea(string descriptor, string type, string[] descriptions, string[] contents, string length)
         {
             var selection = new AreaDataSelection
             {

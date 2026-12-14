@@ -17,7 +17,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void AreaDataSelectionIsInitialized()
+        public void Constructor_Default_InitializesEmptySelection()
         {
             Assert.That(selection.Type, Is.Empty);
             Assert.That(selection.Descriptions, Is.Empty);
@@ -27,13 +27,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [Test]
-        public void SectionCountIs5()
+        public void SectionCount_Default_IsFive()
         {
             Assert.That(selection.SectionCount, Is.EqualTo(5));
         }
 
         [Test]
-        public void SeparatorsDoNotCollide()
+        public void Separator_Default_DoesNotCollideWithDelimiter()
         {
             Assert.That(selection.Separator, Is.EqualTo('@').And.Not.EqualTo(AreaDataSelection.Delimiter));
             Assert.That(AreaDataSelection.Delimiter, Is.EqualTo('|').And.Not.EqualTo(selection.Separator));
@@ -79,7 +79,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapTo_ReturnsSelection(string type, string[] descriptions, string[] contents, string length, string width)
+        public void MapTo_SplitData_ReturnsSelection(string type, string[] descriptions, string[] contents, string length, string width)
         {
             var data = BuildData(type, descriptions, contents, length, width);
 
@@ -88,7 +88,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapFrom_ReturnsString(string type, string[] descriptions, string[] contents, string length, string width)
+        public void MapFrom_Selection_ReturnsSplitData(string type, string[] descriptions, string[] contents, string length, string width)
         {
             var newSelection = BuildSelection(type, descriptions, contents, length, width);
 

@@ -21,7 +21,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         [TestCase(61, 80, AreaTypeConstants.Stairs, new[] { DescriptionConstants.TrapDoor }, new string[0], 1, 0)]
         [TestCase(81, 85, AreaTypeConstants.Stairs, new[] { DescriptionConstants.TrapDoor }, new string[0], 2, 0)]
         [TestCase(86, 100, AreaTypeConstants.Stairs, new string[0], new[] { AreaTypeConstants.Chamber }, 1, 0)]
-        public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
+        public void Stairs_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
             => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

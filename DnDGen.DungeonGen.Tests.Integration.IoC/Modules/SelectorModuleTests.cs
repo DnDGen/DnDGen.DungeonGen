@@ -10,31 +10,31 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
     public class SelectorModuleTests : IoCTests
     {
         [Test]
-        public void AreaPercentileSelectorIsNotASingleton()
+        public void AreaPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IAreaPercentileSelector, AreaPercentileSelector>();
         }
 
         [Test]
-        public void TypeAndAmountPercentileSelectorResolves()
+        public void TypeAndAmountPercentileSelector_Resolves_AsInstance()
         {
             AssertInstanceOf<IPercentileTypeAndAmountSelector>();
         }
 
         [Test]
-        public void AreaDataCollectionSelectorResolves()
+        public void AreaDataCollectionSelector_Resolves_AsInstance()
         {
             AssertInstanceOf<ICollectionDataSelector<AreaDataSelection>>();
         }
 
         [Test]
-        public void AreaDataSelectorIsNotASingleton()
+        public void AreaDataPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IPercentileDataSelector<AreaDataSelection>>();
         }
 
         [Test]
-        public void TrapDataSelectorIsNotASingleton()
+        public void TrapDataPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IPercentileDataSelector<TrapDataSelection>>();
         }

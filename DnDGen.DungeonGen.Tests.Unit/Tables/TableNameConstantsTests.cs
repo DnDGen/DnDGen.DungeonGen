@@ -45,7 +45,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.TreasureConcealment, "TreasureConcealment")]
         [TestCase(TableNameConstants.TreasureContainers, "TreasureContainers")]
         [TestCase(TableNameConstants.Turns, "Turns")]
-        public void Constant(string constant, string value)
+        public void Constant_Name_HasExpectedValue(string constant, string value)
         {
             Assert.That(constant, Is.EqualTo(value));
         }

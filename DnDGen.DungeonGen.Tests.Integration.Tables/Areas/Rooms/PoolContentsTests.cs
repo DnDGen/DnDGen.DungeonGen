@@ -20,19 +20,11 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
             AssertNamesAreComplete(pools.Values.Distinct());
         }
 
-        [Test]
-        public void None() => AssertOrderedCollection("None");
-
-        [Test]
-        public void Pool() => AssertOrderedCollection("Pool", "Pool");
-
-        [Test]
-        public void Encounter() => AssertOrderedCollection("Encounter", ContentsTypeConstants.Encounter);
-
-        [Test]
-        public void EncounterAndTreasure() => AssertOrderedCollection("Encounter and treasure", ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure);
-
-        [Test]
-        public void MagicPool() => AssertOrderedCollection("Magic pool", ContentsConstants.MagicPool);
+        [TestCase("None")]
+        [TestCase("Pool", "Pool")]
+        [TestCase("Encounter", ContentsTypeConstants.Encounter)]
+        [TestCase("Encounter and treasure", ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure)]
+        [TestCase("Magic pool", ContentsConstants.MagicPool)]
+        public void PoolContents_Name_ContainsEntries(string name, params string[] entries) => AssertOrderedCollection(name, entries);
     }
 }

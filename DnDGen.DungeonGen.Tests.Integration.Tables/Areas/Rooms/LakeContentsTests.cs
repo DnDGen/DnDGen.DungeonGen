@@ -20,19 +20,11 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
             AssertNamesAreComplete(lakes.Values.Distinct());
         }
 
-        [Test]
-        public void None() => AssertOrderedCollection("None");
-
-        [Test]
-        public void Lake() => AssertOrderedCollection("Lake", ContentsTypeConstants.Lake);
-
-        [Test]
-        public void LakeAndEncounter() => AssertOrderedCollection("Lake and encounter", ContentsTypeConstants.Lake, ContentsTypeConstants.Encounter);
-
-        [Test]
-        public void EnchantedLake() => AssertOrderedCollection("Enchanted lake", "Enchanted lake leading to different dimension, special temple, or map");
-
-        [Test]
-        public void EnchantedLakeAndEncounter() => AssertOrderedCollection("Enchanted lake and encounter", "Enchanted lake leading to different dimension, special temple, or map", ContentsTypeConstants.Encounter);
+        [TestCase("None")]
+        [TestCase("Lake", ContentsTypeConstants.Lake)]
+        [TestCase("Lake and encounter", ContentsTypeConstants.Lake, ContentsTypeConstants.Encounter)]
+        [TestCase("Enchanted lake", "Enchanted lake leading to different dimension, special temple, or map")]
+        [TestCase("Enchanted lake and encounter", "Enchanted lake leading to different dimension, special temple, or map", ContentsTypeConstants.Encounter)]
+        public void LakeContents_Name_ContainsEntries(string name, params string[] entries) => AssertOrderedCollection(name, entries);
     }
 }

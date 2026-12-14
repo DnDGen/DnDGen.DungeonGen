@@ -48,7 +48,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(93, 95, "Pit trap", 3, 20, 20, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "60' deep, 6d6 fall damage")]
         [TestCase(96, 98, "Spiked pit trap", 3, 21, 20, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "20' deep, 2d6 fall damage", "multiple targets: first 2 within 5'", "pit spikes: BA +10, 1d4 spikes per target, 1d4+2 damage each")]
         [TestCase(99, 100, "Stone blocks from ceiling", 3, 25, 20, "Mechanical", "location trigger", "repair reset", "BA +10 melee, 4d6 stone block damage")]
-        public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
+        public void LowLevelTraps_Percentile_ReturnsTrap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
             AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }

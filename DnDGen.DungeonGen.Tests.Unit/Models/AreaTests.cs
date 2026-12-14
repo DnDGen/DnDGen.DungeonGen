@@ -22,7 +22,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Models
         }
 
         [Test]
-        public void AreaInitialized()
+        public void Constructor_Default_InitializesEmptyArea()
         {
             Assert.That(area.Contents, Is.Not.Null);
             Assert.That(area.Descriptions, Is.Empty);

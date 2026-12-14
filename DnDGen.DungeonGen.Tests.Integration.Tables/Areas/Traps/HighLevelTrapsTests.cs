@@ -42,7 +42,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         [TestCase(92, 94, "Forcecage and summon monster VII trap", 10, 32, 32, "Magic device", "proximity trigger, alarm spell", "automatic reset", "multiple traps: one forcecage trap and one summon monster VII trap that summons a Hamatula", "spell effect: forcecage, 13th-level wizard", "spell effect: summon monster VII, 13th-level wizard, summons Hamatula")]
         [TestCase(95, 97, "Poisoned spiked pit trap", 10, 16, 25, "Mechanical", "location trigger", "manual reset", "hidden lock bypass: Search DC 25, Open Lock DC 30", "DC 20 Reflex save avoids", "50' deep, 5d6 fall damage", "multiple targets: first 2 within 5'", "pit spikes: BA +10 melee, 1d4 spikes per target, 1d4+5 damage plus poison each", "poison: purple worm poison, DC 24 Fortitude save, primary damage is 1d6 Strength, secondary damage is 2d6 Strength")]
         [TestCase(98, 100, "Wail of the banshee trap", 10, 34, 34, "Magic device", "proximity trigger, alarm spell", "automatic reset", "spell effect: wail of the banshee, 17th-level wizard, DC 23 Fortitude save negates", "multiple targets: up to 17 creatures")]
-        public void Trap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
+        public void HighLevelTraps_Percentile_ReturnsTrap(int lower, int upper, string name, int challengeRating, int searchDC, int disableDeviceDC, params string[] descriptions)
         {
             AssertTrapPercentile(lower, upper, name, descriptions, challengeRating, searchDC, disableDeviceDC);
         }

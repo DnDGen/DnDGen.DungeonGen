@@ -58,13 +58,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void AreaTypeIsCave()
+        public void AreaType_Default_IsCave()
         {
             Assert.That(caveGenerator.AreaType, Is.EqualTo(AreaTypeConstants.Cave));
         }
 
         [Test]
-        public void ReturnCave()
+        public void Generate_AnyEnvironment_ReturnsCaves()
         {
             var caves = caveGenerator.Generate(9266, specifications);
             Assert.That(caves, Is.Not.Null);
@@ -72,14 +72,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateCave()
+        public void Generate_SingleCavern_ReturnsTheSelectedCave()
         {
             var caves = caveGenerator.Generate(9266, specifications);
             Assert.That(caves.Single(), Is.EqualTo(selectedCave));
         }
 
         [Test]
-        public void GenerateDoubleCave()
+        public void Generate_DoubleCavern_ReturnsBothCaves()
         {
             selectedCave.Descriptions = [DescriptionConstants.DoubleCavern];
             selectedCave.Contents.Miscellaneous = ["42", "600"];
@@ -101,7 +101,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateCaveWithPool()
+        public void Generate_CavernWithPool_ReturnsCaveWithGeneratedPool()
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Pool];
 
@@ -114,7 +114,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateDoubleCaveWithPool()
+        public void Generate_DoubleCavernWithPool_ReturnsBothCavesWithPoolOnTheSecond()
         {
             selectedCave.Descriptions = [DescriptionConstants.DoubleCavern];
             selectedCave.Contents.Miscellaneous = ["42", "600", ContentsTypeConstants.Pool];
@@ -141,7 +141,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateCaveWithNoLake()
+        public void Generate_CavernWithEmptyLake_ReturnsCaveWithoutLakeContents()
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 
@@ -153,7 +153,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateCaveWithLake()
+        public void Generate_CavernWithLake_ReturnsCaveWithLakeContents()
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 
@@ -165,7 +165,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void GenerateCaveWithLakeAndEncounter()
+        public void Generate_CavernWithLakeAndEncounter_GeneratesAnAquaticEncounter()
         {
             selectedCave.Contents.Miscellaneous = [ContentsTypeConstants.Lake];
 

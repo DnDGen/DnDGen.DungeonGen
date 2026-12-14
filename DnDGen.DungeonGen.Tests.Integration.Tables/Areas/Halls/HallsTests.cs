@@ -17,7 +17,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         [TestCase(81, 85, AreaTypeConstants.Hall, new string[0], new string[0], 30, 30)]
         [TestCase(86, 90, AreaTypeConstants.Hall, new string[0], new string[0], 30, 5)]
         [TestCase(91, 100, AreaTypeConstants.Special, new string[0], new string[0], 0, 0)]
-        public void AreaPercentile(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
+        public void Halls_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
             => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

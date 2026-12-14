@@ -65,14 +65,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GenerateNoPool()
+        public void Generate_NoPool_ReturnsNull()
         {
             var pool = poolGenerator.Generate(specifications);
             Assert.That(pool, Is.Null);
         }
 
         [Test]
-        public void GeneratePool()
+        public void Generate_PoolOnly_ReturnsPoolWithoutContents()
         {
             selectedPool = ["swimming pool"];
 
@@ -84,7 +84,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GeneratePoolWithEncounter()
+        public void Generate_PoolWithEncounter_ReturnsPoolWithEncounter()
         {
             selectedPool = [ContentsTypeConstants.Encounter];
 
@@ -96,7 +96,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GeneratePoolWithTreasureAndEncounter()
+        public void Generate_PoolWithEncounterAndTreasure_ReturnsPoolWithBoth()
         {
             selectedPool = [ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure];
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.TreasureContainers)).Returns("fannypack");
@@ -110,7 +110,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GenerateMagicPool()
+        public void Generate_MagicPool_ReturnsPoolWithMagicPower()
         {
             selectedPool = [ContentsConstants.MagicPool];
 
@@ -124,7 +124,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GenerateMagicPoolWithAlignment()
+        public void Generate_MagicPoolWithAlignment_ReplacesAlignmentInMagicPower()
         {
             selectedPool = [ContentsConstants.MagicPool];
 
@@ -139,7 +139,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void GenerateMagicTeleportingPool()
+        public void Generate_TeleportationPool_ReplacesDestinationInMagicPower()
         {
             selectedPool = [ContentsConstants.MagicPool];
 
