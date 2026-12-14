@@ -14,6 +14,14 @@
             public const int NonWoodenMagicReinforcementDc = 7;
         }
 
+        internal static class StairsData
+        {
+            public const int Descriptions = 0;
+            public const int HasChamber = 1;
+            public const int LevelChange = 2;
+            public const int DeadEndChance = 3;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

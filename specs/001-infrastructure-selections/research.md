@@ -173,6 +173,10 @@ decisions, with what was checked on 2026-12-14.
 - **Decision**: `StairsDataSelection` with `Descriptions` (`Chimney`, `Trap door`), `HasChamber` (was
   contents `Chamber`), `LevelChange` (was length; negative is up), and `DeadEndChance` (was width,
   a percent).
+- **Behaviour kept**: chimneys and trap doors also let the hall continue; stairs that would end above
+  level 1 become a dead end (only the hall, for a chimney or trap door); a chamber suppresses the
+  dead-end roll. The generator builds a new `Area` for the stairs instead of reusing the selected
+  one and zeroing its length and width.
 
 ## R13: Area contents
 

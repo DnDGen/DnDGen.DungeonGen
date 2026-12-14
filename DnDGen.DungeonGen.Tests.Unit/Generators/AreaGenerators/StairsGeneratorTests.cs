@@ -1,9 +1,10 @@
-﻿using DnDGen.DungeonGen.Generators.AreaGenerators;
+using DnDGen.DungeonGen.Generators.AreaGenerators;
 using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
 using Moq;
 using NUnit.Framework;
@@ -15,8 +16,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     public class StairsGeneratorTests
     {
         private AreaGenerator stairsGenerator;
-        private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
-        private Area selectedStairs;
+        private Mock<IPercentileDataSelector<StairsDataSelection>> mockStairsSelector;
+        private StairsDataSelection selectedStairs;
         private Mock<Dice> mockDice;
         private Mock<AreaGenerator> mockChamberGenerator;
         private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
@@ -25,202 +26,242 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         [SetUp]
         public void Setup()
         {
-            mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
+            mockStairsSelector = new Mock<IPercentileDataSelector<StairsDataSelection>>();
             mockDice = new Mock<Dice>();
             mockChamberGenerator = new Mock<AreaGenerator>();
             mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
-            stairsGenerator = new StairsGenerator(mockAreaPercentileSelector.Object, mockDice.Object, mockAreaGeneratorFactory.Object);
-            selectedStairs = new Area();
+            stairsGenerator = new StairsGenerator(mockStairsSelector.Object, mockDice.Object, mockAreaGeneratorFactory.Object);
+            selectedStairs = new StairsDataSelection();
             specifications = new EncounterSpecifications();
 
             mockAreaGeneratorFactory.Setup(f => f.Build(AreaTypeConstants.Chamber)).Returns(mockChamberGenerator.Object);
-            mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.Stairs)).Returns(selectedStairs);
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(1);
+            mockStairsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Stairs)).Returns(selectedStairs);
+            SetUpDeadEndRoll(1);
+        }
+
+        private void SetUpDeadEndRoll(int roll)
+        {
+            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(roll);
+        }
+
+        private static void AssertStairs(Area stairs, params string[] descriptions)
+        {
+            Assert.That(stairs.Type, Is.EqualTo(AreaTypeConstants.Stairs));
+            Assert.That(stairs.Descriptions, Is.EquivalentTo(descriptions));
+            Assert.That(stairs.Contents.IsEmpty, Is.True);
+            Assert.That(stairs.Length, Is.EqualTo(0));
+            Assert.That(stairs.Width, Is.EqualTo(0));
+        }
+
+        private static void AssertDeadEnd(Area deadEnd)
+        {
+            Assert.That(deadEnd.Type, Is.EqualTo(AreaTypeConstants.DeadEnd));
+            Assert.That(deadEnd.Contents.IsEmpty, Is.True);
+            Assert.That(deadEnd.Descriptions, Is.Empty);
+            Assert.That(deadEnd.Length, Is.EqualTo(0));
+            Assert.That(deadEnd.Width, Is.EqualTo(0));
+        }
+
+        private static void AssertContinuingHall(Area hall)
+        {
+            Assert.That(hall.Type, Is.EqualTo(AreaTypeConstants.Hall));
+            Assert.That(hall.Contents.IsEmpty, Is.True);
+            Assert.That(hall.Descriptions, Is.Empty);
+            Assert.That(hall.Length, Is.EqualTo(30));
+            Assert.That(hall.Width, Is.EqualTo(0));
         }
 
         [Test]
-        public void AreaTypeIsStairs()
+        public void AreaType_Default_IsStairs()
         {
             Assert.That(stairsGenerator.AreaType, Is.EqualTo(AreaTypeConstants.Stairs));
         }
 
         [Test]
-        public void GenerateStairs()
+        public void Generate_StairsDown_ReturnsStairsToTheLowerLevel()
         {
-            var stairs = stairsGenerator.Generate(9266, specifications);
-            Assert.That(stairs, Is.Not.Null);
-            Assert.That(stairs, Is.Not.Empty);
-            Assert.That(stairs.Count(), Is.EqualTo(1));
-        }
-
-        [Test]
-        public void GenerateStairsDownXLevels()
-        {
-            selectedStairs.Length = 600;
+            selectedStairs.LevelChange = 600;
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
-            Assert.That(stairs, Is.EqualTo(selectedStairs));
-            Assert.That(stairs.Descriptions.Single(), Is.EqualTo("Down to level 9866"));
-            Assert.That(stairs.Length, Is.EqualTo(0));
-            Assert.That(stairs.Width, Is.EqualTo(0));
+
+            AssertStairs(stairs, "Down to level 9866");
         }
 
         [TestCase(41)]
         [TestCase(42)]
-        public void GenerateStairsDownXLevelsDeadEnds(int roll)
+        public void Generate_StairsWithDeadEndChanceAndRollWithinChance_ReturnsStairsAndDeadEnd(int roll)
         {
-            selectedStairs.Length = 600;
-            selectedStairs.Width = 42;
+            selectedStairs.LevelChange = 600;
+            selectedStairs.DeadEndChance = 42;
+            SetUpDeadEndRoll(roll);
 
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(roll);
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
 
-            var stairs = stairsGenerator.Generate(9266, specifications);
-            Assert.That(stairs.Count(), Is.EqualTo(2));
-
-            var first = stairs.First();
-            var last = stairs.Last();
-
-            Assert.That(first, Is.EqualTo(selectedStairs));
-            Assert.That(first.Descriptions.Single(), Is.EqualTo("Down to level 9866"));
-            Assert.That(first.Length, Is.EqualTo(0));
-            Assert.That(first.Width, Is.EqualTo(0));
-            Assert.That(last.Type, Is.EqualTo(AreaTypeConstants.DeadEnd));
-            Assert.That(last.Contents.IsEmpty, Is.True);
-            Assert.That(last.Descriptions, Is.Empty);
-            Assert.That(last.Length, Is.EqualTo(0));
-            Assert.That(last.Width, Is.EqualTo(0));
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertStairs(stairs[0], "Down to level 9866");
+            AssertDeadEnd(stairs[1]);
         }
 
         [Test]
-        public void GenerateStairsDownXLevelsDoesNotDeadEnd()
+        public void Generate_StairsWithDeadEndChanceAndRollAboveChance_ReturnsOnlyStairs()
         {
-            selectedStairs.Length = 600;
-            selectedStairs.Width = 42;
-
-            mockDice.Setup(d => d.Roll(1).d(100).AsSum<int>()).Returns(43);
+            selectedStairs.LevelChange = 600;
+            selectedStairs.DeadEndChance = 42;
+            SetUpDeadEndRoll(43);
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
-            Assert.That(stairs, Is.EqualTo(selectedStairs));
-            Assert.That(stairs.Descriptions.Single(), Is.EqualTo("Down to level 9866"));
-            Assert.That(stairs.Length, Is.EqualTo(0));
-            Assert.That(stairs.Width, Is.EqualTo(0));
+
+            AssertStairs(stairs, "Down to level 9866");
         }
 
         [Test]
-        public void GenerateStairsUpXLevels()
+        public void Generate_StairsWithoutDeadEndChance_ReturnsOnlyStairs()
         {
-            selectedStairs.Length = -42;
+            selectedStairs.LevelChange = 600;
+            selectedStairs.DeadEndChance = 0;
+            SetUpDeadEndRoll(1);
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
-            Assert.That(stairs, Is.EqualTo(selectedStairs));
-            Assert.That(stairs.Descriptions.Single(), Is.EqualTo("Up to level 9224"));
-            Assert.That(stairs.Length, Is.EqualTo(0));
-            Assert.That(stairs.Width, Is.EqualTo(0));
+
+            AssertStairs(stairs, "Down to level 9866");
+        }
+
+        [Test]
+        public void Generate_StairsWithoutLevelChange_ReturnsStairsDownToTheSameLevel()
+        {
+            selectedStairs.LevelChange = 0;
+
+            var stairs = stairsGenerator.Generate(9266, specifications).Single();
+
+            AssertStairs(stairs, "Down to level 9266");
+        }
+
+        [Test]
+        public void Generate_StairsUp_ReturnsStairsToTheHigherLevel()
+        {
+            selectedStairs.LevelChange = -42;
+
+            var stairs = stairsGenerator.Generate(9266, specifications).Single();
+
+            AssertStairs(stairs, "Up to level 9224");
         }
 
         [TestCase(-9266)]
         [TestCase(-9267)]
-        public void IfUpTooManyLevels_ThenDeadEnd(int levelsDown)
+        public void Generate_StairsUpPastTheSurface_ReturnsDeadEnd(int levelChange)
         {
-            selectedStairs.Length = levelsDown;
+            selectedStairs.LevelChange = levelChange;
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
-            Assert.That(stairs.Type, Is.EqualTo(AreaTypeConstants.DeadEnd));
-            Assert.That(stairs.Contents.IsEmpty, Is.True);
-            Assert.That(stairs.Descriptions, Is.Empty);
-            Assert.That(stairs.Length, Is.EqualTo(0));
-            Assert.That(stairs.Width, Is.EqualTo(0));
+
+            AssertDeadEnd(stairs);
         }
 
         [Test]
-        public void ChimneyAlsoLetsTheHallContinue()
+        public void Generate_StairsUpToTheLastLevel_ReturnsStairs()
         {
-            selectedStairs.Length = -600;
-            selectedStairs.Descriptions = new[] { DescriptionConstants.Chimney };
+            selectedStairs.LevelChange = -9265;
 
-            var stairs = stairsGenerator.Generate(9266, specifications);
-            Assert.That(stairs.Count(), Is.EqualTo(2));
+            var stairs = stairsGenerator.Generate(9266, specifications).Single();
 
-            var first = stairs.First();
-            var last = stairs.Last();
+            AssertStairs(stairs, "Up to level 1");
+        }
 
-            Assert.That(first.Type, Is.EqualTo(AreaTypeConstants.Hall));
-            Assert.That(first.Contents.IsEmpty, Is.True);
-            Assert.That(first.Descriptions, Is.Empty);
-            Assert.That(first.Length, Is.EqualTo(30));
-            Assert.That(first.Width, Is.EqualTo(0));
-            Assert.That(last, Is.EqualTo(selectedStairs));
-            Assert.That(last.Descriptions, Contains.Item("Up to level 8666"));
-            Assert.That(last.Descriptions, Contains.Item(DescriptionConstants.Chimney));
-            Assert.That(last.Descriptions.Count(), Is.EqualTo(2));
-            Assert.That(last.Length, Is.EqualTo(0));
-            Assert.That(last.Width, Is.EqualTo(0));
+        [Test]
+        public void Generate_Chimney_ReturnsHallAndChimney()
+        {
+            selectedStairs.LevelChange = -600;
+            selectedStairs.Descriptions = [DescriptionConstants.Chimney];
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertContinuingHall(stairs[0]);
+            AssertStairs(stairs[1], DescriptionConstants.Chimney, "Up to level 8666");
+        }
+
+        [Test]
+        public void Generate_ChimneyUpToTheLastLevel_ReturnsHallAndChimney()
+        {
+            selectedStairs.LevelChange = -9265;
+            selectedStairs.Descriptions = [DescriptionConstants.Chimney];
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertContinuingHall(stairs[0]);
+            AssertStairs(stairs[1], DescriptionConstants.Chimney, "Up to level 1");
         }
 
         [TestCase(-9266)]
         [TestCase(-9267)]
-        public void IfChimneyGoesUpTooHigh_NoChimney(int levelsDown)
+        public void Generate_ChimneyPastTheSurface_ReturnsOnlyHall(int levelChange)
         {
-            selectedStairs.Length = levelsDown;
-            selectedStairs.Descriptions = new[] { DescriptionConstants.Chimney };
+            selectedStairs.LevelChange = levelChange;
+            selectedStairs.Descriptions = [DescriptionConstants.Chimney];
 
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
-            Assert.That(stairs.Type, Is.EqualTo(AreaTypeConstants.Hall));
-            Assert.That(stairs.Contents.IsEmpty, Is.True);
-            Assert.That(stairs.Descriptions, Is.Empty);
-            Assert.That(stairs.Length, Is.EqualTo(30));
-            Assert.That(stairs.Width, Is.EqualTo(0));
+
+            AssertContinuingHall(stairs);
         }
 
         [Test]
-        public void TrapDoorAlsoLetsTheHallContinue()
+        public void Generate_TrapDoor_ReturnsHallAndTrapDoor()
         {
-            selectedStairs.Length = 600;
-            selectedStairs.Descriptions = new[] { DescriptionConstants.TrapDoor };
+            selectedStairs.LevelChange = 600;
+            selectedStairs.Descriptions = [DescriptionConstants.TrapDoor];
 
-            var stairs = stairsGenerator.Generate(9266, specifications);
-            Assert.That(stairs.Count(), Is.EqualTo(2));
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
 
-            var first = stairs.First();
-            var last = stairs.Last();
-
-            Assert.That(first.Type, Is.EqualTo(AreaTypeConstants.Hall));
-            Assert.That(first.Contents.IsEmpty, Is.True);
-            Assert.That(first.Descriptions, Is.Empty);
-            Assert.That(first.Length, Is.EqualTo(30));
-            Assert.That(first.Width, Is.EqualTo(0));
-            Assert.That(last, Is.EqualTo(selectedStairs));
-            Assert.That(last.Descriptions, Contains.Item("Down to level 9866"));
-            Assert.That(last.Descriptions, Contains.Item(DescriptionConstants.TrapDoor));
-            Assert.That(last.Descriptions.Count(), Is.EqualTo(2));
-            Assert.That(last.Length, Is.EqualTo(0));
-            Assert.That(last.Width, Is.EqualTo(0));
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertContinuingHall(stairs[0]);
+            AssertStairs(stairs[1], DescriptionConstants.TrapDoor, "Down to level 9866");
         }
 
         [Test]
-        public void StairsEndInChamber()
+        public void Generate_StairsWithChamber_ReturnsStairsAndChamber()
         {
-            selectedStairs.Length = 600;
-            selectedStairs.Contents.Miscellaneous = new[] { AreaTypeConstants.Chamber };
+            selectedStairs.LevelChange = 600;
+            selectedStairs.HasChamber = true;
 
-            var chamber = new Area();
-            var exit = new Area();
+            var chamber = new Area { Type = AreaTypeConstants.Chamber };
+            var exit = new Area { Type = AreaTypeConstants.Door };
+            mockChamberGenerator.Setup(g => g.Generate(9266, specifications)).Returns([chamber, exit]);
 
-            mockChamberGenerator.Setup(g => g.Generate(9266, specifications)).Returns(new[] { chamber, exit });
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
 
-            var stairs = stairsGenerator.Generate(9266, specifications);
-            Assert.That(stairs.Count(), Is.EqualTo(3));
-            Assert.That(stairs, Contains.Item(selectedStairs));
-            Assert.That(stairs, Contains.Item(chamber));
-            Assert.That(stairs, Contains.Item(exit));
+            Assert.That(stairs, Has.Length.EqualTo(3));
+            AssertStairs(stairs[0], "Down to level 9866");
+            Assert.That(stairs[1], Is.EqualTo(chamber));
+            Assert.That(stairs[2], Is.EqualTo(exit));
+        }
 
-            var first = stairs.First();
+        [Test]
+        public void Generate_StairsWithChamberAndDeadEndChance_DoesNotAddDeadEnd()
+        {
+            selectedStairs.LevelChange = 600;
+            selectedStairs.HasChamber = true;
+            selectedStairs.DeadEndChance = 100;
 
-            Assert.That(first, Is.EqualTo(selectedStairs));
-            Assert.That(first.Descriptions.Single(), Is.EqualTo("Down to level 9866"));
-            Assert.That(first.Contents.IsEmpty, Is.True);
-            Assert.That(first.Length, Is.EqualTo(0));
-            Assert.That(first.Width, Is.EqualTo(0));
+            var chamber = new Area { Type = AreaTypeConstants.Chamber };
+            mockChamberGenerator.Setup(g => g.Generate(9266, specifications)).Returns([chamber]);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertStairs(stairs[0], "Down to level 9866");
+            Assert.That(stairs[1], Is.EqualTo(chamber));
+        }
+
+        [Test]
+        public void Generate_StairsWithChamberPastTheSurface_ReturnsDeadEnd()
+        {
+            selectedStairs.LevelChange = -9266;
+            selectedStairs.HasChamber = true;
+
+            var stairs = stairsGenerator.Generate(9266, specifications).Single();
+
+            AssertDeadEnd(stairs);
         }
     }
 }

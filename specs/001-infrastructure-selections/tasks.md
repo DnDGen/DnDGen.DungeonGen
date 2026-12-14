@@ -300,17 +300,17 @@ rule is in the conventions above.
 
 ### Tests first
 
-- [ ] T056 [P] [US2] Add `StairsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, chamber and none, up (negative) and down levels, dead-end chance 0, 5, and 15, chimney and trap-door descriptions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [ ] T057 [P] [US2] Rewrite `StairsGeneratorTests.cs` to mock the stairs selector (level change, passive stairs, ending above level 1, chamber, dead-end chance); see them fail
-- [ ] T058 [P] [US2] Rewrite `Areas/Halls/StairsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+- [X] T056 [P] [US2] Add `StairsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, chamber and none, up (negative) and down levels, dead-end chance 0, 5, and 15, chimney and trap-door descriptions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [X] T057 [P] [US2] Rewrite `StairsGeneratorTests.cs` to mock the stairs selector (level change, passive stairs, ending above level 1, chamber, dead-end chance); see them fail
+- [X] T058 [P] [US2] Rewrite `Areas/Halls/StairsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T059 [US2] Implement `StairsDataSelection` and its indices; bind it
-- [ ] T060 [US2] Change `StairsGenerator.cs` to read it, with no `stairs.Length` or `stairs.Width` reuse and no `Contents.Miscellaneous.Contains(Chamber)`; the generator tests pass
-- [ ] T061 [US2] Rewrite `Stairs.xml` with the script; the tables test passes
-- [ ] T062 [US3] Verify; record the Coverage log row
-- [ ] T063 [US3] Commit and stop: "Read stairs rows through StairsDataSelection". Wait for the maintainer's review
+- [X] T059 [US2] Implement `StairsDataSelection` and its indices; bind it
+- [X] T060 [US2] Change `StairsGenerator.cs` to read it, with no `stairs.Length` or `stairs.Width` reuse and no `Contents.Miscellaneous.Contains(Chamber)`; the generator tests pass
+- [X] T061 [US2] Rewrite `Stairs.xml` with the script; the tables test passes
+- [X] T062 [US3] Verify; record the Coverage log row
+- [X] T063 [US3] Commit and stop: "Read stairs rows through StairsDataSelection". Wait for the maintainer's review
 
 ## Phase 8: Area contents (commit 8) [US1] [US2] [US3]
 
@@ -432,6 +432,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Dungeon areas (commit 5, redone with `Area.From`, tests reviewed) | 100% (849 of 849) | blocks 100%, 0 not covered | 439 unit, 25 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutating the loop bound fails 56 tests, and selecting once instead of per quantity fails the 3 per-quantity tests |
 
 | Doors (commit 6) | 100% (880 of 880) | blocks 100%, 0 not covered | 489 unit, 26 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; six mutations of the door logic are each caught |
+
+| Stairs (commit 7) | 100% (892 of 892) | blocks 100%, 0 not covered | 546 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; twelve mutations of the stairs logic caught, after adding the chimney-to-level-1 and zero-level-change cases |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

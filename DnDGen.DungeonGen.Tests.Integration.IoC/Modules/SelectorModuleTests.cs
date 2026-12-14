@@ -40,6 +40,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void StairsDataPercentileSelector_Resolves_AsNewInstance()
+        {
+            AssertInstanceOf<IPercentileDataSelector<StairsDataSelection>>();
+        }
+
+        [Test]
         public void TrapDataPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IPercentileDataSelector<TrapDataSelection>>();

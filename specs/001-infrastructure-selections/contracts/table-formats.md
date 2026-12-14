@@ -64,8 +64,8 @@ Rows are `Descriptor@Roll`; the descriptor table's entries are area rows (`Type@
 
 ## Stairs rows
 
-`Descriptions@HasChamber@LevelChange@DeadEndChance`: `Stairs@@@1@5` becomes `@false@1@5`;
-`Stairs@@Chamber@1@0` becomes `@true@1@0`; `Stairs@Chimney@@-1@0` becomes `Chimney@false@-1@0`.
+`Descriptions@HasChamber@LevelChange@DeadEndChance`: `Stairs@@@1@5` becomes `@False@1@5`;
+`Stairs@@Chamber@1@0` becomes `@True@1@0`; `Stairs@Chimney@@-1@0` becomes `Chimney@False@-1@0`.
 
 ## Area contents rows (`Contents`)
 

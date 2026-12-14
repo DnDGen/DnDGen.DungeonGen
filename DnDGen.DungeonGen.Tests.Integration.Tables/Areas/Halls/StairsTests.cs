@@ -1,27 +1,40 @@
-﻿using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
+using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
 {
     [TestFixture]
-    public class StairsTests : AreaPercentileTests
+    public class StairsTests : PercentileTests
     {
         protected override string tableName => TableNameConstants.Stairs;
 
         [Test]
         public void Stairs_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 30, AreaTypeConstants.Stairs, new string[0], new string[0], 1, 5)]
-        [TestCase(31, 35, AreaTypeConstants.Stairs, new string[0], new string[0], 2, 10)]
-        [TestCase(36, 40, AreaTypeConstants.Stairs, new string[0], new string[0], 3, 15)]
-        [TestCase(41, 50, AreaTypeConstants.Stairs, new string[0], new string[0], -1, 0)]
-        [TestCase(51, 55, AreaTypeConstants.Stairs, new[] { DescriptionConstants.Chimney }, new string[0], -1, 0)]
-        [TestCase(56, 60, AreaTypeConstants.Stairs, new[] { DescriptionConstants.Chimney }, new string[0], -2, 0)]
-        [TestCase(61, 80, AreaTypeConstants.Stairs, new[] { DescriptionConstants.TrapDoor }, new string[0], 1, 0)]
-        [TestCase(81, 85, AreaTypeConstants.Stairs, new[] { DescriptionConstants.TrapDoor }, new string[0], 2, 0)]
-        [TestCase(86, 100, AreaTypeConstants.Stairs, new string[0], new[] { AreaTypeConstants.Chamber }, 1, 0)]
-        public void Stairs_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
-            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
+        [TestCase(1, 30, new string[0], false, 1, 5)]
+        [TestCase(31, 35, new string[0], false, 2, 10)]
+        [TestCase(36, 40, new string[0], false, 3, 15)]
+        [TestCase(41, 50, new string[0], false, -1, 0)]
+        [TestCase(51, 55, new[] { DescriptionConstants.Chimney }, false, -1, 0)]
+        [TestCase(56, 60, new[] { DescriptionConstants.Chimney }, false, -2, 0)]
+        [TestCase(61, 80, new[] { DescriptionConstants.TrapDoor }, false, 1, 0)]
+        [TestCase(81, 85, new[] { DescriptionConstants.TrapDoor }, false, 2, 0)]
+        [TestCase(86, 100, new string[0], true, 1, 0)]
+        public void Stairs_Percentile_ReturnsStairs(int lower, int upper, string[] descriptions, bool hasChamber, int levelChange, int deadEndChance)
+        {
+            var selection = new StairsDataSelection
+            {
+                Descriptions = descriptions,
+                HasChamber = hasChamber,
+                LevelChange = levelChange,
+                DeadEndChance = deadEndChance,
+            };
+
+            var content = DataHelper.Parse(selection);
+            AssertPercentile(lower, upper, content);
+        }
     }
 }
