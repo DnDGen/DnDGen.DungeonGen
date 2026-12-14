@@ -1,52 +1,80 @@
 ﻿using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
+using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
 {
     [TestFixture]
-    public class DoorTypesTests : AreaPercentileTests
+    public class DoorTypesTests : PercentileTests
     {
         protected override string tableName => TableNameConstants.DoorTypes;
 
         [Test]
         public void DoorTypes_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 8, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new string[0], 0, 0)]
-        [TestCase(9, 9, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 0)]
-        [TestCase(10, 23, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new string[0], 13, 0)]
-        [TestCase(24, 24, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 13, 0)]
-        [TestCase(25, 29, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new string[0], 0, 15)]
-        [TestCase(30, 30, AreaTypeConstants.Door, new[] { "Simple", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 15)]
-        [TestCase(31, 35, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new string[0], 0, 0)]
-        [TestCase(36, 36, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 0)]
-        [TestCase(37, 44, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new string[0], 18, 0)]
-        [TestCase(45, 45, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 18, 0)]
-        [TestCase(46, 49, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new string[0], 0, 18)]
-        [TestCase(50, 50, AreaTypeConstants.Door, new[] { "Good", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 18)]
-        [TestCase(51, 55, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new string[0], 0, 0)]
-        [TestCase(56, 56, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 0)]
-        [TestCase(57, 64, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new string[0], 23, 0)]
-        [TestCase(65, 65, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 23, 0)]
-        [TestCase(66, 69, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new string[0], 0, 25)]
-        [TestCase(70, 70, AreaTypeConstants.Door, new[] { "Strong", "Wooden" }, new[] { ContentsTypeConstants.Trap }, 0, 25)]
-        [TestCase(71, 71, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new string[0], 0, 0)]
-        [TestCase(72, 72, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new[] { ContentsTypeConstants.Trap }, 0, 0)]
-        [TestCase(73, 75, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new string[0], 28, 0)]
-        [TestCase(76, 76, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new[] { ContentsTypeConstants.Trap }, 28, 0)]
-        [TestCase(77, 79, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new string[0], 0, 28)]
-        [TestCase(80, 80, AreaTypeConstants.Door, new[] { DescriptionConstants.Stone }, new[] { ContentsTypeConstants.Trap }, 0, 28)]
-        [TestCase(81, 81, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new string[0], 0, 0)]
-        [TestCase(82, 82, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new[] { ContentsTypeConstants.Trap }, 0, 0)]
-        [TestCase(83, 85, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new string[0], 28, 0)]
-        [TestCase(86, 86, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new[] { ContentsTypeConstants.Trap }, 28, 0)]
-        [TestCase(87, 89, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new string[0], 0, 28)]
-        [TestCase(90, 90, AreaTypeConstants.Door, new[] { DescriptionConstants.Iron }, new[] { ContentsTypeConstants.Trap }, 0, 28)]
-        [TestCase(91, 93, AreaTypeConstants.Special, new[] { DescriptionConstants.SlidesToSide }, new string[0], 1, 0)]
-        [TestCase(94, 96, AreaTypeConstants.Special, new[] { DescriptionConstants.SlidesDown }, new string[0], 1, 0)]
-        [TestCase(97, 99, AreaTypeConstants.Special, new[] { DescriptionConstants.SlidesUp }, new string[0], 2, 0)]
-        [TestCase(100, 100, AreaTypeConstants.Special, new[] { DescriptionConstants.MagicallyReinforced }, new string[0], 30, 40)]
-        public void DoorTypes_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
-            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
+        [TestCase(1, 8, new[] { "Simple", "Wooden" }, false, 0, 0)]
+        [TestCase(9, 9, new[] { "Simple", "Wooden" }, true, 0, 0)]
+        [TestCase(10, 23, new[] { "Simple", "Wooden" }, false, 13, 0)]
+        [TestCase(24, 24, new[] { "Simple", "Wooden" }, true, 13, 0)]
+        [TestCase(25, 29, new[] { "Simple", "Wooden" }, false, 0, 15)]
+        [TestCase(30, 30, new[] { "Simple", "Wooden" }, true, 0, 15)]
+        [TestCase(31, 35, new[] { "Good", "Wooden" }, false, 0, 0)]
+        [TestCase(36, 36, new[] { "Good", "Wooden" }, true, 0, 0)]
+        [TestCase(37, 44, new[] { "Good", "Wooden" }, false, 18, 0)]
+        [TestCase(45, 45, new[] { "Good", "Wooden" }, true, 18, 0)]
+        [TestCase(46, 49, new[] { "Good", "Wooden" }, false, 0, 18)]
+        [TestCase(50, 50, new[] { "Good", "Wooden" }, true, 0, 18)]
+        [TestCase(51, 55, new[] { "Strong", "Wooden" }, false, 0, 0)]
+        [TestCase(56, 56, new[] { "Strong", "Wooden" }, true, 0, 0)]
+        [TestCase(57, 64, new[] { "Strong", "Wooden" }, false, 23, 0)]
+        [TestCase(65, 65, new[] { "Strong", "Wooden" }, true, 23, 0)]
+        [TestCase(66, 69, new[] { "Strong", "Wooden" }, false, 0, 25)]
+        [TestCase(70, 70, new[] { "Strong", "Wooden" }, true, 0, 25)]
+        [TestCase(71, 71, new[] { DescriptionConstants.Stone }, false, 0, 0)]
+        [TestCase(72, 72, new[] { DescriptionConstants.Stone }, true, 0, 0)]
+        [TestCase(73, 75, new[] { DescriptionConstants.Stone }, false, 28, 0)]
+        [TestCase(76, 76, new[] { DescriptionConstants.Stone }, true, 28, 0)]
+        [TestCase(77, 79, new[] { DescriptionConstants.Stone }, false, 0, 28)]
+        [TestCase(80, 80, new[] { DescriptionConstants.Stone }, true, 0, 28)]
+        [TestCase(81, 81, new[] { DescriptionConstants.Iron }, false, 0, 0)]
+        [TestCase(82, 82, new[] { DescriptionConstants.Iron }, true, 0, 0)]
+        [TestCase(83, 85, new[] { DescriptionConstants.Iron }, false, 28, 0)]
+        [TestCase(86, 86, new[] { DescriptionConstants.Iron }, true, 28, 0)]
+        [TestCase(87, 89, new[] { DescriptionConstants.Iron }, false, 0, 28)]
+        [TestCase(90, 90, new[] { DescriptionConstants.Iron }, true, 0, 28)]
+        public void DoorTypes_Percentile_ReturnsDoor(int lower, int upper, string[] descriptions, bool hasTrap, int stuckDc, int lockedDc)
+        {
+            var selection = new DoorDataSelection
+            {
+                Descriptions = descriptions,
+                HasTrap = hasTrap,
+                StuckDC = stuckDc,
+                LockedDC = lockedDc,
+            };
+
+            var content = DataHelper.Parse(selection);
+            AssertPercentile(lower, upper, content);
+        }
+
+        [TestCase(91, 93, new[] { DescriptionConstants.SlidesToSide }, 1, 0, 0)]
+        [TestCase(94, 96, new[] { DescriptionConstants.SlidesDown }, 1, 0, 0)]
+        [TestCase(97, 99, new[] { DescriptionConstants.SlidesUp }, 2, 0, 0)]
+        [TestCase(100, 100, new[] { DescriptionConstants.MagicallyReinforced }, 0, 30, 40)]
+        public void DoorTypes_Percentile_ReturnsSpecialDoor(int lower, int upper, string[] descriptions, int dcBonus, int woodenDcOverride, int nonWoodenDcOverride)
+        {
+            var selection = new DoorDataSelection
+            {
+                IsSpecial = true,
+                Descriptions = descriptions,
+                DcBonus = dcBonus,
+                WoodenDcOverride = woodenDcOverride,
+                NonWoodenDcOverride = nonWoodenDcOverride,
+            };
+
+            var content = DataHelper.Parse(selection);
+            AssertPercentile(lower, upper, content);
+        }
     }
 }

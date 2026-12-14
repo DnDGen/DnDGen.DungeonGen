@@ -47,15 +47,23 @@ by `CaveGenerator` and `DomainPoolGenerator`. `None` is an empty collection.
 Infrastructure's `TypeAndAmountDataSelection`; `Amount` is rolled on every read). The new descriptor
 table has one entry per descriptor, an `AreaDataSelection` (R10).
 
-## DoorDataSelection (`SectionCount` 5, shape confirmed in its phase, R11)
+## DoorDataSelection (`SectionCount` 8)
+
+One selection for the door rows and the four `Special` rows, chosen by the maintainer (R11). Every
+field has one meaning, and a row sets only the fields its kind uses.
 
 | Field | Type | Was |
 |---|---|---|
-| `Type` | string | `Door` or `Special` |
 | `Descriptions` | `IEnumerable<string>` | descriptions |
 | `HasTrap` | bool | contents `Trap` |
-| `StuckDC` | int | length (a bonus on `Special` rows) |
-| `LockedDC` | int | width (the non-wooden bonus on `Special` rows) |
+| `StuckDC` | int | length of a door row |
+| `LockedDC` | int | width of a door row |
+| `IsSpecial` | bool | type `Special` |
+| `DcBonus` | int | length of a slides row: added to a door's DCs |
+| `WoodenDcOverride` | int | length of the reinforced row: a wooden door's DCs become this |
+| `NonWoodenDcOverride` | int | width of the reinforced row: any other door's DCs become this |
+
+`0` means none. Booleans are written `True` and `False`, as in EncounterGen.
 
 ## StairsDataSelection (`SectionCount` 4)
 

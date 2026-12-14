@@ -1,85 +1,76 @@
 ﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class DoorGenerator : AreaGenerator
+    internal class DoorGenerator(IPercentileDataSelector<DoorDataSelection> doorSelector) : AreaGenerator
     {
-        public string AreaType
-        {
-            get { return AreaTypeConstants.Door; }
-        }
-
-        private readonly IAreaPercentileSelector areaPercentileSelector;
-
-        public DoorGenerator(IAreaPercentileSelector areaPercentileSelector)
-        {
-            this.areaPercentileSelector = areaPercentileSelector;
-        }
+        public string AreaType => AreaTypeConstants.Door;
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
         {
-            var door = areaPercentileSelector.SelectFrom(TableNameConstants.DoorTypes);
+            var selectedDoor = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
+            var specialDoor = selectedDoor;
 
-            if (door.Type == AreaTypeConstants.Special)
+            if (selectedDoor.IsSpecial)
+                selectedDoor = SelectNonSpecialDoor();
+
+            var descriptions = selectedDoor.Descriptions;
+            var stuckDc = selectedDoor.StuckDC;
+            var lockedDc = selectedDoor.LockedDC;
+
+            if (specialDoor.IsSpecial)
             {
-                door = GetSpecialDoor(door);
+                descriptions = descriptions.Union(specialDoor.Descriptions);
+                stuckDc = ApplySpecialDoor(specialDoor, selectedDoor, stuckDc);
+                lockedDc = ApplySpecialDoor(specialDoor, selectedDoor, lockedDc);
             }
 
-            if (door.Length > 0)
-            {
-                var stuck = $"Stuck (Break DC {door.Length})";
-                door.Descriptions = door.Descriptions.Union(new[] { stuck });
-                door.Length = 0;
-            }
+            if (stuckDc > 0)
+                descriptions = descriptions.Union([$"Stuck (Break DC {stuckDc})"]);
 
-            if (door.Width > 0)
-            {
-                var locked = $"Locked (Break DC {door.Width})";
-                door.Descriptions = door.Descriptions.Union(new[] { locked });
-                door.Width = 0;
-            }
+            if (lockedDc > 0)
+                descriptions = descriptions.Union([$"Locked (Break DC {lockedDc})"]);
 
-            return new[] { door };
+            var door = new Area
+            {
+                Type = AreaTypeConstants.Door,
+                Descriptions = descriptions,
+            };
+
+            if (selectedDoor.HasTrap)
+                door.Contents.Miscellaneous = [ContentsTypeConstants.Trap];
+
+            return [door];
         }
 
-        private Area GetSpecialDoor(Area specialDoor)
+        private DoorDataSelection SelectNonSpecialDoor()
         {
-            var newDoor = areaPercentileSelector.SelectFrom(TableNameConstants.DoorTypes);
+            var door = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
 
-            while (newDoor.Type == AreaTypeConstants.Special)
-            {
-                newDoor = areaPercentileSelector.SelectFrom(TableNameConstants.DoorTypes);
-            }
+            while (door.IsSpecial)
+                door = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
 
-            var specialBonus = specialDoor.Length;
+            return door;
+        }
 
-            if (specialDoor.Descriptions.Contains(DescriptionConstants.MagicallyReinforced) && newDoor.Descriptions.Contains(DescriptionConstants.Wooden) == false)
-                specialBonus = specialDoor.Width;
+        private static int ApplySpecialDoor(DoorDataSelection specialDoor, DoorDataSelection door, int dc)
+        {
+            if (dc <= 0)
+                return dc;
 
-            if (newDoor.Length > 0)
-            {
-                newDoor.Length += specialBonus;
+            var isWooden = door.Descriptions.Contains(DescriptionConstants.Wooden);
+            var dcOverride = isWooden ? specialDoor.WoodenDcOverride : specialDoor.NonWoodenDcOverride;
 
-                if (specialDoor.Descriptions.Contains(DescriptionConstants.MagicallyReinforced))
-                    newDoor.Length = specialBonus;
-            }
+            if (dcOverride > 0)
+                return dcOverride;
 
-            if (newDoor.Width > 0)
-            {
-                newDoor.Width += specialBonus;
-
-                if (specialDoor.Descriptions.Contains(DescriptionConstants.MagicallyReinforced))
-                    newDoor.Width = specialBonus;
-            }
-
-            newDoor.Descriptions = newDoor.Descriptions.Union(specialDoor.Descriptions);
-
-            return newDoor;
+            return dc + specialDoor.DcBonus;
         }
     }
 }

@@ -12,6 +12,7 @@ namespace DnDGen.DungeonGen.IoC.Modules
             Bind<IAreaPercentileSelector>().To<AreaPercentileSelector>();
 
             Kernel.BindDataSelection<AreaDataSelection>();
+            Kernel.BindDataSelection<DoorDataSelection>();
             Kernel.BindDataSelection<TrapDataSelection>();
         }
     }

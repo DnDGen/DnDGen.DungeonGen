@@ -271,23 +271,25 @@ rule is in the conventions above.
 
 ## Phase 6: Doors (commit 6) [US1] [US2] [US3]
 
+**Decided (maintainer, 2026-12-15)**: one `DoorDataSelection` with eight named fields and one table, `DoorTypes` unchanged in rows and ranges (research R11). Found on the way: two door tests had no `[Test]` attribute and never ran; a many-special-doors test was added after a mutation check.
+
 **Goal**: `DoorGenerator` reads a `DoorDataSelection` with named stuck and locked DCs and a trap flag; no door DC is read from a length or width.
 
 **Independent test**: `DoorTypesTests`, `DoorGeneratorTests`, `DoorDataSelectionTests`, and the IoC test pass.
 
 ### Tests first
 
-- [ ] T047 [P] [US2] Agree the `Special` rows' shape with the maintainer (research R11: modifiers as a second selection in the table or as fields on `DoorDataSelection`), and record it in `research.md` and `data-model.md` before writing tests
-- [ ] T048 [P] [US2] Add `DoorDataSelectionTests` (and the modifier selection's tests if separate): defaults, `SectionCount`, `Map` both ways, trap and no trap, stuck only, locked only, both, none. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add an empty shell so they compile; see them fail
-- [ ] T049 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/AreaGenerators/DoorGeneratorTests.cs` to mock the door selector: stuck and locked descriptions from named DCs, special doors (slides, reinforced, non-wooden), re-rolling a second special, trap contents; see them fail
-- [ ] T050 [P] [US2] Rewrite `DoorTypesTests.cs` to assert rows through `DataHelper.Parse` of the door selection(s), and add the IoC resolution test; see them fail
+- [X] T047 [P] [US2] Agree the `Special` rows' shape with the maintainer (research R11: modifiers as a second selection in the table or as fields on `DoorDataSelection`), and record it in `research.md` and `data-model.md` before writing tests
+- [X] T048 [P] [US2] Add `DoorDataSelectionTests` (and the modifier selection's tests if separate): defaults, `SectionCount`, `Map` both ways, trap and no trap, stuck only, locked only, both, none. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add an empty shell so they compile; see them fail
+- [X] T049 [P] [US2] Rewrite `DnDGen.DungeonGen.Tests.Unit/Generators/AreaGenerators/DoorGeneratorTests.cs` to mock the door selector: stuck and locked descriptions from named DCs, special doors (slides, reinforced, non-wooden), re-rolling a second special, trap contents; see them fail
+- [X] T050 [P] [US2] Rewrite `DoorTypesTests.cs` to assert rows through `DataHelper.Parse` of the door selection(s), and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T051 [US2] Implement the door selection(s) and indices; bind them in `SelectorsModule.cs`
-- [ ] T052 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/DoorGenerator.cs` to read them and build the `Area`, with no `Length > 0` or `Width > 0` DC logic; the generator tests pass
-- [ ] T053 [US2] Rewrite `DoorTypes.xml` with the script (current `AreaDataSelection` rows to the door grammar); the tables test passes
-- [ ] T054 [US3] Verify; record the Coverage log row
+- [X] T051 [US2] Implement the door selection(s) and indices; bind them in `SelectorsModule.cs`
+- [X] T052 [US2] Change `DnDGen.DungeonGen/Generators/AreaGenerators/DoorGenerator.cs` to read them and build the `Area`, with no `Length > 0` or `Width > 0` DC logic; the generator tests pass
+- [X] T053 [US2] Rewrite `DoorTypes.xml` with the script (current `AreaDataSelection` rows to the door grammar); the tables test passes
+- [X] T054 [US3] Verify; record the Coverage log row
 - [ ] T055 [US3] Commit and stop: "Read door rows through DoorDataSelection". Wait for the maintainer's review
 
 ## Phase 7: Stairs (commit 7) [US1] [US2] [US3]
@@ -428,6 +430,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Lists (commit 4, redone with collection tables) | 100% (837 of 837) | blocks 100%, 0 not covered | 437 unit, 23 IoC, 577 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
 
 | Dungeon areas (commit 5, redone with `Area.From`, tests reviewed) | 100% (849 of 849) | blocks 100%, 0 not covered | 439 unit, 25 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutating the loop bound fails 56 tests, and selecting once instead of per quantity fails the 3 per-quantity tests |
+
+| Doors (commit 6) | 100% (880 of 880) | blocks 100%, 0 not covered | 489 unit, 26 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; six mutations of the door logic are each caught |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

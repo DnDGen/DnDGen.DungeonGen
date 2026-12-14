@@ -143,16 +143,23 @@ decisions, with what was checked on 2026-12-14.
 
 ## R11: Doors
 
-- **Decision**: `DoorDataSelection` with `Type`, `Descriptions`, `HasTrap` (was contents `Trap`),
-  `StuckDC` (was length), and `LockedDC` (was width); `0` means none. The four `Special` rows
-  (`Slides to one side`, `Slides down`, `Slides up`, `Magically reinforced`) are modifiers, not doors:
-  their length is a DC bonus and their width the bonus for non-wooden doors, and `Magically
-  reinforced` replaces the DC where the others add. The phase decides, with the maintainer, whether
-  modifiers are a second selection in the same table (the percentile ranges are shared) or fields on
-  `DoorDataSelection` (`DcBonus`, `NonWoodenDcBonus`, `SetsDC`), and checks `DoorGenerator`'s
-  `Magically reinforced` string comparison.
-- **Rationale**: Both DCs and the trap flag are plain, named values. The modifiers are the only
-  hard part, because one table holds two row shapes.
+- **Decision (maintainer, 2026-12-15)**: one `DoorDataSelection` and one table. `DoorTypes` keeps its 34
+  rows and percentile ranges. The selection has eight named fields: `Descriptions`, `HasTrap` (was
+  contents `Trap`), `StuckDC` (was length), `LockedDC` (was width), `IsSpecial` (was type `Special`),
+  `DcBonus` (the slides rows' length), `WoodenDcOverride` and `NonWoodenDcOverride` (the reinforced
+  row's length and width).
+- **Rationale**: Each field has a single meaning, which is what the repurposing fix is about. The
+  alternatives were two selections in two tables (cleaner rows, a table split) and descriptor keys
+  (no reuse among 30 mostly unique doors). The maintainer clarified that the problem with
+  `AreaDataSelection` was fields reused for other meanings, not fields a row leaves empty.
+- **Behaviour kept**: a special door means re-roll until a non-special door, then modify that door,
+  and only a DC the door has (above 0) is changed. A bonus adds. An override sets, by material
+  (wooden if the door's own descriptions contain `Wooden`). "Reinforced" is no longer found by
+  comparing a description string: it is the row with the overrides.
+- **Found on the way**: `DoorGeneratorTests` had two tests without a `[Test]` attribute
+  (`GetMagicallyReinforcedSpecialWoodenDoor`, `...NonWoodenDoor`), so they never ran. They are real
+  tests now, and a mutation check found that the old tests could not tell a re-roll loop from a
+  single re-roll, so a test with several consecutive special doors was added.
 
 ## R12: Stairs
 

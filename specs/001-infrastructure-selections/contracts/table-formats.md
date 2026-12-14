@@ -53,9 +53,14 @@ Rows are `Descriptor@Roll`; the descriptor table's entries are area rows (`Type@
 
 ## Door rows (`DoorTypes`)
 
-`Type@Descriptions@HasTrap@StuckDC@LockedDC`: `Door@Simple|Wooden@@13@0` becomes
-`Door@Simple|Wooden@false@13@0`; `Door@Good|Wooden@Trap@0@18` becomes `Door@Good|Wooden@true@0@18`.
-The `Special` rows' shape is decided in their phase (research R11).
+`Descriptions@HasTrap@StuckDC@LockedDC@IsSpecial@DcBonus@WoodenDcOverride@NonWoodenDcOverride`:
+
+| Old | New |
+|---|---|
+| `Door@Simple\|Wooden@@13@0` | `Simple\|Wooden@False@13@0@False@0@0@0` |
+| `Door@Good\|Wooden@Trap@0@18` | `Good\|Wooden@True@0@18@False@0@0@0` |
+| `Special@Slides up@@2@0` | `Slides up@False@0@0@True@2@0@0` |
+| `Special@Magically reinforced@@30@40` | `Magically reinforced@False@0@0@True@0@30@40` |
 
 ## Stairs rows
 

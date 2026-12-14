@@ -30,7 +30,7 @@ Expected after the last model: no output. Also, none of these may remain in the 
 repurposed field this change removes):
 
 ```powershell
-git grep -n "Width--\|Break DC\|Miscellaneous.First()\|Miscellaneous.Skip(1)" -- DnDGen.DungeonGen/Generators
+git grep -n "Width--\|Miscellaneous.First()\|Miscellaneous.Skip(1)" -- DnDGen.DungeonGen/Generators
 ```
 
 ## Same values (SC-003)

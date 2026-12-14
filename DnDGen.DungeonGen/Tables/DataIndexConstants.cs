@@ -2,6 +2,18 @@
 {
     internal static class DataIndexConstants
     {
+        internal static class DoorData
+        {
+            public const int Descriptions = 0;
+            public const int HasTrap = 1;
+            public const int StuckDC = 2;
+            public const int LockedDC = 3;
+            public const int IsSpecial = 4;
+            public const int DcBonus = 5;
+            public const int WoodenDcOverride = 6;
+            public const int NonWoodenDcOverride = 7;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;
