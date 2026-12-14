@@ -38,6 +38,17 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
+- Test names follow `<Method>_<Context>_<Outcome>` where a class has a method under test
+  (`From_SelectionWithLengthRoll_ReturnsAreaWithRolledLength`), and the class is `<Class>Tests`
+  (`AreaTests`, not `AreaFromTests`). Existing names are left as they are.
+- Test setup is not nested either: a helper that sets up a mock is a statement of its own
+  (`SetUpAreaDescriptor`, `SetUpAreaSelections`), and never takes another setup call's result.
+- Dice are set up with `mockDice.SetUpRoll("length roll", 9266)` and `SetUpRollSequence` (in
+  `DiceMockExtensions`), which are Moq's fluent `Setup(d => d.Roll(roll).AsSum<int>())` as the other
+  DnDGen repositories write it. A roll in a test is a named string, and the only default is `"0"`,
+  an `AreaDataSelection`'s default dimension. No `ParseRoll` or `BuildRoll`.
+- A test that reads the same thing twice asserts what a consumer cares about, that each read rolls
+  again, not that the objects differ.
 - A selection becomes a model through an internal static `Model.From(selection, ...)` factory, with an
   injected `Dice` where the selection holds rolls, as `Attack.From`, `Feat.From`, and `Damage.From` do
   (I.1). No `*Mapper` classes (the name belongs to Infrastructure's mappers). A selection that holds
@@ -398,7 +409,7 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Lists (commit 4, redone with collection tables) | 100% (837 of 837) | blocks 100%, 0 not covered | 437 unit, 23 IoC, 577 tables, 1 integration, 2 stress tests pass; public surface identical; no `Split('/')` left in the generators or selectors |
 
-| Dungeon areas (commit 5, redone with `Area.From`) | 100% (849 of 849) | blocks 100%, 0 not covered | 446 unit, 25 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutating the loop bound fails 56 tests, and selecting once instead of per quantity fails the 3 per-quantity tests |
+| Dungeon areas (commit 5, redone with `Area.From`, tests reviewed) | 100% (849 of 849) | blocks 100%, 0 not covered | 439 unit, 25 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; mutating the loop bound fails 56 tests, and selecting once instead of per quantity fails the 3 per-quantity tests |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
