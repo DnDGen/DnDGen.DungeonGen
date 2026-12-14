@@ -433,7 +433,7 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Doors (commit 6) | 100% (880 of 880) | blocks 100%, 0 not covered | 489 unit, 26 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; six mutations of the door logic are each caught |
 
-| Stairs (commit 7) | 100% (892 of 892) | blocks 100%, 0 not covered | 546 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; twelve mutations of the stairs logic caught, after adding the chimney-to-level-1 and zero-level-change cases |
+| Stairs (commit 7) | 100% (892 of 892) | blocks 100%, 0 not covered | 546 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface identical; eleven mutations of the stairs logic caught, after adding the chimney-to-level-1 case; the twelfth (`>` to `>=` in the direction label) differs only for a level change of 0, which no row has, so it is left uncaught rather than pinning an unintended behaviour |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

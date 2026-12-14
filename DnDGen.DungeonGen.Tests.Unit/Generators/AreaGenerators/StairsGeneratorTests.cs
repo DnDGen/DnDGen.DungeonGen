@@ -127,16 +127,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_StairsWithoutLevelChange_ReturnsStairsDownToTheSameLevel()
-        {
-            selectedStairs.LevelChange = 0;
-
-            var stairs = stairsGenerator.Generate(9266, specifications).Single();
-
-            AssertStairs(stairs, "Down to level 9266");
-        }
-
-        [Test]
         public void Generate_StairsUp_ReturnsStairsToTheHigherLevel()
         {
             selectedStairs.LevelChange = -42;
@@ -158,7 +148,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_StairsUpToTheLastLevel_ReturnsStairs()
+        public void Generate_StairsUpToLevelOne_ReturnsStairs()
         {
             selectedStairs.LevelChange = -9265;
 
@@ -181,7 +171,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_ChimneyUpToTheLastLevel_ReturnsHallAndChimney()
+        public void Generate_ChimneyUpToLevelOne_ReturnsHallAndChimney()
         {
             selectedStairs.LevelChange = -9265;
             selectedStairs.Descriptions = [DescriptionConstants.Chimney];
