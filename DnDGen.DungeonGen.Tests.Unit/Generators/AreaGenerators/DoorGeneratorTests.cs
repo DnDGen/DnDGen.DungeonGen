@@ -214,7 +214,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_SameSpecialDoorTwice_AppliesTheSpecialDoorOnce()
+        public void Generate_SameSpecialDoorTwice_AppliesTheSpecialDoorTwice()
         {
             selectedDoor.StuckDC = 600;
             var specialDoor = BuildSpecialDoor("a very special door", 42);
@@ -223,11 +223,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var door = doorGenerator.Generate(9266, specifications).Single();
 
-            AssertDoor(door, ["a very special door", "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 642)"]);
+            AssertDoor(door, ["a very special door", "a very special door", "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 684)"]);
         }
 
         [Test]
-        public void Generate_ReinforcedDoorThenSpecialDoor_SetsTheDcThenAddsTheBonus()
+        public void Generate_ReinforcedDoorThenSpecialDoor_SetsTheReinforcedDcWithoutTheBonus()
         {
             selectedDoor.StuckDC = 600;
             var reinforcedDoor = BuildReinforcedDoor(1337, 90210);
@@ -236,11 +236,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var door = doorGenerator.Generate(9266, specifications).Single();
 
-            AssertDoor(door, [DescriptionConstants.MagicallyReinforced, "a very special door", "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 1379)"]);
+            AssertDoor(door, [DescriptionConstants.MagicallyReinforced, "a very special door", "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 1337)"]);
         }
 
         [Test]
-        public void Generate_SpecialDoorThenReinforcedDoor_SetsTheDcThenAddsTheBonus()
+        public void Generate_SpecialDoorThenReinforcedDoor_SetsTheReinforcedDcWithoutTheBonus()
         {
             selectedDoor.StuckDC = 600;
             var specialDoor = BuildSpecialDoor("a very special door", 42);
@@ -249,7 +249,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var door = doorGenerator.Generate(9266, specifications).Single();
 
-            AssertDoor(door, ["a very special door", DescriptionConstants.MagicallyReinforced, "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 1379)"]);
+            AssertDoor(door, ["a very special door", DescriptionConstants.MagicallyReinforced, "complicated", DescriptionConstants.Wooden, "Stuck (Break DC 1337)"]);
         }
 
         [Test]

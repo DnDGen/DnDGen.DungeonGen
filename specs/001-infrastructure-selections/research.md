@@ -155,10 +155,12 @@ decisions, with what was checked on 2026-12-14.
 - **Behaviour**: a special door means keep rolling until a non-special door, then modify that
   door, and only a DC the door has (above 0) is changed. **Special doors stack** (changed from
   "ignore every special door after the first", at the maintainer's request): every special door
-  rolled is applied, a repeat of the same special door counts once, and all their descriptions are
-  kept for the DM to interpret. A DC is set to the highest magic-reinforcement DC for the door's
-  material (wooden if the door's own descriptions contain `Wooden`), if any special door has one,
-  and then every `DcBonus` is added, so the result does not depend on the order rolled.
+  rolled is applied, and each one counts every time it is rolled (a repeat lists its description
+  again and adds its bonus again), leaving the DM to interpret the descriptions. A magic
+  reinforcement is a set DC, not a bonus: if any special door has one for the door's material
+  (wooden if the door's own descriptions contain `Wooden`), the DC is the highest of them and no
+  bonuses are added, since stacked bonuses are very unlikely to exceed it. Otherwise every
+  `DcBonus` is added, in any order.
   "Reinforced" is no longer found by comparing a description string: it is the row with the
   `WoodenMagicReinforcementDc`/`NonWoodenMagicReinforcementDc` values.
 - **Found on the way**: `DoorGeneratorTests` had two tests without a `[Test]` attribute

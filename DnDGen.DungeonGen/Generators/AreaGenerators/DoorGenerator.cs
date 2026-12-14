@@ -23,17 +23,15 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                 selectedDoor = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
             }
 
-            specialDoors = [.. specialDoors.DistinctBy(d => string.Join(DoorDataSelection.Delimiter, d.Descriptions))];
-
-            var descriptions = selectedDoor.Descriptions.Union(specialDoors.SelectMany(d => d.Descriptions));
+            var descriptions = selectedDoor.Descriptions.Concat(specialDoors.SelectMany(d => d.Descriptions));
             var stuckDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.StuckDC);
             var lockedDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.LockedDC);
 
             if (stuckDc > 0)
-                descriptions = descriptions.Union([$"Stuck (Break DC {stuckDc})"]);
+                descriptions = descriptions.Append($"Stuck (Break DC {stuckDc})");
 
             if (lockedDc > 0)
-                descriptions = descriptions.Union([$"Locked (Break DC {lockedDc})"]);
+                descriptions = descriptions.Append($"Locked (Break DC {lockedDc})");
 
             var door = new Area
             {
@@ -56,9 +54,11 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             var magicReinforcementDcs = specialDoors
                 .Select(d => isWooden ? d.WoodenMagicReinforcementDc : d.NonWoodenMagicReinforcementDc)
                 .Where(reinforcedDc => reinforcedDc > 0);
-            var baseDc = magicReinforcementDcs.DefaultIfEmpty(dc).Max();
 
-            return baseDc + specialDoors.Sum(d => d.DcBonus);
+            if (magicReinforcementDcs.Any())
+                return magicReinforcementDcs.Max();
+
+            return dc + specialDoors.Sum(d => d.DcBonus);
         }
     }
 }
