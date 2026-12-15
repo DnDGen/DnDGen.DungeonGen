@@ -21,7 +21,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
     public class DungeonGeneratorTests
     {
         private IDungeonGenerator dungeonGenerator;
-        private Mock<IPercentileTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionDataSelector<AreaDataSelection>> mockDescriptorSelector;
         private Mock<Dice> mockDice;
         private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
@@ -34,7 +33,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         [SetUp]
         public void Setup()
         {
-            mockTypeAndAmountSelector = new Mock<IPercentileTypeAndAmountSelector>();
             mockDescriptorSelector = new Mock<ICollectionDataSelector<AreaDataSelection>>();
             mockDice = new Mock<Dice>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
@@ -43,7 +41,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockHallGenerator = new Mock<IAreaGenerator>();
             dungeonGenerator = new DungeonGenerator(
-                mockTypeAndAmountSelector.Object,
                 mockDescriptorSelector.Object,
                 mockDice.Object,
                 mockAreaGeneratorFactory.Object,
@@ -70,28 +67,23 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
                 .Returns(areaSelection);
         }
 
-        private static TypeAndAmountDataSelection BuildTypeAndAmount(string descriptor, int quantity)
-            => new() { Type = descriptor, Roll = "a roll", AmountAsDouble = quantity };
-
-        private void SetUpAreaSelection(string tableName, AreaDataSelection areaSelection, int quantity)
+        private void SetUpAreaSelection(string tableName, AreaDataSelection areaSelection)
         {
             SetUpAreaDescriptor("descriptor", areaSelection);
 
-            var typeAndAmount = BuildTypeAndAmount("descriptor", quantity);
-            mockTypeAndAmountSelector.Setup(s => s.SelectFrom(Config.Name, tableName)).Returns(typeAndAmount);
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, tableName)).Returns("descriptor");
         }
 
         private void SetUpAreaSelections(string tableName, params AreaDataSelection[] areaSelections)
         {
-            var sequence = mockTypeAndAmountSelector.SetupSequence(s => s.SelectFrom(Config.Name, tableName));
+            var sequence = mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, tableName));
 
             for (var i = 0; i < areaSelections.Length; i++)
             {
                 var descriptor = $"descriptor {i}";
                 SetUpAreaDescriptor(descriptor, areaSelections[i]);
 
-                var typeAndAmount = BuildTypeAndAmount(descriptor, 1);
-                sequence.Returns(typeAndAmount);
+                sequence.Returns(descriptor);
             }
         }
 
@@ -177,26 +169,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateFromHall_SpecificAreaTypeWithMultipleQuantity_ReturnsAreasFromEachGeneration()
-        {
-            var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
-
-            var mockAreaGenerator = SetUpSpecificGenerator();
-            var specificArea = new Area();
-            var otherSpecificArea = new Area();
-            var thirdSpecificArea = new Area();
-            var fourthSpecificArea = new Area();
-
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications))
-                .Returns([specificArea, otherSpecificArea])
-                .Returns([thirdSpecificArea, fourthSpecificArea]);
-
-            var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
-            Assert.That(areas, Is.EqualTo([specificArea, otherSpecificArea, thirdSpecificArea, fourthSpecificArea]));
-        }
-
-        [Test]
         public void GenerateFromHall_GeneralAreaThenSpecificArea_ReturnsGeneralAreaAndGeneratedAreas()
         {
             var generalSelection = BuildGeneralSelection("contents 1", "contents 2");
@@ -213,41 +185,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             Assert.That(areas[0].Type, Is.EqualTo(AreaTypeConstants.General));
             Assert.That(areas[1], Is.SameAs(specificArea));
             Assert.That(areas[2], Is.SameAs(otherSpecificArea));
-        }
-
-        [Test]
-        public void GenerateFromHall_SpecificAreaWithQuantity_SelectsDescriptorForEachQuantity()
-        {
-            var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 3);
-
-            var mockAreaGenerator = SetUpSpecificGenerator();
-            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns(() => [new Area()]);
-
-            var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
-            Assert.That(areas.Count(), Is.EqualTo(3));
-            Assert.That(areas, Is.Unique);
-
-            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Once);
-            mockDescriptorSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.AreaDescriptors, "descriptor"), Times.Exactly(3));
-            mockAreaGenerator.Verify(g => g.Generate(9266, specifications), Times.Exactly(3));
-        }
-
-        [Test]
-        public void GenerateFromHall_PassThroughAreaWithQuantity_RollsDimensionsForEachQuantity()
-        {
-            mockDice.SetUpRollSequence("length roll", 3, 4);
-            mockDice.SetUpRollSequence("width roll", 5, 7);
-
-            var areaSelection = new AreaDataSelection { Type = "area type", Length = "length roll", Width = "width roll" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
-
-            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
-            Assert.That(areas, Has.Count.EqualTo(2));
-            Assert.That(areas[0].Length, Is.EqualTo(3));
-            Assert.That(areas[0].Width, Is.EqualTo(5));
-            Assert.That(areas[1].Length, Is.EqualTo(4));
-            Assert.That(areas[1].Width, Is.EqualTo(7));
         }
 
         [Test]
@@ -382,13 +319,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateFromHall_DoorsOnly_AddsADoorLocationToEachDoor()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
+            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection);
 
             var mockAreaGenerator = SetUpSpecificGenerator();
             var door = new Area { Type = AreaTypeConstants.Door, Descriptions = ["description"] };
             var otherDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["other description", "locked"] };
 
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications)).Returns([door]).Returns([otherDoor]);
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([door, otherDoor]);
             mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("below").Returns("on the ceiling");
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
@@ -403,13 +340,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateFromHall_DoorsToTheSide_AddsTheContinuingHall()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
+            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection);
 
             var mockAreaGenerator = SetUpSpecificGenerator();
             var door = new Area { Type = AreaTypeConstants.Door, Descriptions = ["description"] };
             var otherDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["other description", "locked"] };
 
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications)).Returns([door]).Returns([otherDoor]);
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([door, otherDoor]);
             mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("below").Returns("on the ceiling");
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
@@ -434,13 +371,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateFromHall_DoorStraightAhead_DoesNotAddTheContinuingHall()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
+            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection);
 
             var mockAreaGenerator = SetUpSpecificGenerator();
             var door = new Area { Type = AreaTypeConstants.Door, Descriptions = ["description"] };
             var otherDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["other description", "locked"] };
 
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications)).Returns([door]).Returns([otherDoor]);
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([door, otherDoor]);
             mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("below").Returns(DescriptionConstants.StraightAhead);
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
@@ -448,6 +385,15 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             Assert.That(door.Descriptions, Is.EquivalentTo(["below", "description"]));
             Assert.That(otherDoor.Descriptions, Is.EquivalentTo(["other description", "locked", DescriptionConstants.StraightAhead]));
+        }
+
+        private static void AssertContinuingHall(Area hall)
+        {
+            Assert.That(hall.Type, Is.EqualTo(AreaTypeConstants.Hall));
+            Assert.That(hall.Length, Is.EqualTo(30));
+            Assert.That(hall.Width, Is.EqualTo(0));
+            Assert.That(hall.Contents.IsEmpty, Is.True);
+            Assert.That(hall.Descriptions, Is.Empty);
         }
 
         private static AreaDataSelection BuildDoorSelection(params string[] descriptions)
@@ -492,11 +438,17 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
 
-            var doors = areas.Where(a => a.Type == AreaTypeConstants.Door).ToList();
-            Assert.That(doors, Has.Count.EqualTo(4));
-            Assert.That(doors[1].Descriptions, Is.EquivalentTo(["second", "two"]));
-            Assert.That(doors[2].Descriptions, Is.EquivalentTo(["third", "three"]));
-            Assert.That(doors[3].Descriptions, Is.EquivalentTo(["fourth", "four"]));
+            Assert.That(areas, Has.Count.EqualTo(5));
+            Assert.That(areas[0], Is.EqualTo(firstDoor));
+            Assert.That(areas[0].Descriptions, Is.EquivalentTo(["first", "one"]));
+            Assert.That(areas[1].Type, Is.EqualTo(AreaTypeConstants.Door));
+            Assert.That(areas[1].Descriptions, Is.EquivalentTo(["second", "two"]));
+            Assert.That(areas[2].Type, Is.EqualTo(AreaTypeConstants.Door));
+            Assert.That(areas[2].Descriptions, Is.EquivalentTo(["third", "three"]));
+            Assert.That(areas[3].Type, Is.EqualTo(AreaTypeConstants.Door));
+            Assert.That(areas[3].Descriptions, Is.EquivalentTo(["fourth", "four"]));
+            AssertContinuingHall(areas[4]);
+            Assert.That(areas.Select(a => a.Type), Has.None.EqualTo("not a door"));
         }
 
         [Test]
@@ -510,7 +462,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
 
-            Assert.That(areas.Where(a => a.Type == AreaTypeConstants.Door), Is.EqualTo([firstDoor]));
+            Assert.That(areas, Has.Count.EqualTo(2));
+            Assert.That(areas[0], Is.EqualTo(firstDoor));
+            Assert.That(areas[0].Descriptions, Is.EquivalentTo(["first", "on the left"]));
+            AssertContinuingHall(areas[1]);
+            Assert.That(areas.Select(a => a.Type), Has.None.EqualTo("not a door"));
         }
 
         [Test]
@@ -525,7 +481,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
 
             Assert.That(areas, Is.EqualTo([firstDoor]));
-            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Once);
+            mockPercentileSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Once);
         }
 
         [Test]
@@ -541,7 +497,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             Assert.That(areas, Has.Count.EqualTo(2));
             Assert.That(areas.All(a => a.Type == AreaTypeConstants.Door), Is.True);
-            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Exactly(2));
+            mockPercentileSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Exactly(2));
         }
 
         [Test]
@@ -565,17 +521,21 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         }
 
         [Test]
-        public void GenerateFromDoor_DoorsOnly_DoesNotCheckForAnotherDoor()
+        public void GenerateFromDoor_DoorsOnly_ReturnsTheDoorsWithoutLocationsOrAnotherDoorCheck()
         {
             var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var otherDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["other"] };
             var mockAreaGenerator = SetUpSpecificGenerator();
-            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor, otherDoor]);
             SetUpAreaSelections(TableNameConstants.DungeonAreaFromDoor, new AreaDataSelection { Type = "area type" }, BuildDoorSelection("second"));
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left");
 
-            dungeonGenerator.GenerateFromDoor(9266, specifications);
+            var areas = dungeonGenerator.GenerateFromDoor(9266, specifications).ToList();
 
-            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromDoor), Times.Once);
+            Assert.That(areas, Is.EqualTo([firstDoor, otherDoor]));
+            Assert.That(firstDoor.Descriptions, Is.EquivalentTo(["first"]));
+            Assert.That(otherDoor.Descriptions, Is.EquivalentTo(["other"]));
+            mockPercentileSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromDoor), Times.Once);
         }
 
         [Test]
@@ -617,16 +577,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         public void GenerateFromHall_MultipleGeneratedAreas_KeepsTheirGeneratedWidths()
         {
             var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection, 2);
+            SetUpAreaSelection(TableNameConstants.DungeonAreaFromHall, areaSelection);
 
             var mockAreaGenerator = SetUpSpecificGenerator();
             var specificArea = new Area { Width = 42 };
             var otherSpecificArea = new Area { Type = AreaTypeConstants.Hall };
             var thirdSpecificArea = new Area { Type = AreaTypeConstants.Hall, Width = 600 };
 
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications))
-                .Returns([specificArea, otherSpecificArea])
-                .Returns([thirdSpecificArea]);
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([specificArea, otherSpecificArea, thirdSpecificArea]);
 
             var areas = dungeonGenerator.GenerateFromHall(9266, specifications);
             Assert.That(areas, Is.EqualTo([specificArea, otherSpecificArea, thirdSpecificArea]));
@@ -720,26 +678,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
 
             var areas = dungeonGenerator.GenerateFromDoor(9266, specifications);
             Assert.That(areas, Is.EqualTo([specificArea, otherSpecificArea]));
-        }
-
-        [Test]
-        public void GenerateFromDoor_SpecificAreaTypeWithMultipleQuantity_ReturnsAreasFromEachGeneration()
-        {
-            var areaSelection = new AreaDataSelection { Type = "area type" };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromDoor, areaSelection, 2);
-
-            var mockAreaGenerator = SetUpSpecificGenerator();
-            var specificArea = new Area();
-            var otherSpecificArea = new Area();
-            var thirdSpecificArea = new Area();
-            var fourthSpecificArea = new Area();
-
-            mockAreaGenerator.SetupSequence(g => g.Generate(9266, specifications))
-                .Returns([specificArea, otherSpecificArea])
-                .Returns([thirdSpecificArea, fourthSpecificArea]);
-
-            var areas = dungeonGenerator.GenerateFromDoor(9266, specifications);
-            Assert.That(areas, Is.EqualTo([specificArea, otherSpecificArea, thirdSpecificArea, fourthSpecificArea]));
         }
 
         [Test]
@@ -931,22 +869,5 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             Assert.That(area.Width, Is.EqualTo(1234));
         }
 
-        [Test]
-        public void GenerateFromDoor_HallWithQuantity_GeneratesNewHallForEachQuantity()
-        {
-            var areaSelection = new AreaDataSelection { Type = AreaTypeConstants.Hall, Descriptions = ["a u-turn of chaos"] };
-            SetUpAreaSelection(TableNameConstants.DungeonAreaFromDoor, areaSelection, 2);
-
-            var newHall = new Area { Descriptions = ["some description or whatnot"] };
-            var otherNewHall = new Area { Descriptions = ["other description"] };
-            mockHallGenerator.SetupSequence(g => g.Generate(9266, specifications)).Returns([newHall]).Returns([otherNewHall]);
-
-            var areas = dungeonGenerator.GenerateFromDoor(9266, specifications).ToList();
-            Assert.That(areas, Is.EqualTo([newHall, otherNewHall]));
-            Assert.That(newHall.Descriptions, Is.EquivalentTo(["some description or whatnot", "a u-turn of chaos"]));
-            Assert.That(otherNewHall.Descriptions, Is.EquivalentTo(["other description", "a u-turn of chaos"]));
-
-            mockDescriptorSelector.Verify(s => s.SelectOneFrom(Config.Name, TableNameConstants.AreaDescriptors, "descriptor"), Times.Exactly(2));
-        }
     }
 }

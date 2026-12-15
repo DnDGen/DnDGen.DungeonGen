@@ -3,47 +3,47 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Hall@1</content>
+        <content>Hall</content>
         <upper>10</upper>
     </percentile>
     <percentile>
         <lower>11</lower>
-        <content>Door@1</content>
+        <content>Door</content>
         <upper>25</upper>
     </percentile>
     <percentile>
         <lower>26</lower>
-        <content>Side passage@1</content>
+        <content>Side passage</content>
         <upper>50</upper>
     </percentile>
     <percentile>
         <lower>51</lower>
-        <content>Turn@1</content>
+        <content>Turn</content>
         <upper>65</upper>
     </percentile>
     <percentile>
         <lower>66</lower>
-        <content>Chamber@1</content>
+        <content>Chamber</content>
         <upper>80</upper>
     </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Stairs@1</content>
+    <content>Stairs</content>
     <upper>85</upper>
   </percentile>
     <percentile>
         <lower>86</lower>
-        <content>Dead end@1</content>
+        <content>Dead end</content>
         <upper>90</upper>
     </percentile>
     <percentile>
         <lower>91</lower>
-        <content>General, trap@1</content>
+        <content>General, trap</content>
         <upper>95</upper>
     </percentile>
   <percentile>
     <lower>96</lower>
-    <content>General, encounter@1</content>
+    <content>General, encounter</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

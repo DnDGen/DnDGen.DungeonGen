@@ -41,11 +41,13 @@ keys (`None`, `Lake`, `Lake and encounter`, `Enchanted lake`, `Enchanted lake an
 `LakeContents` and `PoolContents` hold each key's list, in order, read through `ICollectionSelector`
 by `CaveGenerator` and `PoolGenerator`. `None` is an empty collection.
 
-## DungeonArea rows (TypeAndAmountDataSelection and a descriptor table)
+## DungeonArea rows (plain descriptors and a descriptor table)
 
-`DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are `Descriptor@Roll` (`Type` and `Roll` of
-Infrastructure's `TypeAndAmountDataSelection`; `Amount` is rolled on every read). The new descriptor
-table has one entry per descriptor, an `AreaDataSelection` (R10).
+`DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are the descriptor alone (`Hall`, `Door`,
+`Room`, ...), read as a plain percentile string. They were `Descriptor@Roll` through Infrastructure's
+`TypeAndAmountDataSelection`, but every roll became `1` (the doors are now repeated by the
+generator, T-DOOR), so the quantity was removed. The descriptor table has one entry per descriptor,
+an `AreaDataSelection` (R10).
 
 ## DoorDataSelection (`SectionCount` 8)
 
@@ -121,7 +123,7 @@ field has one meaning, and a row sets only the fields its kind uses.
 | Table | Rows | Selection |
 |---|---|---|
 | `Chambers`, `Halls`, `Rooms`, `SpecialHall`, and the descriptor table (14 entries) | 30 and 14 | `AreaDataSelection` |
-| `DungeonAreaFromDoor`, `DungeonAreaFromHall` | 15 | `TypeAndAmountDataSelection` |
+| `DungeonAreaFromDoor`, `DungeonAreaFromHall` | 15 | plain descriptor keys (strings) |
 | `DoorTypes` | 34 | `DoorDataSelection` |
 | `Stairs` | 9 | `StairsDataSelection` |
 | `Contents` | 16 | `AreaContentsDataSelection` |

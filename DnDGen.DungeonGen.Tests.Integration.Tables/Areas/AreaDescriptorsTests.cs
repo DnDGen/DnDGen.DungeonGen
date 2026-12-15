@@ -3,7 +3,6 @@ using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Helpers;
 using DnDGen.Infrastructure.Mappers.Percentiles;
-using DnDGen.Infrastructure.Models;
 using NUnit.Framework;
 using System.Linq;
 
@@ -24,8 +23,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
 
             var descriptors = doorRows
                 .Concat(hallRows)
-                .Select(DataHelper.Parse<TypeAndAmountDataSelection>)
-                .Select(s => s.Type)
                 .Distinct();
 
             AssertNamesAreComplete(descriptors);

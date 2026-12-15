@@ -16,12 +16,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
-        public void TypeAndAmountPercentileSelector_Resolves_AsInstance()
-        {
-            AssertInstanceOf<IPercentileTypeAndAmountSelector>();
-        }
-
-        [Test]
         public void AreaDataCollectionSelector_Resolves_AsInstance()
         {
             AssertInstanceOf<ICollectionDataSelector<AreaDataSelection>>();
