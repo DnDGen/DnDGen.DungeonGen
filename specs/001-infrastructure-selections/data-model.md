@@ -39,7 +39,7 @@ A selection with one list section is a collection, so `Lakes` and `Pools` percen
 keys (`None`, `Lake`, `Lake and encounter`, `Enchanted lake`, `Enchanted lake and encounter`;
 `None`, `Pool`, `Encounter`, `Encounter and treasure`, `Magic pool`), and the collection tables
 `LakeContents` and `PoolContents` hold each key's list, in order, read through `ICollectionSelector`
-by `CaveGenerator` and `DomainPoolGenerator`. `None` is an empty collection.
+by `CaveGenerator` and `PoolGenerator`. `None` is an empty collection.
 
 ## DungeonArea rows (TypeAndAmountDataSelection and a descriptor table)
 

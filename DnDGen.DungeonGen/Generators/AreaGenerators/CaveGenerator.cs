@@ -11,7 +11,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class CaveGenerator(IAreaPercentileSelector areaPercentileSelector, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : AreaGenerator
+    internal class CaveGenerator(IAreaPercentileSelector areaPercentileSelector, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Cave;
 
@@ -44,7 +44,7 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             {
                 if (cave.Contents.Miscellaneous.Contains(ContentsTypeConstants.Pool))
                 {
-                    var poolGenerator = justInTimeFactory.Build<PoolGenerator>();
+                    var poolGenerator = justInTimeFactory.Build<IPoolGenerator>();
                     cave.Contents.Pool = poolGenerator.Generate(environment);
                 }
 

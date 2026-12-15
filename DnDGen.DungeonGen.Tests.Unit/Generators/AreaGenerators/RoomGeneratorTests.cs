@@ -17,13 +17,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class RoomGeneratorTests
     {
-        private AreaGenerator roomGenerator;
+        private IAreaGenerator roomGenerator;
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
         private Area selectedRoom;
-        private Mock<AreaGenerator> mockSpecialAreaGenerator;
-        private Mock<ExitGenerator> mockExitGenerator;
-        private Mock<ContentsGenerator> mockContentsGenerator;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IAreaGenerator> mockSpecialAreaGenerator;
+        private Mock<IExitGenerator> mockExitGenerator;
+        private Mock<IContentsGenerator> mockContentsGenerator;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private EncounterSpecifications specifications;
 
@@ -31,10 +31,10 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         public void Setup()
         {
             mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
-            mockSpecialAreaGenerator = new Mock<AreaGenerator>();
-            mockExitGenerator = new Mock<ExitGenerator>();
-            mockContentsGenerator = new Mock<ContentsGenerator>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockSpecialAreaGenerator = new Mock<IAreaGenerator>();
+            mockExitGenerator = new Mock<IExitGenerator>();
+            mockContentsGenerator = new Mock<IContentsGenerator>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
             roomGenerator = new RoomGenerator(mockAreaPercentileSelector.Object, mockAreaGeneratorFactory.Object, mockJustInTimeFactory.Object, mockContentsGenerator.Object);
 
@@ -48,7 +48,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockAreaGeneratorFactory.Setup(f => f.Build(AreaTypeConstants.Special)).Returns(mockSpecialAreaGenerator.Object);
             mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.Rooms)).Returns(selectedRoom);
             mockContentsGenerator.Setup(g => g.Generate(It.IsAny<int>())).Returns(() => new Contents());
-            mockJustInTimeFactory.Setup(f => f.Build<ExitGenerator>(AreaTypeConstants.Room)).Returns(mockExitGenerator.Object);
+            mockJustInTimeFactory.Setup(f => f.Build<IExitGenerator>(AreaTypeConstants.Room)).Returns(mockExitGenerator.Object);
         }
 
         [Test]

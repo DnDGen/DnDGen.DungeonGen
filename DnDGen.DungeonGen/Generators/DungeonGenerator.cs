@@ -18,7 +18,7 @@ namespace DnDGen.DungeonGen.Generators
         private readonly IPercentileTypeAndAmountSelector typeAndAmountSelector;
         private readonly ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector;
         private readonly Dice dice;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
         private readonly ITrapGenerator trapGenerator;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEnumerable<string> waterContents;
@@ -27,7 +27,7 @@ namespace DnDGen.DungeonGen.Generators
         public DungeonGenerator(IPercentileTypeAndAmountSelector typeAndAmountSelector,
             ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector,
             Dice dice,
-            AreaGeneratorFactory areaGeneratorFactory,
+            IAreaGeneratorFactory areaGeneratorFactory,
             ITrapGenerator trapGenerator,
             IPercentileSelector percentileSelector,
             IEncounterGenerator encounterGenerator)

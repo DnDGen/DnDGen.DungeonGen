@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class DoorGenerator(IPercentileDataSelector<DoorDataSelection> doorSelector) : AreaGenerator
+    internal class DoorGenerator(IPercentileDataSelector<DoorDataSelection> doorSelector) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Door;
 

@@ -16,9 +16,9 @@ using System.Collections.Generic;
 namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
 {
     [TestFixture]
-    public class DomainPoolGeneratorTests
+    public class PoolGeneratorTests
     {
-        private PoolGenerator poolGenerator;
+        private IPoolGenerator poolGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
         private Mock<ITreasureGenerator> mockTreasureGenerator;
@@ -37,7 +37,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            poolGenerator = new DomainPoolGenerator(mockPercentileSelector.Object, mockCollectionSelector.Object, mockJustInTimeFactory.Object);
+            poolGenerator = new PoolGenerator(mockPercentileSelector.Object, mockCollectionSelector.Object, mockJustInTimeFactory.Object);
 
             specifications = new EncounterSpecifications();
             selectedPool = [];

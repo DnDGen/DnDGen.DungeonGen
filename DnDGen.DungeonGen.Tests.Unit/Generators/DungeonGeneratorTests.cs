@@ -24,11 +24,11 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         private Mock<IPercentileTypeAndAmountSelector> mockTypeAndAmountSelector;
         private Mock<ICollectionDataSelector<AreaDataSelection>> mockDescriptorSelector;
         private Mock<Dice> mockDice;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
         private Mock<ITrapGenerator> mockTrapGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<AreaGenerator> mockHallGenerator;
+        private Mock<IAreaGenerator> mockHallGenerator;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -38,10 +38,10 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             mockDescriptorSelector = new Mock<ICollectionDataSelector<AreaDataSelection>>();
             mockDice = new Mock<Dice>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             mockTrapGenerator = new Mock<ITrapGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockHallGenerator = new Mock<AreaGenerator>();
+            mockHallGenerator = new Mock<IAreaGenerator>();
             dungeonGenerator = new DungeonGenerator(
                 mockTypeAndAmountSelector.Object,
                 mockDescriptorSelector.Object,
@@ -95,9 +95,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             }
         }
 
-        private Mock<AreaGenerator> SetUpSpecificGenerator()
+        private Mock<IAreaGenerator> SetUpSpecificGenerator()
         {
-            var mockAreaGenerator = new Mock<AreaGenerator>();
+            var mockAreaGenerator = new Mock<IAreaGenerator>();
             mockAreaGeneratorFactory.Setup(f => f.HasSpecificGenerator("area type")).Returns(true);
             mockAreaGeneratorFactory.Setup(f => f.Build("area type")).Returns(mockAreaGenerator.Object);
 

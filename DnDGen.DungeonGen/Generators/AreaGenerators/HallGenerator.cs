@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class HallGenerator : AreaGenerator
+    internal class HallGenerator : IAreaGenerator
     {
         public string AreaType
         {

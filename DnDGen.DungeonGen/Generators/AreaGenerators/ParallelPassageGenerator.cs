@@ -7,16 +7,16 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class ParallelPassageGenerator : AreaGenerator
+    internal class ParallelPassageGenerator : IAreaGenerator
     {
         public string AreaType
         {
             get { return AreaTypeConstants.Hall; }
         }
 
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
 
-        public ParallelPassageGenerator(AreaGeneratorFactory areaGeneratorFactory)
+        public ParallelPassageGenerator(IAreaGeneratorFactory areaGeneratorFactory)
         {
             this.areaGeneratorFactory = areaGeneratorFactory;
         }

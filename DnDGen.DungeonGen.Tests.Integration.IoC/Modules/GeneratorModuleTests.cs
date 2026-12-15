@@ -23,7 +23,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         [Test]
         public void AreaGeneratorFactoryIsInjected()
         {
-            AssertInstanceOf<AreaGeneratorFactory, DomainAreaGeneratorFactory>();
+            AssertInstanceOf<IAreaGeneratorFactory, AreaGeneratorFactory>();
         }
 
         [Test]
@@ -35,85 +35,85 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         [Test]
         public void SpecialAreaGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, SpecialAreaGenerator>(AreaTypeConstants.Special);
+            AssertInstanceOf<IAreaGenerator, SpecialAreaGenerator>(AreaTypeConstants.Special);
         }
 
         [Test]
         public void ChamberGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, ChamberGenerator>(AreaTypeConstants.Chamber);
+            AssertInstanceOf<IAreaGenerator, ChamberGenerator>(AreaTypeConstants.Chamber);
         }
 
         [Test]
         public void DoorGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, DoorGenerator>(AreaTypeConstants.Door);
+            AssertInstanceOf<IAreaGenerator, DoorGenerator>(AreaTypeConstants.Door);
         }
 
         [Test]
         public void HallGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, HallGenerator>(AreaTypeConstants.Hall);
+            AssertInstanceOf<IAreaGenerator, HallGenerator>(AreaTypeConstants.Hall);
         }
 
         [Test]
         public void RoomGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, RoomGenerator>(AreaTypeConstants.Room);
+            AssertInstanceOf<IAreaGenerator, RoomGenerator>(AreaTypeConstants.Room);
         }
 
         [Test]
         public void SidePassageGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, SidePassageGenerator>(AreaTypeConstants.SidePassage);
+            AssertInstanceOf<IAreaGenerator, SidePassageGenerator>(AreaTypeConstants.SidePassage);
         }
 
         [Test]
         public void StairsGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, StairsGenerator>(AreaTypeConstants.Stairs);
+            AssertInstanceOf<IAreaGenerator, StairsGenerator>(AreaTypeConstants.Stairs);
         }
 
         [Test]
         public void TurnGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, TurnGenerator>(AreaTypeConstants.Turn);
+            AssertInstanceOf<IAreaGenerator, TurnGenerator>(AreaTypeConstants.Turn);
         }
 
         [Test]
         public void RoomExitGeneratorIsInjected()
         {
-            AssertInstanceOf<ExitGenerator, RoomExitGenerator>(AreaTypeConstants.Room);
+            AssertInstanceOf<IExitGenerator, RoomExitGenerator>(AreaTypeConstants.Room);
         }
 
         [Test]
         public void ChamberExitGeneratorIsInjected()
         {
-            AssertInstanceOf<ExitGenerator, ChamberExitGenerator>(AreaTypeConstants.Chamber);
+            AssertInstanceOf<IExitGenerator, ChamberExitGenerator>(AreaTypeConstants.Chamber);
         }
 
         [Test]
         public void ContentsGeneratorIsInjected()
         {
-            AssertInstanceOf<ContentsGenerator, DomainContentsGenerator>();
+            AssertInstanceOf<IContentsGenerator, ContentsGenerator>();
         }
 
         [Test]
         public void PoolGeneratorIsInjected()
         {
-            AssertInstanceOf<PoolGenerator, DomainPoolGenerator>();
+            AssertInstanceOf<IPoolGenerator, PoolGenerator>();
         }
 
         [Test]
         public void CaveGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, CaveGenerator>(AreaTypeConstants.Cave);
+            AssertInstanceOf<IAreaGenerator, CaveGenerator>(AreaTypeConstants.Cave);
         }
 
         [Test]
         public void ParallelPassageGeneratorIsInjected()
         {
-            AssertInstanceOf<AreaGenerator, ParallelPassageGenerator>(SidePassageConstants.ParallelPassage);
+            AssertInstanceOf<IAreaGenerator, ParallelPassageGenerator>(SidePassageConstants.ParallelPassage);
         }
 
         [Test]

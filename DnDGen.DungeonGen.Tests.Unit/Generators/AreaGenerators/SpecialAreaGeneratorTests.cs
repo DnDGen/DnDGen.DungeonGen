@@ -15,12 +15,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class SpecialAreaGeneratorTests
     {
-        private AreaGenerator specialAreaGenerator;
+        private IAreaGenerator specialAreaGenerator;
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<PoolGenerator> mockPoolGenerator;
-        private Mock<AreaGenerator> mockCaveGenerator;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IPoolGenerator> mockPoolGenerator;
+        private Mock<IAreaGenerator> mockCaveGenerator;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -28,9 +28,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockPoolGenerator = new Mock<PoolGenerator>();
-            mockCaveGenerator = new Mock<AreaGenerator>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockPoolGenerator = new Mock<IPoolGenerator>();
+            mockCaveGenerator = new Mock<IAreaGenerator>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             specialAreaGenerator = new SpecialAreaGenerator(
                 mockAreaPercentileSelector.Object,
                 mockPercentileSelector.Object,

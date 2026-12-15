@@ -10,7 +10,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class StairsGenerator(IPercentileDataSelector<StairsDataSelection> stairsSelector, Dice dice, AreaGeneratorFactory areaGeneratorFactory) : AreaGenerator
+    internal class StairsGenerator(IPercentileDataSelector<StairsDataSelection> stairsSelector, Dice dice, IAreaGeneratorFactory areaGeneratorFactory) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Stairs;
 

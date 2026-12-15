@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal interface AreaGenerator
+    internal interface IAreaGenerator
     {
         string AreaType { get; }
         IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment);

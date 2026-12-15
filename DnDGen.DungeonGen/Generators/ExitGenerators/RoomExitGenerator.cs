@@ -9,13 +9,13 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ExitGenerators
 {
-    internal class RoomExitGenerator : ExitGenerator
+    internal class RoomExitGenerator : IExitGenerator
     {
         private readonly IAreaPercentileSelector areaPercentileSelector;
         private readonly IPercentileSelector percentileSelector;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
 
-        public RoomExitGenerator(IAreaPercentileSelector areaPercentileSelector, AreaGeneratorFactory areaGeneratorFactory, IPercentileSelector percentileSelector)
+        public RoomExitGenerator(IAreaPercentileSelector areaPercentileSelector, IAreaGeneratorFactory areaGeneratorFactory, IPercentileSelector percentileSelector)
         {
             this.areaPercentileSelector = areaPercentileSelector;
             this.areaGeneratorFactory = areaGeneratorFactory;

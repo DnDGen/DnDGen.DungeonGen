@@ -14,9 +14,9 @@ using System.Linq;
 namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
 {
     [TestFixture]
-    public class DomainContentsGeneratorTests
+    public class ContentsGeneratorTests
     {
-        private ContentsGenerator contentsGenerator;
+        private IContentsGenerator contentsGenerator;
         private Mock<IPercentileDataSelector<AreaContentsDataSelection>> mockContentsSelector;
         private AreaContentsDataSelection selectedContents;
         private Mock<Dice> mockDice;
@@ -32,7 +32,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            contentsGenerator = new DomainContentsGenerator(mockContentsSelector.Object, mockDice.Object, mockPercentileSelector.Object, mockJustInTimeFactory.Object);
+            contentsGenerator = new ContentsGenerator(mockContentsSelector.Object, mockDice.Object, mockPercentileSelector.Object, mockJustInTimeFactory.Object);
             selectedContents = new AreaContentsDataSelection();
 
             mockContentsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Contents)).Returns(selectedContents);

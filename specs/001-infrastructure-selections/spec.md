@@ -30,7 +30,7 @@ DungeonGen parses three kinds of row by hand today:
   (`[1]`), its search DC is the area's length, and its disable device DC is the area's width
   (`{20x20}`).
 - **`/`-joined lists.** `Lakes` and `Pools` rows (`Lake/Encounter`, `Pool/Treasure`) are split on
-  `/` by `CaveGenerator` and `DomainPoolGenerator`.
+  `/` by `CaveGenerator` and `PoolGenerator`.
 - **Dimensions that are not dimensions.** The area encoding's length and width, and its contents,
   carry other meanings in most of the tables that use it (found by reading the generators on
   2026-12-14; the traps above are one case). Only `Halls`, `Rooms`, `Chambers`, `SpecialHall`,
@@ -41,7 +41,7 @@ DungeonGen parses three kinds of row by hand today:
 | `DungeonAreaFromDoor`, `DungeonAreaFromHall` | 15 | the area's length (`30`; read only for pass-through halls) | how many of the type to generate (`1d3` doors); `0` for types with no specific generator | `DungeonGenerator` |
 | `DoorTypes` | 34 | the "Stuck" Break DC; on `Special` rows, a DC bonus | the "Locked" Break DC; on `Special` rows, the bonus for non-wooden doors | `DoorGenerator` |
 | `Stairs` | 9 | levels down (negative is up) | percent chance of a dead end | `StairsGenerator` |
-| `Contents` | 16 | how many minor features (a roll) | how many major features (a roll) | `DomainContentsGenerator` |
+| `Contents` | 16 | how many minor features (a roll) | how many major features (a roll) | `ContentsGenerator` |
 | `RoomExits`, `ChamberExits` | 14 | the area size above which one more exit is added | how many exits (a roll) | `RoomExitGenerator`, `ChamberExitGenerator` |
 | `SpecialAreaSizes` | 7 | the size | an amount to add, and non-zero means roll again | `SpecialAreaGenerator` |
 | `Caves` | 8 | the length | the width; and on double caverns the first two contents are the second cavern's length and width | `CaveGenerator` |
@@ -144,7 +144,7 @@ its defaults, section count, and `Map` in both directions.
 **Acceptance Scenarios**:
 
 1. **Given** the source, **When** it is searched, **Then** the delimiter scanning in
-   `AreaPercentileSelector`, the `Split('/')` in `CaveGenerator` and `DomainPoolGenerator`, and
+   `AreaPercentileSelector`, the `Split('/')` in `CaveGenerator` and `PoolGenerator`, and
    `TrapGenerator`'s reuse of an area's length, width, and contents for a trap's DCs and challenge
    rating are gone.
 2. **Given** a new `XDataSelection`, **When** the kernel is loaded, **Then**
@@ -202,7 +202,7 @@ at least the baseline.
 - **FR-004**: Lists inside a row with other fields (the descriptions and contents of an area or trap)
   MUST be `|`-joined sections. A table whose rows are only a list (`Lakes`, `Pools`) MUST return a
   plain key from the percentile table and keep the list in a collection table, and
-  `CaveGenerator`'s and `DomainPoolGenerator`'s `Split('/')` MUST be removed.
+  `CaveGenerator`'s and `PoolGenerator`'s `Split('/')` MUST be removed.
 - **FR-009**: A table's rows MUST NOT reuse a field for another meaning. Each meaning in the table
   above MUST be its own named field of its own selection: dungeon areas (a descriptor and a quantity,
   FR-010), doors, stairs, area contents (feature counts), exits, special area sizes, and caves
@@ -233,12 +233,12 @@ Counts are from `DnDGen.DungeonGen.csproj` and the test projects on `main` at `b
 |---|---|---|---|---|---|
 | 1 | Area string `Type(d/d)[c/c]{LxW}`, scanned by `AreaPercentileSelector` | `AreaDataSelection` (`Type@d\|d@c\|c@L@W`) via `IPercentileDataSelector<T>` | 13 tables, 133 rows | `AreaPercentileSelector`, `IAreaPercentileSelector`, `SelectorsModule`, `DungeonGenerator` and the area generators that call it | `AreaPercentileSelectorTests`, `AreaPercentileTests` and the 13 tables tests, `SelectorModuleTests`, generator unit tests |
 | 2 | Trap as an area: challenge rating in `Contents`, DCs as dimensions | `TrapDataSelection` (`Name@d\|d@CR@SearchDC@DisableDeviceDC`) via `IPercentileDataSelector<T>` | `LowLevelTraps`, `MidLevelTraps`, `HighLevelTraps`, 105 rows | `TrapGenerator` | the three traps tables tests, `TrapGeneratorTests` |
-| 3 | `/`-joined lists split by `CaveGenerator` and `DomainPoolGenerator` | a plain key from the percentile table, and a collection table of lists read through `ICollectionSelector` | `Lakes`, `Pools` (5 rows each) | `CaveGenerator`, `DomainPoolGenerator` | `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests` |
+| 3 | `/`-joined lists split by `CaveGenerator` and `PoolGenerator` | a plain key from the percentile table, and a collection table of lists read through `ICollectionSelector` | `Lakes`, `Pools` (5 rows each) | `CaveGenerator`, `PoolGenerator` | `LakesTests`, `PoolsTests`, `CaveGeneratorTests`, `PoolGeneratorTests` |
 
 | 4 | Dungeon area rows (`Type{LxW}` with `W` a count) | `TypeAndAmountDataSelection` (`Descriptor@Roll`) and a descriptor table of `AreaDataSelection` | `DungeonAreaFromDoor`, `DungeonAreaFromHall` (15 rows), new descriptor table (14 entries) | `DungeonGenerator` | `DungeonAreaFromDoorTests`, `DungeonAreaFromHallTests`, new descriptor tests, `DungeonGeneratorTests` |
 | 5 | Door rows (DCs as length and width; `Special` rows as bonuses) | `DoorDataSelection` | `DoorTypes` (34 rows) | `DoorGenerator` | `DoorTypesTests`, `DoorGeneratorTests` |
 | 6 | Stairs rows (levels and chance as length and width; chamber as contents) | `StairsDataSelection` | `Stairs` (9 rows) | `StairsGenerator` | `StairsTests`, `StairsGeneratorTests` |
-| 7 | Area contents rows (feature counts as length and width) | `AreaContentsDataSelection` | `Contents` (16 rows) | `DomainContentsGenerator` | `ContentsTests`, `DomainContentsGeneratorTests` |
+| 7 | Area contents rows (feature counts as length and width) | `AreaContentsDataSelection` | `Contents` (16 rows) | `ContentsGenerator` | `ContentsTests`, `ContentsGeneratorTests` |
 | 8 | Exit rows (size threshold and count as length and width) | `ExitDataSelection` | `RoomExits`, `ChamberExits` (14 rows) | `RoomExitGenerator`, `ChamberExitGenerator` | the two exits tests, the two generators' tests |
 | 9 | Special size rows (size and "roll again" as length and width) | `SpecialAreaSizeDataSelection` | `SpecialAreaSizes` (7 rows) | `SpecialAreaGenerator` | `SpecialAreaSizesTests`, `SpecialAreaGeneratorTests` |
 | 10 | Cave rows (second cavern's size as the first two contents) | `CaveDataSelection` | `Caves` (8 rows) | `CaveGenerator` | `CavesTests`, `CaveGeneratorTests` |

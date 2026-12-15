@@ -38,6 +38,9 @@ labels map to the spec:
   Record each commit's line and branch rates in **Coverage log** at the bottom. Neither may fall
   below the previous row's; if one does, find the uncovered lines and add cases before committing.
 - No nested calls and no comments in new code (I.3).
+- Naming (maintainer, 2026-12-15): an interface takes an `I` prefix and its implementation takes no
+  prefix (`IContentsGenerator`, `ContentsGenerator`), not the older bare interface and `Domain`
+  implementation. The existing ones were renamed in one mechanical commit; new types follow it.
 - Test names follow the DnDGen constitution's II.1.b (1.2.0, merged in DnDGen/.github#19), and the
   constitution is re-read at the start of each phase:
   - **II.1.b.i** unit tests: the class is `<Class>Tests`, a test is `<Method>_<Context>_<Outcome>`
@@ -208,11 +211,11 @@ pass descriptions and contents as arrays (no `/`-joined strings), and the select
 ## Phase 4: Lists (commit 4) [US1] [US2] [US3]
 
 **Goal**: `Lakes` and `Pools` return a plain key and `LakeContents` and `PoolContents` (collection
-tables) hold the lists; `CaveGenerator` and `DomainPoolGenerator` read them through
+tables) hold the lists; `CaveGenerator` and `PoolGenerator` read them through
 `ICollectionSelector`; no `Split('/')` remains.
 
 **Independent test**: `LakesTests`, `PoolsTests`, `LakeContentsTests`, `PoolContentsTests`,
-`CaveGeneratorTests`, `DomainPoolGeneratorTests`, and `TableNameConstantsTests` pass.
+`CaveGeneratorTests`, `PoolGeneratorTests`, and `TableNameConstantsTests` pass.
 
 **Review**: Commit 4 first read the lists through a `ContentsDataSelection` with one list section.
 Review pointed out that was a collection by another name, so a second commit replaced it (R4a). The
@@ -227,7 +230,7 @@ rule is in the conventions above.
 - [X] T028 [P] [US2] Change `LakesTests.cs` and `PoolsTests.cs` to assert the plain keys; see them
   fail against the old tables
 - [X] T029 [P] [US2] Change the lake and pool cases in `CaveGeneratorTests.cs` and
-  `DomainPoolGeneratorTests.cs` to mock `IPercentileSelector` (the key) and `ICollectionSelector`
+  `PoolGeneratorTests.cs` to mock `IPercentileSelector` (the key) and `ICollectionSelector`
   (the list), keeping every case (nothing, lake, lake and encounter, encounter and treasure, magic
   pool); see them fail
 - [X] T030 [P] [US2] Add the `LakeContents` and `PoolContents` cases to `TableNameConstantsTests`; see
@@ -238,7 +241,7 @@ rule is in the conventions above.
 - [X] T031 [US2] Add `TableNameConstants.LakeContents` and `PoolContents`
 - [X] T032 [US2] Add `LakeContents.xml` and `PoolContents.xml` under
   `DnDGen.DungeonGen/Tables/Areas/Rooms` with their `<EmbeddedResource>` entries
-- [X] T033 [US2] Change `CaveGenerator.cs` and `DomainPoolGenerator.cs` to read the key and then its
+- [X] T033 [US2] Change `CaveGenerator.cs` and `PoolGenerator.cs` to read the key and then its
   collection; delete both `Split('/')`; T029 passes
 - [X] T034 [US1] Rewrite the keys in `Lakes.xml` and `Pools.xml`; T028 passes
 - [X] T035 [US3] Verify; record the Coverage log row
@@ -314,20 +317,20 @@ rule is in the conventions above.
 
 ## Phase 8: Area contents (commit 8) [US1] [US2] [US3]
 
-**Goal**: `DomainContentsGenerator` reads an `AreaContentsDataSelection` with named minor and major feature quantities.
+**Goal**: `ContentsGenerator` reads an `AreaContentsDataSelection` with named minor and major feature quantities.
 
-**Independent test**: `ContentsTests`, `DomainContentsGeneratorTests`, `AreaContentsDataSelectionTests`, and the IoC test pass.
+**Independent test**: `ContentsTests`, `ContentsGeneratorTests`, `AreaContentsDataSelectionTests`, and the IoC test pass.
 
 ### Tests first
 
 - [X] T064 [P] [US2] Add `AreaContentsDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, empty contents, one and many contents, rolls and `0` quantities. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [X] T065 [P] [US2] Rewrite the feature-count cases of `DomainContentsGeneratorTests.cs` (0, 1, many features, each roll rolled once per read); see them fail
+- [X] T065 [P] [US2] Rewrite the feature-count cases of `ContentsGeneratorTests.cs` (0, 1, many features, each roll rolled once per read); see them fail
 - [X] T066 [P] [US2] Rewrite `Areas/Rooms/ContentsTests.cs` through `DataHelper.Parse`, including the empty row, and add the IoC resolution test; see them fail
 
 ### Implementation
 
 - [X] T067 [US2] Implement `AreaContentsDataSelection` and its indices; bind it; decide and record where the quantity rolls happen (research R13)
-- [X] T068 [US2] Change `DomainContentsGenerator.cs` to read it; the generator tests pass
+- [X] T068 [US2] Change `ContentsGenerator.cs` to read it; the generator tests pass
 - [X] T069 [US2] Rewrite `Contents.xml` with the script; the tables test passes
 - [X] T070 [US3] Verify; record the Coverage log row
 - [X] T071 [US3] Commit and stop: "Read area contents rows through AreaContentsDataSelection". Wait for the maintainer's review

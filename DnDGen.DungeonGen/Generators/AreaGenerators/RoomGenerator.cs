@@ -13,9 +13,9 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
     internal class RoomGenerator(
         IAreaPercentileSelector areaPercentileSelector,
-        AreaGeneratorFactory areaGeneratorFactory,
+        IAreaGeneratorFactory areaGeneratorFactory,
         JustInTimeFactory justInTimeFactory,
-        ContentsGenerator contentsGenerator) : AreaGenerator
+        IContentsGenerator contentsGenerator) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Room;
 
@@ -41,7 +41,7 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                 if (string.IsNullOrEmpty(rooms[i].Type))
                     rooms[i].Type = AreaTypeConstants.Room;
 
-                var exitGenerator = justInTimeFactory.Build<ExitGenerator>(AreaTypeConstants.Room);
+                var exitGenerator = justInTimeFactory.Build<IExitGenerator>(AreaTypeConstants.Room);
                 var exits = exitGenerator.Generate(dungeonLevel, environment, rooms[i].Length, rooms[i].Width);
 
                 if (i + 1 == rooms.Count)

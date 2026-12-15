@@ -62,7 +62,7 @@ Clarifications, Q: public API)
 | Release | MINOR 6.1.0: one public constant added (`AreaTypeConstants.EntranceExit`), no default or dependency change ([contracts/public-api.md](contracts/public-api.md)). Notes in `<PackageReleaseNotes>`; PR titled `6.1.0: <summary>`. | Planned in tasks |
 
 Post-design re-check: the design adds no violation. The one open risk is that the unit tests of
-`TrapGenerator`, `CaveGenerator`, and `DomainPoolGenerator` change their mocks (R7), which is
+`TrapGenerator`, `CaveGenerator`, and `PoolGenerator` change their mocks (R7), which is
 inherent to changing what they read.
 
 ## Commits
@@ -115,8 +115,8 @@ specs/001-infrastructure-selections/
 
 ```text
 DnDGen.DungeonGen/
-├── Generators/          # TrapGenerator, CaveGenerator, DomainPoolGenerator, DungeonGenerator,
-│                        # DoorGenerator, StairsGenerator, DomainContentsGenerator, the two
+├── Generators/          # TrapGenerator, CaveGenerator, PoolGenerator, DungeonGenerator,
+│                        # DoorGenerator, StairsGenerator, ContentsGenerator, the two
 │                        # exit generators, and SpecialAreaGenerator change;
 │                        # the other generators are untouched
 ├── IoC/Modules/         # SelectorsModule: Kernel.BindDataSelection<T>() x3

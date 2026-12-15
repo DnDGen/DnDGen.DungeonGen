@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class SidePassageGenerator : AreaGenerator
+    internal class SidePassageGenerator : IAreaGenerator
     {
         public string AreaType
         {
@@ -16,9 +16,9 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
         }
 
         private readonly IPercentileSelector percentileSelector;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
 
-        public SidePassageGenerator(IPercentileSelector percentileSelector, AreaGeneratorFactory areaGeneratorFactory)
+        public SidePassageGenerator(IPercentileSelector percentileSelector, IAreaGeneratorFactory areaGeneratorFactory)
         {
             this.percentileSelector = percentileSelector;
             this.areaGeneratorFactory = areaGeneratorFactory;

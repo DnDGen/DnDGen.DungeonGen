@@ -79,7 +79,7 @@ decisions, with what was checked on 2026-12-14.
 ## R7: Which tests change
 
 - **Unit**: `AreaPercentileSelectorTests` (mocks `IPercentileDataSelector<AreaDataSelection>`),
-  `TrapGeneratorTests`, `CaveGeneratorTests`, `DomainPoolGeneratorTests`, and one test file per new
+  `TrapGeneratorTests`, `CaveGeneratorTests`, `PoolGeneratorTests`, and one test file per new
   selection. The other generator tests are untouched.
 - **Tables**: `AreaPercentileTests` (the shared helper) builds its expected row with
   `DataHelper.Parse(new AreaDataSelection{...})`, so the 13 area tables tests need no edit. The 3
@@ -188,7 +188,7 @@ decisions, with what was checked on 2026-12-14.
 
 - **Decision**: `AreaContentsDataSelection` with `Contents` (a list of `Encounter`, `Treasure`,
   `Trap`), `MinorFeatureQuantity` and `MajorFeatureQuantity` (rolls, was length and width).
-- **Decided (Phase 8)**: `DomainContentsGenerator` rolls them. It takes `Dice`, reads the selection,
+- **Decided (Phase 8)**: `ContentsGenerator` rolls them. It takes `Dice`, reads the selection,
   rolls `MinorFeatureQuantity` then `MajorFeatureQuantity` once each per `Generate` call (each call
   is a fresh read, so a repeat call re-rolls), and builds a new `Contents` instead of editing the
   selected `Area`. A roll of 0 or less adds no features. Treasure is generated when the row's own

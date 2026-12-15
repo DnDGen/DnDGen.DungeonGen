@@ -15,23 +15,23 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ExitGenerators
     [TestFixture]
     public class ChamberExitGeneratorTests
     {
-        private ExitGenerator chamberExitGenerator;
+        private IExitGenerator chamberExitGenerator;
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
-        private Mock<AreaGenerator> mockHallGenerator;
-        private Mock<AreaGenerator> mockDoorGenerator;
+        private Mock<IAreaGenerator> mockHallGenerator;
+        private Mock<IAreaGenerator> mockDoorGenerator;
         private Area selectedExit;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
         public void Setup()
         {
             mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
-            mockHallGenerator = new Mock<AreaGenerator>();
-            mockDoorGenerator = new Mock<AreaGenerator>();
+            mockHallGenerator = new Mock<IAreaGenerator>();
+            mockDoorGenerator = new Mock<IAreaGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             chamberExitGenerator = new ChamberExitGenerator(mockAreaPercentileSelector.Object, mockAreaGeneratorFactory.Object, mockPercentileSelector.Object);
 
             specifications = new EncounterSpecifications();

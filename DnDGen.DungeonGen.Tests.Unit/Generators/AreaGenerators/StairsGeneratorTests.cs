@@ -15,12 +15,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class StairsGeneratorTests
     {
-        private AreaGenerator stairsGenerator;
+        private IAreaGenerator stairsGenerator;
         private Mock<IPercentileDataSelector<StairsDataSelection>> mockStairsSelector;
         private StairsDataSelection selectedStairs;
         private Mock<Dice> mockDice;
-        private Mock<AreaGenerator> mockChamberGenerator;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IAreaGenerator> mockChamberGenerator;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -28,8 +28,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             mockStairsSelector = new Mock<IPercentileDataSelector<StairsDataSelection>>();
             mockDice = new Mock<Dice>();
-            mockChamberGenerator = new Mock<AreaGenerator>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockChamberGenerator = new Mock<IAreaGenerator>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             stairsGenerator = new StairsGenerator(mockStairsSelector.Object, mockDice.Object, mockAreaGeneratorFactory.Object);
             selectedStairs = new StairsDataSelection();
             specifications = new EncounterSpecifications();

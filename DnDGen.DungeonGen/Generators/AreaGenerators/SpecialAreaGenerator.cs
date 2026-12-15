@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class SpecialAreaGenerator : AreaGenerator
+    internal class SpecialAreaGenerator : IAreaGenerator
     {
         public string AreaType
         {
@@ -18,14 +18,14 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 
         private readonly IAreaPercentileSelector areaPercentileSelector;
         private readonly IPercentileSelector percentileSelector;
-        private readonly PoolGenerator poolGenerator;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IPoolGenerator poolGenerator;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
 
         public SpecialAreaGenerator(
             IAreaPercentileSelector areaPercentileSelector,
             IPercentileSelector percentileSelector,
-            PoolGenerator poolGenerator,
-            AreaGeneratorFactory areaGeneratorFactory)
+            IPoolGenerator poolGenerator,
+            IAreaGeneratorFactory areaGeneratorFactory)
         {
             this.areaPercentileSelector = areaPercentileSelector;
             this.percentileSelector = percentileSelector;

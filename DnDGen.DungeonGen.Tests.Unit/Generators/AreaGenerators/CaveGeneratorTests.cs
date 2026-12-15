@@ -17,10 +17,10 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class CaveGeneratorTests
     {
-        private AreaGenerator caveGenerator;
+        private IAreaGenerator caveGenerator;
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
         private Area selectedCave;
-        private Mock<PoolGenerator> mockPoolGenerator;
+        private Mock<IPoolGenerator> mockPoolGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
@@ -31,7 +31,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         public void Setup()
         {
             mockAreaPercentileSelector = new Mock<IAreaPercentileSelector>();
-            mockPoolGenerator = new Mock<PoolGenerator>();
+            mockPoolGenerator = new Mock<IPoolGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockCollectionSelector = new Mock<ICollectionSelector>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
@@ -47,7 +47,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             };
 
             mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.Caves)).Returns(selectedCave);
-            mockJustInTimeFactory.Setup(f => f.Build<PoolGenerator>()).Returns(mockPoolGenerator.Object);
+            mockJustInTimeFactory.Setup(f => f.Build<IPoolGenerator>()).Returns(mockPoolGenerator.Object);
             mockJustInTimeFactory.Setup(f => f.Build<IEncounterGenerator>()).Returns(mockEncounterGenerator.Object);
         }
 

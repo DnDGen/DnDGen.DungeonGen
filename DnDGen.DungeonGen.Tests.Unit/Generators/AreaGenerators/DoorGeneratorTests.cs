@@ -13,7 +13,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class DoorGeneratorTests
     {
-        private AreaGenerator doorGenerator;
+        private IAreaGenerator doorGenerator;
         private Mock<IPercentileDataSelector<DoorDataSelection>> mockDoorSelector;
         private DoorDataSelection selectedDoor;
         private EncounterSpecifications specifications;
