@@ -165,21 +165,26 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         }
 
         [Test]
-        public void Generate_CalledTwice_SelectsTheFeatureQuantitiesAgain()
+        public void Generate_CalledTwice_SelectsAndRollsBothFeatureQuantitiesAgain()
         {
             selectedContents.HasFeatures = true;
-            var firstQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "first roll" };
-            var secondQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "second roll" };
+            var firstQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "first minor roll", MajorFeatureQuantity = "first major roll" };
+            var secondQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "second minor roll", MajorFeatureQuantity = "second major roll" };
             mockFeatureQuantitySelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities)).Returns(firstQuantities).Returns(secondQuantities);
-            mockDice.SetUpRoll("first roll", 1);
-            mockDice.SetUpRoll("second roll", 3);
+            mockDice.SetUpRoll("first minor roll", 1);
+            mockDice.SetUpRoll("first major roll", 2);
+            mockDice.SetUpRoll("second minor roll", 3);
+            mockDice.SetUpRoll("second major roll", 4);
             SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
+            SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
             var first = contentsGenerator.Generate(9266);
             var second = contentsGenerator.Generate(9266);
 
-            Assert.That(first.Miscellaneous.Count(), Is.EqualTo(1));
-            Assert.That(second.Miscellaneous.Count(), Is.EqualTo(3));
+            Assert.That(first.Miscellaneous.Count(m => m == "minor feature"), Is.EqualTo(1));
+            Assert.That(first.Miscellaneous.Count(m => m == "major feature"), Is.EqualTo(2));
+            Assert.That(second.Miscellaneous.Count(m => m == "minor feature"), Is.EqualTo(3));
+            Assert.That(second.Miscellaneous.Count(m => m == "major feature"), Is.EqualTo(4));
         }
 
         [TestCase(0)]

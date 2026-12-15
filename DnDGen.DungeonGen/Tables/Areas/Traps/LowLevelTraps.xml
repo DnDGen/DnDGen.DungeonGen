@@ -18,7 +18,7 @@
   </percentile>
   <percentile>
     <lower>10</lower>
-    <content>Doorknob smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: carrion crawler brain juice, DC 13 Fortitude save, primary is paralysis for 2d6 rounds, no secondary damage@1@19@19</content>
+    <content>Touchable surface smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: carrion crawler brain juice, DC 13 Fortitude save, primary is paralysis for 2d6 rounds, no secondary damage@1@19@19</content>
     <upper>11</upper>
   </percentile>
   <percentile>

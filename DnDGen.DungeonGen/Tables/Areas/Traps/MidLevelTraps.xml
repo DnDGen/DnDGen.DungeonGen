@@ -68,7 +68,7 @@
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>Doorknob smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: nitharit, DC 13 Fortitude save, no primary damage, secondary damage is 3d6 Constitution@5@25@19</content>
+    <content>Touchable surface smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: nitharit, DC 13 Fortitude save, no primary damage, secondary damage is 3d6 Constitution@5@25@19</content>
     <upper>37</upper>
   </percentile>
   <percentile>

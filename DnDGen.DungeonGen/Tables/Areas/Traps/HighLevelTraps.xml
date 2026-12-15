@@ -33,7 +33,7 @@
   </percentile>
   <percentile>
     <lower>21</lower>
-    <content>Lock covered in dragon bile@Mechanical|touch trigger, attached|no reset|poison: dragon bile, DC 26 Fortitude save, primary damage is 3d6 Strength, no secondary damage@7@27@16</content>
+    <content>Touchable surface covered in dragon bile@Mechanical|touch trigger, attached|no reset|poison: dragon bile, DC 26 Fortitude save, primary damage is 3d6 Strength, no secondary damage@7@27@16</content>
     <upper>23</upper>
   </percentile>
   <percentile>
@@ -103,7 +103,7 @@
   </percentile>
   <percentile>
     <lower>66</lower>
-    <content>Drawer handle smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: black lotus extract, DC 20 Fortitude save, primary damage is 3d6 Constitution, secondary damage is 3d6 Constitution@9@18@26</content>
+    <content>Touchable surface smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: black lotus extract, DC 20 Fortitude save, primary damage is 3d6 Constitution, secondary damage is 3d6 Constitution@9@18@26</content>
     <upper>68</upper>
   </percentile>
     <percentile>

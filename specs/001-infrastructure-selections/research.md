@@ -237,9 +237,11 @@ decisions, with what was checked on 2026-12-14.
 - **Fixed**: the CR 1 camouflaged pit trap's DCs; the feature quantities (see R13); the Deeper Pit Trap
   (Reflex DC 15, hidden switch bypass Search DC 25); the Scything Blade and Wall Blade traps (reset
   automatically); the Ceiling Pendulum (timed trigger, 1d12+8 damage); trap names restored to the
-  book's ("Poison dart trap", "Poison needle trap", "Doorknob...", "Drawer handle...", "Lock covered in
-  dragon bile", "Spiked pit trap (80 ft.)", "Glyph of warding (blast)", "Wide-mouth..."); and spell names
-  capitalized as proper nouns (Melf's, Evard's).
-- **Intentional**: "Razor-wire across area" ("hallway" in the book, because the trap may be in a room).
+  book's ("Poison dart trap", "Poison needle trap", "Spiked pit trap (80 ft.)", "Glyph of warding
+  (blast)", "Wide-mouth..."); and spell names capitalized as proper nouns (Melf's, Evard's).
+- **Intentional** (noted in the trap table tests): "Razor-wire across area" ("hallway" in the book,
+  because the trap may be in a room); and "Touchable surface smeared with contact poison / covered in
+  dragon bile" for the book's doorknob, drawer handle, and lock, because the trap might be on
+  something else, such as a sack (commits d941ce8, "Bug #2", 2016-03-30, and 292a164, 2016-09-23).
 - **Open**: bypass information (hidden switch or lock, with its DCs) is carried as a description string
   on nine traps in the book; structuring it would add fields to the public `Trap`.
