@@ -25,8 +25,13 @@
         internal static class AreaContentsData
         {
             public const int Contents = 0;
-            public const int MinorFeatureQuantity = 1;
-            public const int MajorFeatureQuantity = 2;
+            public const int HasFeatures = 1;
+        }
+
+        internal static class FeatureQuantityData
+        {
+            public const int MinorFeatureQuantity = 0;
+            public const int MajorFeatureQuantity = 1;
         }
 
         internal static class ExitData

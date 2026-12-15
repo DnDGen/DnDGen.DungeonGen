@@ -86,6 +86,9 @@
     <EmbeddedResource Include="Tables\Areas\Rooms\ExitLocation.xml" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Tables\Areas\Rooms\FeatureQuantities.xml" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Include="Tables\Areas\Rooms\Lakes.xml" />
   </ItemGroup>
   <ItemGroup>

@@ -194,6 +194,15 @@ decisions, with what was checked on 2026-12-14.
   selected `Area`. A roll of 0 or less adds no features. Treasure is generated when the row's own
   contents include `Treasure`, not when a feature happens to be named `Treasure` (no feature row
   is, so the real behaviour is the same).
+- **Amended (2026-12-15, source of truth is the maintainer's 3.5 DMG PDF)**: Table 3-18 says
+  "Features: roll 1d4 minor features (01-40), 1d4 major features (41-80), or both (81-100)", which the
+  2013 code rolled as a d10 (1-4, 5-8, 9-10). The 2016 table instead put `1d6-2` and `1d8-4` on each
+  row (commit 262e8de, "So close"), which is "1d4, two thirds of the time" minor and "1d4, half the
+  time" major, independently, so a third of the "features" rows had none and the odds were 67% and
+  50% rather than 60% and 60%. That was a defect, not a choice. Features are now a flag on the
+  contents row (`HasFeatures`), and a three-row `FeatureQuantities` table
+  (`FeatureQuantityDataSelection`) gives the DMG's 40/40/20 split. `AreaContentsDataSelection` has two
+  fields, `Contents` and `HasFeatures`.
 - **Found on the way**: the stairs commit left the integration tier's `AreaAsserter` unaware of
   `Entrance/Exit`, which failed a random run (stairs up from level 1); fixed in its own commit.
 

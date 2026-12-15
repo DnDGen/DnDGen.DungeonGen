@@ -10,22 +10,20 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class ContentsGenerator(IPercentileDataSelector<AreaContentsDataSelection> contentsSelector, Dice dice, IPercentileSelector percentileSelector, JustInTimeFactory justInTimeFactory) : IContentsGenerator
+    internal class ContentsGenerator(IPercentileDataSelector<AreaContentsDataSelection> contentsSelector, IPercentileDataSelector<FeatureQuantityDataSelection> featureQuantitySelector, Dice dice, IPercentileSelector percentileSelector, JustInTimeFactory justInTimeFactory) : IContentsGenerator
     {
         public Contents Generate(int partyLevel)
         {
             var selection = contentsSelector.SelectFrom(Config.Name, TableNameConstants.Contents);
-            var minorFeatureQuantity = dice.Roll(selection.MinorFeatureQuantity).AsSum<int>();
-            var majorFeatureQuantity = dice.Roll(selection.MajorFeatureQuantity).AsSum<int>();
 
             var miscellaneousContents = new List<string>();
             miscellaneousContents.AddRange(selection.Contents);
 
-            var minorFeatures = GetFeatures(minorFeatureQuantity, TableNameConstants.MinorFeatures);
-            miscellaneousContents.AddRange(minorFeatures);
-
-            var majorFeatures = GetFeatures(majorFeatureQuantity, TableNameConstants.MajorFeatures);
-            miscellaneousContents.AddRange(majorFeatures);
+            if (selection.HasFeatures)
+            {
+                var features = GetFeatures();
+                miscellaneousContents.AddRange(features);
+            }
 
             var contents = new Contents { Miscellaneous = miscellaneousContents };
 
@@ -44,6 +42,23 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
             }
 
             return contents;
+        }
+
+        private List<string> GetFeatures()
+        {
+            var featureQuantities = featureQuantitySelector.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities);
+            var minorFeatureQuantity = dice.Roll(featureQuantities.MinorFeatureQuantity).AsSum<int>();
+            var majorFeatureQuantity = dice.Roll(featureQuantities.MajorFeatureQuantity).AsSum<int>();
+
+            var features = new List<string>();
+
+            var minorFeatures = GetFeatures(minorFeatureQuantity, TableNameConstants.MinorFeatures);
+            features.AddRange(minorFeatures);
+
+            var majorFeatures = GetFeatures(majorFeatureQuantity, TableNameConstants.MajorFeatures);
+            features.AddRange(majorFeatures);
+
+            return features;
         }
 
         private IEnumerable<string> GetFeatures(int quantity, string tableName)

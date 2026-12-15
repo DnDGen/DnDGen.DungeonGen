@@ -19,6 +19,8 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         private IContentsGenerator contentsGenerator;
         private Mock<IPercentileDataSelector<AreaContentsDataSelection>> mockContentsSelector;
         private AreaContentsDataSelection selectedContents;
+        private Mock<IPercentileDataSelector<FeatureQuantityDataSelection>> mockFeatureQuantitySelector;
+        private FeatureQuantityDataSelection selectedFeatureQuantities;
         private Mock<Dice> mockDice;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ITreasureGenerator> mockTreasureGenerator;
@@ -28,16 +30,28 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         public void Setup()
         {
             mockContentsSelector = new Mock<IPercentileDataSelector<AreaContentsDataSelection>>();
+            mockFeatureQuantitySelector = new Mock<IPercentileDataSelector<FeatureQuantityDataSelection>>();
             mockDice = new Mock<Dice>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            contentsGenerator = new ContentsGenerator(mockContentsSelector.Object, mockDice.Object, mockPercentileSelector.Object, mockJustInTimeFactory.Object);
+            contentsGenerator = new ContentsGenerator(mockContentsSelector.Object, mockFeatureQuantitySelector.Object, mockDice.Object, mockPercentileSelector.Object, mockJustInTimeFactory.Object);
             selectedContents = new AreaContentsDataSelection();
+            selectedFeatureQuantities = new FeatureQuantityDataSelection();
 
             mockContentsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Contents)).Returns(selectedContents);
+            mockFeatureQuantitySelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities)).Returns(selectedFeatureQuantities);
             mockJustInTimeFactory.Setup(f => f.Build<ITreasureGenerator>()).Returns(mockTreasureGenerator.Object);
             mockDice.SetUpRoll("0", 0);
+        }
+
+        private void SetUpFeatureQuantities(int minorFeatureQuantity, int majorFeatureQuantity)
+        {
+            selectedContents.HasFeatures = true;
+            selectedFeatureQuantities.MinorFeatureQuantity = "minor roll";
+            selectedFeatureQuantities.MajorFeatureQuantity = "major roll";
+            mockDice.SetUpRoll("minor roll", minorFeatureQuantity);
+            mockDice.SetUpRoll("major roll", majorFeatureQuantity);
         }
 
         private void SetUpFeatures(string tableName, string feature)
@@ -85,8 +99,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void Generate_MinorFeatureQuantity_AddsThatManyMinorFeatures()
         {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            mockDice.SetUpRoll("minor roll", 600);
+            SetUpFeatureQuantities(600, 0);
             SetUpNumberedFeatures(TableNameConstants.MinorFeatures, "minor feature");
 
             var contents = contentsGenerator.Generate(9266);
@@ -98,8 +111,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void Generate_MajorFeatureQuantity_AddsThatManyMajorFeatures()
         {
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("major roll", 42);
+            SetUpFeatureQuantities(0, 42);
             SetUpNumberedFeatures(TableNameConstants.MajorFeatures, "major feature");
 
             var contents = contentsGenerator.Generate(9266);
@@ -111,10 +123,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void Generate_MinorAndMajorFeatureQuantities_AddsMinorThenMajorFeatures()
         {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", 600);
-            mockDice.SetUpRoll("major roll", 42);
+            SetUpFeatureQuantities(600, 42);
             SetUpNumberedFeatures(TableNameConstants.MinorFeatures, "minor feature");
             SetUpNumberedFeatures(TableNameConstants.MajorFeatures, "major feature");
 
@@ -129,10 +138,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         public void Generate_ContentsAndFeatures_ReturnsContentsThenMinorThenMajorFeatures()
         {
             selectedContents.Contents = ["stuff"];
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", 1);
-            mockDice.SetUpRoll("major roll", 1);
+            SetUpFeatureQuantities(1, 1);
             SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
             SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
@@ -141,15 +147,47 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             Assert.That(contents.Miscellaneous, Is.EqualTo(["stuff", "minor feature", "major feature"]));
         }
 
+        [Test]
+        public void Generate_RowWithoutFeatures_AddsNoFeatures()
+        {
+            selectedContents.HasFeatures = false;
+            selectedFeatureQuantities.MinorFeatureQuantity = "minor roll";
+            selectedFeatureQuantities.MajorFeatureQuantity = "major roll";
+            mockDice.SetUpRoll("minor roll", 2);
+            mockDice.SetUpRoll("major roll", 2);
+            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
+            SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
+
+            var contents = contentsGenerator.Generate(9266);
+
+            Assert.That(contents.IsEmpty, Is.True);
+            mockFeatureQuantitySelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities), Times.Never);
+        }
+
+        [Test]
+        public void Generate_CalledTwice_SelectsTheFeatureQuantitiesAgain()
+        {
+            selectedContents.HasFeatures = true;
+            var firstQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "first roll" };
+            var secondQuantities = new FeatureQuantityDataSelection { MinorFeatureQuantity = "second roll" };
+            mockFeatureQuantitySelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities)).Returns(firstQuantities).Returns(secondQuantities);
+            mockDice.SetUpRoll("first roll", 1);
+            mockDice.SetUpRoll("second roll", 3);
+            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
+
+            var first = contentsGenerator.Generate(9266);
+            var second = contentsGenerator.Generate(9266);
+
+            Assert.That(first.Miscellaneous.Count(), Is.EqualTo(1));
+            Assert.That(second.Miscellaneous.Count(), Is.EqualTo(3));
+        }
+
         [TestCase(0)]
         [TestCase(-1)]
         [TestCase(-9266)]
         public void Generate_MinorFeatureQuantityOfZeroOrLess_AddsNoMinorFeaturesAndStillAddsMajorFeatures(int quantity)
         {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", quantity);
-            mockDice.SetUpRoll("major roll", 2);
+            SetUpFeatureQuantities(quantity, 2);
             SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
             SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
@@ -163,10 +201,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(-9266)]
         public void Generate_MajorFeatureQuantityOfZeroOrLess_AddsNoMajorFeaturesAndStillAddsMinorFeatures(int quantity)
         {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", 2);
-            mockDice.SetUpRoll("major roll", quantity);
+            SetUpFeatureQuantities(2, quantity);
             SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
             SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
@@ -178,10 +213,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [Test]
         public void Generate_DuplicateFeatures_KeepsEveryFeature()
         {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", 90210);
-            mockDice.SetUpRoll("major roll", 42);
+            SetUpFeatureQuantities(90210, 42);
             SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
             SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
@@ -190,20 +222,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             Assert.That(contents.Miscellaneous.Count(), Is.EqualTo(90252));
             Assert.That(contents.Miscellaneous.Count(m => m == "minor feature"), Is.EqualTo(90210));
             Assert.That(contents.Miscellaneous.Count(m => m == "major feature"), Is.EqualTo(42));
-        }
-
-        [Test]
-        public void Generate_CalledTwice_RollsTheQuantitiesAgain()
-        {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            mockDice.SetUpRollSequence("minor roll", 1, 3);
-            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
-
-            var first = contentsGenerator.Generate(9266);
-            var second = contentsGenerator.Generate(9266);
-
-            Assert.That(first.Miscellaneous.Count(), Is.EqualTo(1));
-            Assert.That(second.Miscellaneous.Count(), Is.EqualTo(3));
         }
 
         [Test]

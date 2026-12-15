@@ -19,6 +19,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.DungeonAreaFromDoor, "DungeonAreaFromDoor")]
         [TestCase(TableNameConstants.ExitDirection, "ExitDirection")]
         [TestCase(TableNameConstants.ExitLocation, "ExitLocation")]
+        [TestCase(TableNameConstants.FeatureQuantities, "FeatureQuantities")]
         [TestCase(TableNameConstants.GalleryStairs, "GalleryStairs")]
         [TestCase(TableNameConstants.Halls, "Halls")]
         [TestCase(TableNameConstants.LakeContents, "LakeContents")]

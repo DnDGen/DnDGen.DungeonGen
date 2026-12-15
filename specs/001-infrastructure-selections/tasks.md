@@ -444,6 +444,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Exits (commit 9) | 100% (948 of 948) | blocks 100%, 0 not covered | 656 unit, 29 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of each exit generator caught; no `Width--` left |
 
+| Features fix (after commit 9) | 100% (974 of 974) | blocks 100%, 0 not covered | 673 unit, 30 IoC, 596 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the contents generator caught |
+
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
 330, 21, 565, 1, 2.

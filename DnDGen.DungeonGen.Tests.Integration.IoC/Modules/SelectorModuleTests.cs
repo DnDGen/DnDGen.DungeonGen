@@ -40,6 +40,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void FeatureQuantityDataPercentileSelector_Resolves_AsNewInstance()
+        {
+            AssertInstanceOf<IPercentileDataSelector<FeatureQuantityDataSelection>>();
+        }
+
+        [Test]
         public void DoorDataPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IPercentileDataSelector<DoorDataSelection>>();

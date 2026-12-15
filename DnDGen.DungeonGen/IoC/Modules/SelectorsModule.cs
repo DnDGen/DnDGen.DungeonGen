@@ -14,6 +14,7 @@ namespace DnDGen.DungeonGen.IoC.Modules
             Kernel.BindDataSelection<AreaContentsDataSelection>();
             Kernel.BindDataSelection<AreaDataSelection>();
             Kernel.BindDataSelection<DoorDataSelection>();
+            Kernel.BindDataSelection<FeatureQuantityDataSelection>();
             Kernel.BindDataSelection<ExitDataSelection>();
             Kernel.BindDataSelection<StairsDataSelection>();
             Kernel.BindDataSelection<TrapDataSelection>();

@@ -74,13 +74,19 @@ field has one meaning, and a row sets only the fields its kind uses.
 | `LevelChange` | int | length (negative is up) |
 | `DeadEndChance` | int | width (a percent) |
 
-## AreaContentsDataSelection (`SectionCount` 3)
+## AreaContentsDataSelection (`SectionCount` 2)
 
 | Field | Type | Was |
 |---|---|---|
 | `Contents` | `IEnumerable<string>` | contents |
-| `MinorFeatureQuantity` | string (a roll) | length |
-| `MajorFeatureQuantity` | string (a roll) | width |
+| `HasFeatures` | bool | (new) the row had `1d6-2` and `1d8-4` feature rolls in length and width |
+
+## FeatureQuantityDataSelection (`SectionCount` 2)
+
+| Field | Type | Was |
+|---|---|---|
+| `MinorFeatureQuantity` | string (a roll) | (new table, DMG Table 3-18 features: 1-40 `1d4`) |
+| `MajorFeatureQuantity` | string (a roll) | (41-80 `1d4`; 81-100 both) |
 
 ## ExitDataSelection (`SectionCount` 3)
 

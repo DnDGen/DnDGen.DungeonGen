@@ -15,6 +15,7 @@
         public const string DungeonAreaFromDoor = "DungeonAreaFromDoor";
         public const string ExitDirection = "ExitDirection";
         public const string ExitLocation = "ExitLocation";
+        public const string FeatureQuantities = "FeatureQuantities";
         public const string GalleryStairs = "GalleryStairs";
         public const string Halls = "Halls";
         public const string LakeContents = "LakeContents";

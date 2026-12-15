@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using NUnit.Framework;
@@ -21,14 +21,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         public void Constructor_Default_InitializesEmptySelection()
         {
             Assert.That(selection.Contents, Is.Empty);
-            Assert.That(selection.MinorFeatureQuantity, Is.EqualTo("0"));
-            Assert.That(selection.MajorFeatureQuantity, Is.EqualTo("0"));
+            Assert.That(selection.HasFeatures, Is.False);
         }
 
         [Test]
-        public void SectionCount_Default_IsThree()
+        public void SectionCount_Default_IsTwo()
         {
-            Assert.That(selection.SectionCount, Is.EqualTo(3));
+            Assert.That(selection.SectionCount, Is.EqualTo(2));
         }
 
         [Test]
@@ -42,79 +41,73 @@ namespace DnDGen.DungeonGen.Tests.Unit.Selectors.Selections
         {
             get
             {
-                yield return new TestCaseData(new string[0], "0", "0");
-                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter }, "0", "0");
-                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure }, "0", "0");
-                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, "0", "0");
-                yield return new TestCaseData(new[] { "my contents", "more contents" }, "0", "0");
-                yield return new TestCaseData(new string[0], "1d6-2", "0");
-                yield return new TestCaseData(new string[0], "0", "1d8-4");
-                yield return new TestCaseData(new string[0], "9266", "90210");
-                yield return new TestCaseData(new string[0], "1d12*5+250", "1d12*5+350");
-                yield return new TestCaseData(new[] { ContentsTypeConstants.Treasure }, "1d6-2", "1d8-4");
+                yield return new TestCaseData(new string[0], false);
+                yield return new TestCaseData(new string[0], true);
+                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter }, false);
+                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter }, true);
+                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure }, false);
+                yield return new TestCaseData(new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, true);
+                yield return new TestCaseData(new[] { "my contents", "more contents" }, true);
             }
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void Map_FromString_ReturnsSelection(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        public void Map_FromString_ReturnsSelection(string[] contents, bool hasFeatures)
         {
-            var data = BuildData(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var data = BuildData(contents, hasFeatures);
 
             var newSelection = AreaContentsDataSelection.Map(data);
-            AssertSelection(newSelection, contents, minorFeatureQuantity, majorFeatureQuantity);
+            AssertSelection(newSelection, contents, hasFeatures);
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void Map_FromSelection_ReturnsString(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        public void Map_FromSelection_ReturnsString(string[] contents, bool hasFeatures)
         {
-            var newSelection = BuildSelection(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var newSelection = BuildSelection(contents, hasFeatures);
 
             var data = AreaContentsDataSelection.Map(newSelection);
-            var expected = BuildData(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var expected = BuildData(contents, hasFeatures);
             Assert.That(data, Is.EqualTo(expected));
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapTo_SplitData_ReturnsSelection(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        public void MapTo_SplitData_ReturnsSelection(string[] contents, bool hasFeatures)
         {
-            var data = BuildData(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var data = BuildData(contents, hasFeatures);
 
             var newSelection = selection.MapTo(data);
-            AssertSelection(newSelection, contents, minorFeatureQuantity, majorFeatureQuantity);
+            AssertSelection(newSelection, contents, hasFeatures);
         }
 
         [TestCaseSource(nameof(AllSelections))]
-        public void MapFrom_Selection_ReturnsSplitData(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        public void MapFrom_Selection_ReturnsSplitData(string[] contents, bool hasFeatures)
         {
-            var newSelection = BuildSelection(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var newSelection = BuildSelection(contents, hasFeatures);
 
             var data = selection.MapFrom(newSelection);
-            var expected = BuildData(contents, minorFeatureQuantity, majorFeatureQuantity);
+            var expected = BuildData(contents, hasFeatures);
             Assert.That(data, Is.EqualTo(expected));
         }
 
-        private string[] BuildData(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        private string[] BuildData(string[] contents, bool hasFeatures)
         {
             var data = new string[selection.SectionCount];
             data[DataIndexConstants.AreaContentsData.Contents] = string.Join(AreaContentsDataSelection.Delimiter, contents);
-            data[DataIndexConstants.AreaContentsData.MinorFeatureQuantity] = minorFeatureQuantity;
-            data[DataIndexConstants.AreaContentsData.MajorFeatureQuantity] = majorFeatureQuantity;
+            data[DataIndexConstants.AreaContentsData.HasFeatures] = hasFeatures.ToString();
 
             return data;
         }
 
-        private static AreaContentsDataSelection BuildSelection(string[] contents, string minorFeatureQuantity, string majorFeatureQuantity) => new()
+        private static AreaContentsDataSelection BuildSelection(string[] contents, bool hasFeatures) => new()
         {
             Contents = contents,
-            MinorFeatureQuantity = minorFeatureQuantity,
-            MajorFeatureQuantity = majorFeatureQuantity,
+            HasFeatures = hasFeatures,
         };
 
-        private static void AssertSelection(AreaContentsDataSelection actual, string[] contents, string minorFeatureQuantity, string majorFeatureQuantity)
+        private static void AssertSelection(AreaContentsDataSelection actual, string[] contents, bool hasFeatures)
         {
             Assert.That(actual.Contents, Is.EqualTo(contents));
-            Assert.That(actual.MinorFeatureQuantity, Is.EqualTo(minorFeatureQuantity));
-            Assert.That(actual.MajorFeatureQuantity, Is.EqualTo(majorFeatureQuantity));
+            Assert.That(actual.HasFeatures, Is.EqualTo(hasFeatures));
         }
     }
 }

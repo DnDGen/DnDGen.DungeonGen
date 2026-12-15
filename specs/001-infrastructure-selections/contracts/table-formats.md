@@ -69,8 +69,9 @@ Rows are `Descriptor@Roll`; the descriptor table's entries are area rows (`Type@
 
 ## Area contents rows (`Contents`)
 
-`Contents@MinorFeatureQuantity@MajorFeatureQuantity`: `@@Encounter|Treasure@1d6-2@1d8-4` becomes
-`Encounter|Treasure@1d6-2@1d8-4`; the empty row `@@@0@0` becomes `@0@0`.
+`Contents@HasFeatures`: `Encounter|Treasure@True` (a row with features), `@False` (nothing, 83-100).
+Feature quantities are in their own table, `FeatureQuantities`, `MinorFeatureQuantity@MajorFeatureQuantity`:
+`1d4@0` (1-40), `0@1d4` (41-80), `1d4@1d4` (81-100).
 
 ## Exit rows (`RoomExits`, `ChamberExits`)
 
