@@ -6,7 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
     [TestFixture]
     public class MidLevelTrapsTests : TrapPercentileTests
     {
-        //INFO: Source: DMG 3.5, Table 3-20: Random Traps CR 4-6 (p. 82) for the traps and their percentile ranges, and Sample Traps (pp. 71-72) for their stats.
+        //INFO: Source: DMG 3.5, Table 3-20: Random Traps CR 4-6 (p. 82) for the traps and their percentile ranges, and Sample Traps (pp. 71-73) for their stats.
         protected override string tableName => TableNameConstants.MidLevelTraps;
 
         [Test]

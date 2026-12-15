@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class MajorFeaturesTests : PercentileTests
     {
+        //INFO: Source: DMG 3.5, Table 3-11: Major Features and Furnishings (p. 65).
+        //INFO: Differs from the book: some names are reworded, for example "Hay (pile)" is "Pile of hay".
         protected override string tableName
         {
             get

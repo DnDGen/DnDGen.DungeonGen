@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Helpers;
@@ -9,6 +9,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class StairsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VI: Stairs (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: it has no "up dead end" or "down dead end" rows (9 and 10, each with a 1 in 6 chance of a chute) and no "chimney down 2 levels" row (13). "Down 1 level", "up 1 level", and "trap door down 1 level" each have 5% more than the book.
         protected override string tableName => TableNameConstants.Stairs;
 
         [Test]

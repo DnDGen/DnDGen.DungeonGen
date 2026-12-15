@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class ExitLocationTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.D: Exit Location (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
         protected override string tableName
         {
             get

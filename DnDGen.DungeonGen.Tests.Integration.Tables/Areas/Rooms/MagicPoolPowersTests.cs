@@ -7,6 +7,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class MagicPoolPowersTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.C: Magic Pools (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: gold to platinum is 1-11 and gold to lead is 12-20 (22% and 18% of this table); here each is 20%, and lead comes first.
         protected override string tableName
         {
             get

@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class LakesTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.B: Lakes (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). An enchanted lake has a monster 90% of the time (the table's footnote), so it is split into two rows.
         protected override string tableName => TableNameConstants.Lakes;
 
         [Test]

@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
     [TestFixture]
     public class TreasureConcealmentTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.J: Treasure Is Hidden By/In (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: its 16-20 result (25%), "in a secret room nearby", is 10% here, and the other 15% is not hidden.
         protected override string tableName
         {
             get

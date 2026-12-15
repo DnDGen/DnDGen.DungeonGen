@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
     [TestFixture]
     public class TreasureContainersTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.H: Treasure Is Contained In (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). "Loose" is no container.
         protected override string tableName
         {
             get

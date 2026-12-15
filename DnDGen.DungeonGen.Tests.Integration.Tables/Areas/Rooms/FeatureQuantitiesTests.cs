@@ -8,6 +8,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class FeatureQuantitiesTests : PercentileTests
     {
+        //INFO: Source: DMG 3.5, Table 3-18: Random Room Contents, the "Features" note (p. 78): 1d4 minor features (01-40), 1d4 major features (41-80), or both (81-100).
         protected override string tableName => TableNameConstants.FeatureQuantities;
 
         [Test]

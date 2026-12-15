@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class StreamCrossingTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage, footnote ** (p. 170): a stream is bridged 75% of the time and is an obstacle 25%.
         protected override string tableName
         {
             get

@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
 {
     public class ChambersTests : AreaPercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V: Chambers and Rooms Shape and Size, chamber column (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
         protected override string tableName => TableNameConstants.Chambers;
 
         [Test]

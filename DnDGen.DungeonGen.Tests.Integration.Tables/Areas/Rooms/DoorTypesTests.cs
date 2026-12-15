@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.Infrastructure.Helpers;
@@ -9,6 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class DoorTypesTests : PercentileTests
     {
+        //INFO: Source: DMG 3.5, Table 3-17: Random Door Types (p. 78).
         protected override string tableName => TableNameConstants.DoorTypes;
 
         [Test]

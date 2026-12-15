@@ -7,6 +7,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class CavesTests : AreaPercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII: Caves and Caverns (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: the 15-16 cavern is 120' x 150' in the book and 125' x 150' here, and the mammoth cavern is 250'-300' by 350'-400' in the book and 1d12*5+250 by 1d12*5+350 (255-310 by 355-410) here.
         protected override string tableName => TableNameConstants.Caves;
 
         [Test]

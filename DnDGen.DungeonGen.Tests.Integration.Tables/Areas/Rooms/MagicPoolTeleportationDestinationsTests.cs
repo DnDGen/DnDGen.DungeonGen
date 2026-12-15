@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class MagicPoolTeleportationDestinationsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.C: Magic Pools, the transporter pool's destination (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: "elsewhere on the level" and "1 level down" are each split into a same-every-time and a different-every-time result.
         protected override string tableName
         {
             get

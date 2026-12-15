@@ -7,6 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class GalleryStairsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage, footnote * (p. 170): stairs up to the gallery are at the end of the passage (1-15) or the beginning (16-20).
         protected override string tableName
         {
             get

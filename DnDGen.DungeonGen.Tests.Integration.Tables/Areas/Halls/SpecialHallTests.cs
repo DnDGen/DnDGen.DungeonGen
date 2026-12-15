@@ -7,6 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class SpecialHallTests : AreaPercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). A hall's length here is the width of the river, stream, or chasm plus 20.
         protected override string tableName
         {
             get

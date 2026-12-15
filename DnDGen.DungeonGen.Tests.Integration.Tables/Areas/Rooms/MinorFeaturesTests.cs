@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class MinorFeaturesTests : PercentileTests
     {
+        //INFO: Source: DMG 3.5, Table 3-12: Minor Features and Furnishings (p. 66).
+        //INFO: Differs from the book: some names are reworded, for example "Bones (humanoid)" is "Humanoid bones".
         protected override string tableName
         {
             get

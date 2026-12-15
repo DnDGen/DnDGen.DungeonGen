@@ -6,6 +6,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class SpecialAreaSizesTests : AreaPercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.B: Unusual Size (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). The last row is "roll again and add the result to the 2,000 sq. ft. row".
         protected override string tableName => TableNameConstants.SpecialAreaSizes;
 
         [Test]

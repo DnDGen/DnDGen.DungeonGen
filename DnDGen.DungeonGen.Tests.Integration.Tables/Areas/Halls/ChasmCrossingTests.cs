@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class ChasmCrossingTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage, footnote **** (p. 170): a chasm is bridged 50%, has a jumping place 5'-10' wide 25%, and is an obstacle 25%.
+        //INFO: Differs from the book: there is no obstacle row, so the bridge row has 75% (the book's bridge 50% and obstacle 25%).
         protected override string tableName
         {
             get

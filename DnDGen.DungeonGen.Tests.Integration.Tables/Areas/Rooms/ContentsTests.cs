@@ -9,6 +9,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class ContentsTests : PercentileTests
     {
+        //INFO: Source: DMG 3.5, Table 3-18: Random Room Contents (p. 78).
+        //INFO: Differs from the book: its "hidden treasure" results are "Treasure" here.
         protected override string tableName => TableNameConstants.Contents;
 
         [Test]

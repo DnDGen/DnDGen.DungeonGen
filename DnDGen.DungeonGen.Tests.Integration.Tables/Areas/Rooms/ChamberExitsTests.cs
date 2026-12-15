@@ -9,6 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class ChamberExitsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.C: Number of Exits (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). The last row is a passage for a room and a door for a chamber.
         protected override string tableName => TableNameConstants.ChamberExits;
 
         [Test]

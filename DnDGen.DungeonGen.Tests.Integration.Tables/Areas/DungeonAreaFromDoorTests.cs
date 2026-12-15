@@ -6,6 +6,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
     [TestFixture]
     public class DungeonAreaFromDoorTests : TypeAndAmountPercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table II: Doors, "Space Beyond Door Is" (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: Differs from the book: its "45 degrees ahead/behind" and "45 degrees behind/ahead" rows are "Hall, 45 degrees left" and "Hall, 45 degrees right" here.
         protected override string tableName => TableNameConstants.DungeonAreaFromDoor;
 
         [Test]
