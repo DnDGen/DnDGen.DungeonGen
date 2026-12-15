@@ -7,7 +7,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
     public class TreasureConcealmentTests : PercentileTests
     {
         //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.J: Treasure Is Hidden By/In (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
-        //INFO: Differs from the book: its 16-20 result (25%), "in a secret room nearby", is 10% here, and the other 15% is not hidden.
         protected override string tableName
         {
             get
@@ -28,8 +27,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Treasures
         [TestCase(51, 55, "Under a heap of trash/dung")]
         [TestCase(56, 65, "Under a loose stone in the floor")]
         [TestCase(66, 75, "Behind a loose stone in the wall")]
-        [TestCase(76, 85, "In a secret room nearby")]
-        [TestCase(86, 100, "")]
+        [TestCase(76, 100, "In a secret room nearby")]
         public void TreasureConcealment_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

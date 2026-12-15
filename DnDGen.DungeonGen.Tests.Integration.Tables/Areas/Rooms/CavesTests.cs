@@ -23,7 +23,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         public void Caves_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
             => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
 
-        [TestCase(91, 100, AreaTypeConstants.Cave, new string[0], new[] { ContentsTypeConstants.Lake }, "1d11*5+245", "1d11*5+345")]
+        [TestCase(91, 100, AreaTypeConstants.Cave, new string[0], new[] { ContentsTypeConstants.Lake }, "1d6*10+240", "1d6*10+340")]
         public void Caves_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, string length, string width)
             => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
