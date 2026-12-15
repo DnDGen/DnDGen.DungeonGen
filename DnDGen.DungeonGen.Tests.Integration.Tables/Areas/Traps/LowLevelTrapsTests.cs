@@ -12,7 +12,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Traps
         public void LowLevelTraps_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 3, "Basic arrow trap", 1, 20, 20, "Mechanical", "proximity trigger", "manual reset", "BA +10 ranged, 1d6 arrow damage, crit x3")]
-        [TestCase(4, 6, "Camouflaged pit trap", 1, 20, 23, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "10' deep, 1d6 fall damage")]
+        [TestCase(4, 6, "Camouflaged pit trap", 1, 24, 20, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "10' deep, 1d6 fall damage")]
         [TestCase(7, 9, "Deeper pit trap", 1, 20, 23, "Mechanical", "location trigger", "manual reset", "DC 20 Reflex save avoids", "20' deep, 2d6 fall damage", "multiple targets: first 2 within 5'")]
         [TestCase(10, 11, "Touchable surface smeared with contact poison", 1, 19, 19, "Mechanical", "touch trigger, attached", "manual reset", "poison: carrion crawler brain juice, DC 13 Fortitude save, primary is paralysis for 2d6 rounds, no secondary damage")]
         [TestCase(12, 14, "Fusillade of darts", 1, 14, 20, "Mechanical", "location trigger", "manual reset", "BA +10 ranged, 1d4+1 dart damage", "multiple targets: 1d4 darts at each target within 5'")]

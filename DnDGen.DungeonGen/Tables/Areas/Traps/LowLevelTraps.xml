@@ -8,7 +8,7 @@
     </percentile>
   <percentile>
     <lower>4</lower>
-    <content>Camouflaged pit trap@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|10' deep, 1d6 fall damage@1@20@23</content>
+    <content>Camouflaged pit trap@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|10' deep, 1d6 fall damage@1@24@20</content>
     <upper>6</upper>
   </percentile>
   <percentile>
