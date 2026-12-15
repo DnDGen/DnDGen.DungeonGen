@@ -7,7 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
     public class DungeonAreaFromHallTests : TypeAndAmountPercentileTests
     {
         //INFO: Source: AD&D 1st edition DMG, Appendix A, Table I: Periodic Check (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
-        //INFO: Differs from the book: the book checks the table again after a door, which can place more doors; here a door result gives 1d3 doors (the 2013 code placed up to one per wall).
+        //INFO: Differs from the book: after a door, the book checks this table again, and each check has a 3 in 20 chance of another door. Here a door result gives 1d3 doors.
         protected override string tableName => TableNameConstants.DungeonAreaFromHall;
 
         [Test]

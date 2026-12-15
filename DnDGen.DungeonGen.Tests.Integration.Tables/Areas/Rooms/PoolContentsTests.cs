@@ -9,6 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class PoolContentsTests : CollectionTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.A: Pools (p. 172): no pool, pool with no monster, pool with a monster, pool with a monster and treasure, or a magic pool (Table VIII.C).
         protected override string tableName => TableNameConstants.PoolContents;
 
         [Test]

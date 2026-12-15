@@ -18,7 +18,7 @@
   </percentile>
   <percentile>
     <lower>4</lower>
-    <content>Bale of straw</content>
+    <content>Bale (straw)</content>
     <upper>4</upper>
   </percentile>
   <percentile>
@@ -48,12 +48,12 @@
   </percentile>
   <percentile>
     <lower>10</lower>
-    <content>Humanoid bones</content>
+    <content>Bones (humanoid)</content>
     <upper>10</upper>
   </percentile>
   <percentile>
     <lower>11</lower>
-    <content>Nonhumanoid bones</content>
+    <content>Bones (nonhumanoid)</content>
     <upper>11</upper>
   </percentile>
   <percentile>
@@ -103,7 +103,7 @@
   </percentile>
   <percentile>
     <lower>21</lower>
-    <content>Playing cards</content>
+    <content>Cards (playing cards)</content>
     <upper>21</upper>
   </percentile>
   <percentile>
@@ -138,12 +138,12 @@
   </percentile>
   <percentile>
     <lower>28</lower>
-    <content>Adventurer's corpse</content>
+    <content>Corpse (adventurer)</content>
     <upper>28</upper>
   </percentile>
   <percentile>
     <lower>29</lower>
-    <content>Monster's corpse</content>
+    <content>Corpse (monster)</content>
     <upper>29</upper>
   </percentile>
   <percentile>
@@ -188,12 +188,12 @@
   </percentile>
   <percentile>
     <lower>38</lower>
-    <content>Broken equipment</content>
+    <content>Equipment (broken)</content>
     <upper>38</upper>
   </percentile>
   <percentile>
     <lower>39</lower>
-    <content>Usable equipment</content>
+    <content>Equipment (usable)</content>
     <upper>39</upper>
   </percentile>
   <percentile>
@@ -208,12 +208,12 @@
   </percentile>
   <percentile>
     <lower>42</lower>
-    <content>Spoiled foodstuffs</content>
+    <content>Foodstuffs (spoiled)</content>
     <upper>42</upper>
   </percentile>
   <percentile>
     <lower>43</lower>
-    <content>Edible foodstuffs</content>
+    <content>Foodstuffs (edible)</content>
     <upper>43</upper>
   </percentile>
   <percentile>
@@ -303,12 +303,12 @@
   </percentile>
   <percentile>
     <lower>61</lower>
-    <content>Animal nest</content>
+    <content>Nest (animal)</content>
     <upper>61</upper>
   </percentile>
   <percentile>
     <lower>62</lower>
-    <content>Unidentifiable odor</content>
+    <content>Odor (unidentifiable)</content>
     <upper>62</upper>
   </percentile>
   <percentile>
@@ -318,7 +318,7 @@
   </percentile>
   <percentile>
     <lower>64</lower>
-    <content>Scented oil</content>
+    <content>Oil (scented)</content>
     <upper>64</upper>
   </percentile>
   <percentile>
@@ -338,7 +338,7 @@
   </percentile>
   <percentile>
     <lower>68</lower>
-    <content>Smoking pipe</content>
+    <content>Pipe (smoking pipe)</content>
     <upper>68</upper>
   </percentile>
   <percentile>
@@ -363,7 +363,7 @@
   </percentile>
   <percentile>
     <lower>73</lower>
-    <content>Puddle of water</content>
+    <content>Puddle (water)</content>
     <upper>73</upper>
   </percentile>
   <percentile>
@@ -408,12 +408,12 @@
   </percentile>
   <percentile>
     <lower>82</lower>
-    <content>Nonmagical scroll</content>
+    <content>Scroll (nonmagical)</content>
     <upper>82</upper>
   </percentile>
   <percentile>
     <lower>83</lower>
-    <content>Empty scroll case</content>
+    <content>Scroll case (empty)</content>
     <upper>83</upper>
   </percentile>
   <percentile>
@@ -428,7 +428,7 @@
   </percentile>
   <percentile>
     <lower>86</lower>
-    <content>Unexplained sound</content>
+    <content>Sound (unexplained)</content>
     <upper>86</upper>
   </percentile>
   <percentile>
@@ -458,7 +458,7 @@
   </percentile>
   <percentile>
     <lower>92</lower>
-    <content>Torch stub</content>
+    <content>Torch (stub)</content>
     <upper>92</upper>
   </percentile>
   <percentile>
@@ -493,12 +493,12 @@
   </percentile>
   <percentile>
     <lower>99</lower>
-    <content>Wood scraps</content>
+    <content>Wood (scraps)</content>
     <upper>99</upper>
   </percentile>
   <percentile>
     <lower>100</lower>
-    <content>Scrawled words</content>
+    <content>Words (scrawled)</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

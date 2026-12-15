@@ -12,6 +12,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
     [TestFixture]
     public class AreaDescriptorsTests : CollectionTests
     {
+        //INFO: Source: Derived from the areas named in AD&D 1st edition DMG, Appendix A, Table I: Periodic Check and Table II: Doors (p. 170): the hall, door, side passage, turn, chamber, room, stairs, and dead end results, with the width and length each is generated with.
         protected override string tableName => TableNameConstants.AreaDescriptors;
 
         [Test]

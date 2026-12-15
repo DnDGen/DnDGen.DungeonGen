@@ -28,7 +28,7 @@
     </percentile>
     <percentile>
         <lower>71</lower>
-        <content>Cave@@@125@150</content>
+        <content>Cave@@@120@150</content>
         <upper>80</upper>
     </percentile>
   <percentile>
@@ -38,7 +38,7 @@
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Cave@@Lake@1d12*5+250@1d12*5+350</content>
+    <content>Cave@@Lake@1d11*5+245@1d11*5+345</content>
     <upper>100</upper>
     </percentile>
 </percentiles>

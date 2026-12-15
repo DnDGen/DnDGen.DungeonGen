@@ -9,6 +9,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class LakeContentsTests : CollectionTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.B: Lakes (p. 172), including its footnotes: monsters come from the encounter matrix, and an enchanted lake leads to another dimension, a special temple, or a special map.
         protected override string tableName => TableNameConstants.LakeContents;
 
         [Test]
