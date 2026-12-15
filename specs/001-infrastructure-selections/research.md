@@ -202,6 +202,10 @@ decisions, with what was checked on 2026-12-14.
 - **Decision**: `ExitDataSelection` with `Type` (`Door` or `Hall`), `AreaSizeThreshold` (was length:
   an area bigger than this gets one more exit; `0` means never) and `Quantity` (a roll, was width).
   `RoomExits` and `ChamberExits` have the same shape.
+- **Built (Phase 9)**: both generators take `Dice`, roll `Quantity` once per `Generate` call, and add
+  the extra exit for a big area as a local `quantity++` (no field is changed). The two generators
+  stay separate classes that differ only in their table (two copies, below the rule of three). The
+  boundary was untested before: an area exactly equal to the threshold gets no extra exit.
 
 ## R15: Special area sizes and caves
 

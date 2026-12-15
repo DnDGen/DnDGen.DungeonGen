@@ -29,6 +29,13 @@
             public const int MajorFeatureQuantity = 2;
         }
 
+        internal static class ExitData
+        {
+            public const int Type = 0;
+            public const int AreaSizeThreshold = 1;
+            public const int Quantity = 2;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

@@ -1,37 +1,28 @@
 ﻿using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.Infrastructure.Selectors.Percentiles;
+using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ExitGenerators
 {
-    internal class ChamberExitGenerator : IExitGenerator
+    internal class ChamberExitGenerator(IPercentileDataSelector<ExitDataSelection> exitSelector, IAreaGeneratorFactory areaGeneratorFactory, IPercentileSelector percentileSelector, Dice dice) : IExitGenerator
     {
-        private readonly IAreaPercentileSelector areaPercentileSelector;
-        private readonly IPercentileSelector percentileSelector;
-        private readonly IAreaGeneratorFactory areaGeneratorFactory;
-
-        public ChamberExitGenerator(IAreaPercentileSelector areaPercentileSelector, IAreaGeneratorFactory areaGeneratorFactory, IPercentileSelector percentileSelector)
-        {
-            this.areaPercentileSelector = areaPercentileSelector;
-            this.areaGeneratorFactory = areaGeneratorFactory;
-            this.percentileSelector = percentileSelector;
-        }
-
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment, int length, int width)
         {
-            var selectedExit = areaPercentileSelector.SelectFrom(TableNameConstants.ChamberExits);
+            var selectedExit = exitSelector.SelectFrom(Config.Name, TableNameConstants.ChamberExits);
+            var quantity = dice.Roll(selectedExit.Quantity).AsSum<int>();
 
-            if (selectedExit.Length > 0 && length * width > selectedExit.Length)
-                selectedExit.Width++;
+            if (selectedExit.AreaSizeThreshold > 0 && length * width > selectedExit.AreaSizeThreshold)
+                quantity++;
 
             var exits = new List<Area>();
 
-            while (selectedExit.Width-- > 0)
+            while (quantity-- > 0)
             {
                 var exit = GetExit(dungeonLevel, environment, selectedExit.Type);
                 var additionalDescriptions = GetDescription(exit);

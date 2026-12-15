@@ -46,6 +46,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC.Modules
         }
 
         [Test]
+        public void ExitDataPercentileSelector_Resolves_AsNewInstance()
+        {
+            AssertInstanceOf<IPercentileDataSelector<ExitDataSelection>>();
+        }
+
+        [Test]
         public void StairsDataPercentileSelector_Resolves_AsNewInstance()
         {
             AssertInstanceOf<IPercentileDataSelector<StairsDataSelection>>();

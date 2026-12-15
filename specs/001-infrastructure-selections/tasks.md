@@ -343,17 +343,17 @@ rule is in the conventions above.
 
 ### Tests first
 
-- [ ] T072 [P] [US2] Add `ExitDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, door and hall, threshold 0, 600, 1200, and 1600, quantity `1`, `3`, and `1d4`. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [ ] T073 [P] [US2] Rewrite `RoomExitGeneratorTests.cs` and `ChamberExitGeneratorTests.cs` for the exit selector (threshold met and not met, the area size at the boundary, quantity 0, 1, many); see them fail
-- [ ] T074 [P] [US2] Rewrite `RoomExitsTests.cs` and `ChamberExitsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+- [X] T072 [P] [US2] Add `ExitDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, door and hall, threshold 0, 600, 1200, and 1600, quantity `1`, `3`, and `1d4`. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [X] T073 [P] [US2] Rewrite `RoomExitGeneratorTests.cs` and `ChamberExitGeneratorTests.cs` for the exit selector (threshold met and not met, the area size at the boundary, quantity 0, 1, many); see them fail
+- [X] T074 [P] [US2] Rewrite `RoomExitsTests.cs` and `ChamberExitsTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T075 [US2] Implement `ExitDataSelection` and its indices; bind it
-- [ ] T076 [US2] Change both exit generators to read it, with no `selectedExit.Width++` or `Width--`; the generator tests pass
-- [ ] T077 [US2] Rewrite `RoomExits.xml` and `ChamberExits.xml` with the script; the tables tests pass
-- [ ] T078 [US3] Verify; record the Coverage log row
-- [ ] T079 [US3] Commit and stop: "Read exit rows through ExitDataSelection". Wait for the maintainer's review
+- [X] T075 [US2] Implement `ExitDataSelection` and its indices; bind it
+- [X] T076 [US2] Change both exit generators to read it, with no `selectedExit.Width++` or `Width--`; the generator tests pass
+- [X] T077 [US2] Rewrite `RoomExits.xml` and `ChamberExits.xml` with the script; the tables tests pass
+- [X] T078 [US3] Verify; record the Coverage log row
+- [X] T079 [US3] Commit and stop: "Read exit rows through ExitDataSelection". Wait for the maintainer's review
 
 ## Phase 10: Special area sizes (commit 10) [US1] [US2] [US3]
 
@@ -441,6 +441,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Stairs, surface exit (commit 7 amendment) | 100% (895 of 895) | blocks 100%, 0 not covered | 544 unit, 27 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the stairs logic caught |
 
 | Contents (commit 8) | 100% (923 of 923) | blocks 100%, 0 not covered | 593 unit, 28 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; ten mutations of the contents logic caught |
+
+| Exits (commit 9) | 100% (948 of 948) | blocks 100%, 0 not covered | 656 unit, 29 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of each exit generator caught; no `Width--` left |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
