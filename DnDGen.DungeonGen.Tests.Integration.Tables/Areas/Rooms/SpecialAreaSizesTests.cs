@@ -8,8 +8,8 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class SpecialAreaSizesTests : PercentileTests
     {
-        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.B: Unusual Size (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). The last row is "roll again and add the result to the 2,000 sq. ft. row (if another 15-20, repeat the process, doubling the 2,000 sq. ft. row, and so on)".
-        //INFO: SpecialAreaGenerator reads "doubling" as adding 2,000 for the first roll again, 4,000 for the second, 8,000 for the third, and so on, then the size that ends the rolling. The 2013 code added 2,000 each time.
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table V.B: Unusual Size (p. 171). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%). The last row, 15-20, says "roll again and add result to 9-10 above (if another 15-20 repeat the process, doubling 9-10 above, and so on)". "9-10 above" is the 2,000 sq. ft. row.
+        //INFO: SpecialAreaGenerator adds 2,000 for the first roll again, 4,000 for the second, 8,000 for the third, and so on, then the size that ends the rolling. The book's wording can be read other ways, and the 2013 code added 2,000 every time.
         protected override string tableName => TableNameConstants.SpecialAreaSizes;
 
         [Test]
