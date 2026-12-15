@@ -450,6 +450,134 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             Assert.That(otherDoor.Descriptions, Is.EquivalentTo(["other description", "locked", DescriptionConstants.StraightAhead]));
         }
 
+        private static AreaDataSelection BuildDoorSelection(params string[] descriptions)
+            => new() { Type = AreaTypeConstants.Door, Descriptions = descriptions };
+
+        private static AreaDataSelection BuildNonDoorSelection()
+            => new() { Type = "not a door" };
+
+        [Test]
+        public void GenerateFromHall_DoorFollowedByAnotherDoorCheck_AddsThatDoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, new AreaDataSelection { Type = "area type" }, BuildDoorSelection("second"), BuildNonDoorSelection());
+            mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left").Returns("on the right");
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            Assert.That(areas, Has.Count.EqualTo(3));
+            Assert.That(areas[0], Is.EqualTo(firstDoor));
+            Assert.That(areas[0].Descriptions, Is.EquivalentTo(["first", "on the left"]));
+            Assert.That(areas[1].Type, Is.EqualTo(AreaTypeConstants.Door));
+            Assert.That(areas[1].Descriptions, Is.EquivalentTo(["second", "on the right"]));
+            Assert.That(areas[2].Type, Is.EqualTo(AreaTypeConstants.Hall));
+        }
+
+        [Test]
+        public void GenerateFromHall_DoorFollowedByManyDoorChecks_AddsEveryDoorUntilTheCheckIsNotADoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(
+                TableNameConstants.DungeonAreaFromHall,
+                new AreaDataSelection { Type = "area type" },
+                BuildDoorSelection("second"),
+                BuildDoorSelection("third"),
+                BuildDoorSelection("fourth"),
+                BuildNonDoorSelection());
+            mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("one").Returns("two").Returns("three").Returns("four");
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            var doors = areas.Where(a => a.Type == AreaTypeConstants.Door).ToList();
+            Assert.That(doors, Has.Count.EqualTo(4));
+            Assert.That(doors[1].Descriptions, Is.EquivalentTo(["second", "two"]));
+            Assert.That(doors[2].Descriptions, Is.EquivalentTo(["third", "three"]));
+            Assert.That(doors[3].Descriptions, Is.EquivalentTo(["fourth", "four"]));
+        }
+
+        [Test]
+        public void GenerateFromHall_DoorThatIsNotFollowedByADoorCheck_AddsNoOtherDoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, new AreaDataSelection { Type = "area type" }, BuildNonDoorSelection());
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left");
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            Assert.That(areas.Where(a => a.Type == AreaTypeConstants.Door), Is.EqualTo([firstDoor]));
+        }
+
+        [Test]
+        public void GenerateFromHall_DoorStraightAhead_DoesNotCheckForAnotherDoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, new AreaDataSelection { Type = "area type" }, BuildDoorSelection("second"));
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns(DescriptionConstants.StraightAhead);
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            Assert.That(areas, Is.EqualTo([firstDoor]));
+            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Once);
+        }
+
+        [Test]
+        public void GenerateFromHall_AnotherDoorStraightAhead_StopsCheckingAndAddsNoContinuingHall()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, new AreaDataSelection { Type = "area type" }, BuildDoorSelection("second"), BuildDoorSelection("third"));
+            mockPercentileSelector.SetupSequence(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left").Returns(DescriptionConstants.StraightAhead);
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            Assert.That(areas, Has.Count.EqualTo(2));
+            Assert.That(areas.All(a => a.Type == AreaTypeConstants.Door), Is.True);
+            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromHall), Times.Exactly(2));
+        }
+
+        [Test]
+        public void GenerateFromHall_AnotherDoorWithATrap_GeneratesTheTrapForThatDoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            var trappedDoor = BuildDoorSelection("second");
+            trappedDoor.Contents = [ContentsTypeConstants.Trap];
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromHall, new AreaDataSelection { Type = "area type" }, trappedDoor, BuildNonDoorSelection());
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left");
+
+            var trap = new Trap { Name = "my trap" };
+            mockTrapGenerator.Setup(g => g.Generate(specifications.Level)).Returns(trap);
+
+            var areas = dungeonGenerator.GenerateFromHall(9266, specifications).ToList();
+
+            var secondDoor = areas.Where(a => a.Type == AreaTypeConstants.Door).ElementAt(1);
+            Assert.That(secondDoor.Contents.Traps, Is.EqualTo([trap]));
+        }
+
+        [Test]
+        public void GenerateFromDoor_DoorsOnly_DoesNotCheckForAnotherDoor()
+        {
+            var firstDoor = new Area { Type = AreaTypeConstants.Door, Descriptions = ["first"] };
+            var mockAreaGenerator = SetUpSpecificGenerator();
+            mockAreaGenerator.Setup(g => g.Generate(9266, specifications)).Returns([firstDoor]);
+            SetUpAreaSelections(TableNameConstants.DungeonAreaFromDoor, new AreaDataSelection { Type = "area type" }, BuildDoorSelection("second"));
+            mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.DoorLocations)).Returns("on the left");
+
+            dungeonGenerator.GenerateFromDoor(9266, specifications);
+
+            mockTypeAndAmountSelector.Verify(s => s.SelectFrom(Config.Name, TableNameConstants.DungeonAreaFromDoor), Times.Once);
+        }
+
         [Test]
         public void GenerateFromHall_LoneHall_ResetsWidthToContinueAtTheSameWidth()
         {

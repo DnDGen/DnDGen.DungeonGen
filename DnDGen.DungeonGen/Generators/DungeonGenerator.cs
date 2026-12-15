@@ -5,6 +5,7 @@ using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
+using DnDGen.Infrastructure.Models;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
@@ -88,13 +89,16 @@ namespace DnDGen.DungeonGen.Generators
             foreach (var area in areas)
             {
                 if (doorsAreFromHall && area.Type == AreaTypeConstants.Door)
-                {
-                    var doorLocation = percentileSelector.SelectFrom(Config.Name, TableNameConstants.DoorLocations);
-                    area.Descriptions = area.Descriptions.Union([doorLocation]);
-                }
+                    AddDoorLocation(area);
 
-                area.Contents.Encounters = GenerateEncounters(area, environment);
-                area.Contents.Traps = GenerateTraps(area, environment.Level);
+                GenerateContents(area, environment);
+            }
+
+            if (doorsAreFromHall && tableName == TableNameConstants.DungeonAreaFromHall)
+            {
+                var lastDoor = areas.Last(a => a.Type == AreaTypeConstants.Door);
+                var repeatedDoors = GenerateRepeatedDoors(lastDoor, dungeonLevel, environment, tableName);
+                areas.AddRange(repeatedDoors);
             }
 
             if (doorsAreFromHall && areas.Any(a => a.Descriptions.Contains(DescriptionConstants.StraightAhead)) == false)
@@ -109,9 +113,59 @@ namespace DnDGen.DungeonGen.Generators
             return areas;
         }
 
+        private IEnumerable<Area> GenerateRepeatedDoors(Area lastDoor, int dungeonLevel, EncounterSpecifications environment, string tableName)
+        {
+            var repeatedDoors = new List<Area>();
+
+            while (!lastDoor.Descriptions.Contains(DescriptionConstants.StraightAhead))
+            {
+                var typeAndAmount = typeAndAmountSelector.SelectFrom(Config.Name, tableName);
+                var isDoor = IsDoor(typeAndAmount);
+
+                if (!isDoor)
+                    break;
+
+                var doors = GenerateAreas(typeAndAmount, dungeonLevel, environment, tableName).ToList();
+
+                foreach (var door in doors)
+                {
+                    AddDoorLocation(door);
+                    GenerateContents(door, environment);
+                }
+
+                repeatedDoors.AddRange(doors);
+                lastDoor = doors.Last();
+            }
+
+            return repeatedDoors;
+        }
+
+        private bool IsDoor(TypeAndAmountDataSelection typeAndAmount)
+        {
+            var selection = areaDescriptorSelector.SelectOneFrom(Config.Name, TableNameConstants.AreaDescriptors, typeAndAmount.Type);
+            return selection.Type == AreaTypeConstants.Door;
+        }
+
+        private void AddDoorLocation(Area door)
+        {
+            var doorLocation = percentileSelector.SelectFrom(Config.Name, TableNameConstants.DoorLocations);
+            door.Descriptions = door.Descriptions.Union([doorLocation]);
+        }
+
+        private void GenerateContents(Area area, EncounterSpecifications environment)
+        {
+            area.Contents.Encounters = GenerateEncounters(area, environment);
+            area.Contents.Traps = GenerateTraps(area, environment.Level);
+        }
+
         private IEnumerable<Area> GenerateAreas(int dungeonLevel, EncounterSpecifications environment, string tableName)
         {
             var typeAndAmount = typeAndAmountSelector.SelectFrom(Config.Name, tableName);
+            return GenerateAreas(typeAndAmount, dungeonLevel, environment, tableName);
+        }
+
+        private IEnumerable<Area> GenerateAreas(TypeAndAmountDataSelection typeAndAmount, int dungeonLevel, EncounterSpecifications environment, string tableName)
+        {
             var areas = new List<Area>();
 
             for (var i = 0; i < typeAndAmount.Amount; i++)
