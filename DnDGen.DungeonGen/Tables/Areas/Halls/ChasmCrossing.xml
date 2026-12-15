@@ -2,13 +2,18 @@
 
 <percentiles>
   <percentile>
-        <lower>1</lower>
-        <content>Jumping place 1d6+4 feet across</content>
-        <upper>25</upper>
-    </percentile>
+    <lower>1</lower>
+    <content>Jumping place 1d6+4 feet across</content>
+    <upper>25</upper>
+  </percentile>
   <percentile>
     <lower>26</lower>
     <content>Bridge</content>
+    <upper>75</upper>
+  </percentile>
+  <percentile>
+    <lower>76</lower>
+    <content></content>
     <upper>100</upper>
   </percentile>
 </percentiles>

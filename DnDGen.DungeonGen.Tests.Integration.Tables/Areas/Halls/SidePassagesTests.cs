@@ -8,7 +8,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     public class SidePassagesTests : PercentileTests
     {
         //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III: Side Passages (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
-        //INFO: Differs from the book: its left and right "curve 45 degrees ahead" rows (9-10) are counted with the "45 degrees ahead" rows, so there are no curves, and the rows are in a different order. The odds of each result are the same.
+        //INFO: The book's left and right "curve 45 degrees ahead" rows (9-10) are counted with the "45 degrees ahead" rows, so there are no curves, because curves are awkward on a grid map. The rows are in a different order, and the odds of each result are the same.
         protected override string tableName
         {
             get
