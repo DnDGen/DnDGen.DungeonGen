@@ -224,3 +224,22 @@ decisions, with what was checked on 2026-12-14.
   a double cavern the second cavern's `Length`, `Width`, and `Contents` (was the first two items and
   the rest of the contents), so `DescriptionConstants.DoubleCavern` as a description stays what it
   is today and the generator reads named fields.
+
+## R17: Tables checked against the 3.5 DMG (maintainer's PDF is the source of truth)
+
+- **Rule (maintainer, 2026-12-15)**: a table cites its book, table, and page in its table test. Anything
+  uncited is assumed to be invented by the maintainers. A note (`//INFO:`) is only needed where a
+  cited table was deliberately changed.
+- **Matches the book**: `DoorTypes` (Table 3-17), `Contents` (Table 3-18), all 200 `MinorFeatures` and
+  `MajorFeatures` entries (Tables 3-12 and 3-11, reworded to read naturally), and all 105 trap ranges and
+  challenge ratings (Tables 3-19 to 3-21). The Poisoned Arrow Trap is a sample trap but is not in
+  Table 3-19, so it is correctly absent.
+- **Fixed**: the CR 1 camouflaged pit trap's DCs; the feature quantities (see R13); the Deeper Pit Trap
+  (Reflex DC 15, hidden switch bypass Search DC 25); the Scything Blade and Wall Blade traps (reset
+  automatically); the Ceiling Pendulum (timed trigger, 1d12+8 damage); trap names restored to the
+  book's ("Poison dart trap", "Poison needle trap", "Doorknob...", "Drawer handle...", "Lock covered in
+  dragon bile", "Spiked pit trap (80 ft.)", "Glyph of warding (blast)", "Wide-mouth..."); and spell names
+  capitalized as proper nouns (Melf's, Evard's).
+- **Intentional**: "Razor-wire across area" ("hallway" in the book, because the trap may be in a room).
+- **Open**: bypass information (hidden switch or lock, with its DCs) is carried as a description string
+  on nine traps in the book; structuring it would add fields to the public `Trap`.

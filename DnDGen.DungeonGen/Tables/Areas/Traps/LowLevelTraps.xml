@@ -13,12 +13,12 @@
   </percentile>
   <percentile>
     <lower>7</lower>
-    <content>Deeper pit trap@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|20' deep, 2d6 fall damage|multiple targets: first 2 within 5'@1@20@23</content>
+    <content>Deeper pit trap@Mechanical|location trigger|manual reset|hidden switch bypass: Search DC 25|DC 15 Reflex save avoids|20' deep, 2d6 fall damage|multiple targets: first 2 within 5'@1@20@23</content>
     <upper>9</upper>
   </percentile>
   <percentile>
     <lower>10</lower>
-    <content>Touchable surface smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: carrion crawler brain juice, DC 13 Fortitude save, primary is paralysis for 2d6 rounds, no secondary damage@1@19@19</content>
+    <content>Doorknob smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: carrion crawler brain juice, DC 13 Fortitude save, primary is paralysis for 2d6 rounds, no secondary damage@1@19@19</content>
     <upper>11</upper>
   </percentile>
   <percentile>
@@ -28,12 +28,12 @@
   </percentile>
   <percentile>
     <lower>15</lower>
-    <content>Poisoned dart trap@Mechanical|location trigger|manual reset|BA +8 ranged, 1d4 dart damage plus poison|poison: bloodroot, DC 12 Fortitude save, no primary damage, secondary is 1d4 Constitution and 1d3 Wisdom@1@20@18</content>
+    <content>Poison dart trap@Mechanical|location trigger|manual reset|BA +8 ranged, 1d4 dart damage plus poison|poison: bloodroot, DC 12 Fortitude save, no primary damage, secondary is 1d4 Constitution and 1d3 Wisdom@1@20@18</content>
     <upper>16</upper>
   </percentile>
   <percentile>
     <lower>17</lower>
-    <content>Poisoned needle trap@Mechanical|touch trigger|manual reset|BA +8 ranged, 1 needle damage plus poison|poison: greenblood oil, DC 13 Fortitude save, primary is 1 Constitution, secondary is 1d2 Constitution@1@22@20</content>
+    <content>Poison needle trap@Mechanical|touch trigger|manual reset|BA +8 ranged, 1 needle damage plus poison|poison: greenblood oil, DC 13 Fortitude save, primary is 1 Constitution, secondary is 1d2 Constitution@1@22@20</content>
     <upper>19</upper>
   </percentile>
   <percentile>
@@ -53,7 +53,7 @@
   </percentile>
   <percentile>
     <lower>28</lower>
-    <content>Scything blade trap@Mechanical|location trigger|manual reset|BA +8 melee, 1d8 scythe damage, crit x3@1@21@20</content>
+    <content>Scything blade trap@Mechanical|location trigger|automatic reset|BA +8 melee, 1d8 scythe damage, crit x3@1@21@20</content>
     <upper>30</upper>
   </percentile>
     <percentile>
@@ -68,7 +68,7 @@
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>Wall blade trap@Mechanical|touch trigger|manual reset|hidden switch bypass: Search DC 25|BA +10 melee, 2d4 scythe damage, crit x4@1@22@22</content>
+    <content>Wall blade trap@Mechanical|touch trigger|automatic reset|hidden switch bypass: Search DC 25|BA +10 melee, 2d4 scythe damage, crit x4@1@22@22</content>
     <upper>38</upper>
   </percentile>
   <percentile>
@@ -143,7 +143,7 @@
   </percentile>
     <percentile>
         <lower>79</lower>
-        <content>Ceiling pendulum@Mechanical|location trigger|automatic reset|BA +15 melee, 1d12 greataxe damage, crit x3@3@15@27</content>
+        <content>Ceiling pendulum@Mechanical|timed trigger|automatic reset|BA +15 melee, 1d12+8 greataxe damage, crit x3@3@15@27</content>
         <upper>80</upper>
     </percentile>
   <percentile>
@@ -168,7 +168,7 @@
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Melf's acid arrow trap@Magic device|proximity trigger, alarm spell|automatic reset|BA +2 ranged, touch|spell effect: melf's acid arrow, 3rd-level wizard, 2d4 acid per round for 2 rounds@3@27@27</content>
+    <content>Melf's acid arrow trap@Magic device|proximity trigger, alarm spell|automatic reset|BA +2 ranged, touch|spell effect: Melf's acid arrow, 3rd-level wizard, 2d4 acid per round for 2 rounds@3@27@27</content>
     <upper>92</upper>
   </percentile>
   <percentile>

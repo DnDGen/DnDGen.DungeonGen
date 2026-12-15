@@ -18,7 +18,7 @@
   </percentile>
   <percentile>
     <lower>8</lower>
-    <content>Glyph of warding, blast@Spell|spell trigger, see spell description|no reset|spell effect: glyph of warding, blast, 5th-level cleric, 2d8 acid damage, DC 14 Reflex save for half damage|multiple targets: all within 5'@4@28@28</content>
+    <content>Glyph of warding (blast)@Spell|spell trigger, see spell description|no reset|spell effect: glyph of warding [blast], 5th-level cleric, 2d8 acid damage, DC 14 Reflex save for half damage|multiple targets: all within 5'@4@28@28</content>
     <upper>10</upper>
   </percentile>
   <percentile>
@@ -68,7 +68,7 @@
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>Touchable surface smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: nitharit, DC 13 Fortitude save, no primary damage, secondary damage is 3d6 Constitution@5@25@19</content>
+    <content>Doorknob smeared with contact poison@Mechanical|touch trigger, attached|manual reset|poison: nitharit, DC 13 Fortitude save, no primary damage, secondary damage is 3d6 Constitution@5@25@19</content>
     <upper>37</upper>
   </percentile>
   <percentile>
@@ -123,7 +123,7 @@
   </percentile>
   <percentile>
     <lower>65</lower>
-    <content>Spiked pit trap@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|80' deep, 8d6 fall damage|pit spikes: BA +10 melee, 1d4 spikes, 1d4+5 damage each@5@20@20</content>
+    <content>Spiked pit trap (80 ft.)@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|80' deep, 8d6 fall damage|pit spikes: BA +10 melee, 1d4 spikes, 1d4+5 damage each@5@20@20</content>
     <upper>67</upper>
   </percentile>
   <percentile>
@@ -153,7 +153,7 @@
     </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Glyph of warding, blast@Spell|spell trigger, see spell description|no reset|spell effect: glyph of warding, blast, 16th-level cleric, 8d8 sonic damage, DC 14 Reflex save for half damage|multiple targets: all targets within 5'@6@28@28</content>
+    <content>Glyph of warding (blast)@Spell|spell trigger, see spell description|no reset|spell effect: glyph of warding [blast], 16th-level cleric, 8d8 sonic damage, DC 14 Reflex save for half damage|multiple targets: all targets within 5'@6@28@28</content>
     <upper>83</upper>
   </percentile>
   <percentile>
@@ -168,7 +168,7 @@
   </percentile>
   <percentile>
     <lower>89</lower>
-    <content>Spiked pit trap@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|100' deep, 10d6 fall damage|pit spikes: BA +10 melee, 1d4 spikes per target, 1d4+5 damage each@6@20@20</content>
+    <content>Spiked pit trap (100 ft.)@Mechanical|location trigger|manual reset|DC 20 Reflex save avoids|100' deep, 10d6 fall damage|pit spikes: BA +10 melee, 1d4 spikes per target, 1d4+5 damage each@6@20@20</content>
     <upper>91</upper>
   </percentile>
   <percentile>
