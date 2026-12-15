@@ -23,9 +23,6 @@
     <PackageReference Include="DnDGen.TreasureGen" Version="13.0.2" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Tables\Areas\AreaDescriptors.xml" />
-  </ItemGroup>
-  <ItemGroup>
     <EmbeddedResource Include="Tables\Areas\DungeonAreaFromDoor.xml" />
   </ItemGroup>
   <ItemGroup>

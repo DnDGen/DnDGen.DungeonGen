@@ -1,14 +1,11 @@
 ﻿using DnDGen.DungeonGen.Generators.ContentGenerators;
 using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors.Selections;
+using DnDGen.DungeonGen.Selectors;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.Infrastructure.Models;
-using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
-using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,24 +13,21 @@ namespace DnDGen.DungeonGen.Generators
 {
     internal class DungeonGenerator : IDungeonGenerator
     {
-        private readonly ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector;
-        private readonly Dice dice;
+        private readonly IAreaPercentileSelector areaSelector;
         private readonly IAreaGeneratorFactory areaGeneratorFactory;
         private readonly ITrapGenerator trapGenerator;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEnumerable<string> waterContents;
         private readonly IEncounterGenerator encounterGenerator;
 
-        public DungeonGenerator(ICollectionDataSelector<AreaDataSelection> areaDescriptorSelector,
-            Dice dice,
+        public DungeonGenerator(IAreaPercentileSelector areaSelector,
             IAreaGeneratorFactory areaGeneratorFactory,
             ITrapGenerator trapGenerator,
             IPercentileSelector percentileSelector,
             IEncounterGenerator encounterGenerator)
         {
             this.areaGeneratorFactory = areaGeneratorFactory;
-            this.areaDescriptorSelector = areaDescriptorSelector;
-            this.dice = dice;
+            this.areaSelector = areaSelector;
             this.trapGenerator = trapGenerator;
             this.percentileSelector = percentileSelector;
             this.encounterGenerator = encounterGenerator;
@@ -116,12 +110,12 @@ namespace DnDGen.DungeonGen.Generators
 
             while (!lastDoor.Descriptions.Contains(DescriptionConstants.StraightAhead))
             {
-                var selection = SelectAreaDescriptor(tableName);
+                var area = areaSelector.SelectFrom(tableName);
 
-                if (selection.Type != AreaTypeConstants.Door)
+                if (area.Type != AreaTypeConstants.Door)
                     break;
 
-                var doors = GenerateAreas(selection, dungeonLevel, environment, tableName).ToList();
+                var doors = GenerateArea(area, dungeonLevel, environment, tableName).ToList();
 
                 foreach (var door in doors)
                 {
@@ -134,12 +128,6 @@ namespace DnDGen.DungeonGen.Generators
             }
 
             return repeatedDoors;
-        }
-
-        private AreaDataSelection SelectAreaDescriptor(string tableName)
-        {
-            var descriptor = percentileSelector.SelectFrom(Config.Name, tableName);
-            return areaDescriptorSelector.SelectOneFrom(Config.Name, TableNameConstants.AreaDescriptors, descriptor);
         }
 
         private void AddDoorLocation(Area door)
@@ -156,13 +144,7 @@ namespace DnDGen.DungeonGen.Generators
 
         private IEnumerable<Area> GenerateAreas(int dungeonLevel, EncounterSpecifications environment, string tableName)
         {
-            var selection = SelectAreaDescriptor(tableName);
-            return GenerateAreas(selection, dungeonLevel, environment, tableName);
-        }
-
-        private IEnumerable<Area> GenerateAreas(AreaDataSelection selection, int dungeonLevel, EncounterSpecifications environment, string tableName)
-        {
-            var area = Area.From(selection, dice);
+            var area = areaSelector.SelectFrom(tableName);
             return GenerateArea(area, dungeonLevel, environment, tableName);
         }
 

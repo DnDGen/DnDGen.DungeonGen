@@ -109,10 +109,11 @@ decisions, with what was checked on 2026-12-14.
 ## R10: Dungeon areas read a descriptor and a quantity
 
 - **Superseded (2026-12-16)**: the quantity was only ever `1` once the door count moved into the
-  generator (the book's repeated check), so `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are
-  plain descriptor names, read with `IPercentileSelector`, and `DungeonGenerator` no longer uses
-  `IPercentileTypeAndAmountSelector`. The rest of this section describes the first design.
-
+  generator (the book's repeated check), so the rows no longer need a quantity, and without it a
+  descriptor is only a name for an area. The two tables now hold `AreaDataSelection` rows directly (as
+  the other area tables do), the `AreaDescriptors` table is gone, and `DungeonGenerator` reads an `Area`
+  from `IAreaPercentileSelector` (no descriptor selector, no `Dice`). The rest of this section describes
+  the first design.
 - **Decision**: `DungeonAreaFromDoor` and `DungeonAreaFromHall` rows are `Descriptor@Roll`, read
   through `IPercentileTypeAndAmountSelector`. The descriptor keys an `AreaDataSelection` in a new
   collection table, read through `ICollectionDataSelector<AreaDataSelection>.SelectOneFrom`.

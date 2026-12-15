@@ -3,7 +3,6 @@
     internal static class TableNameConstants
     {
         public const string AdditionalGalleryStairs = "AdditionalGalleryStairs";
-        public const string AreaDescriptors = "AreaDescriptors";
         public const string Caves = "Caves";
         public const string ChamberExits = "ChamberExits";
         public const string Chambers = "Chambers";

@@ -7,7 +7,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Tables
     public class TableNameConstantsTests
     {
         [TestCase(TableNameConstants.AdditionalGalleryStairs, "AdditionalGalleryStairs")]
-        [TestCase(TableNameConstants.AreaDescriptors, "AreaDescriptors")]
         [TestCase(TableNameConstants.Caves, "Caves")]
         [TestCase(TableNameConstants.ChamberExits, "ChamberExits")]
         [TestCase(TableNameConstants.Chambers, "Chambers")]
