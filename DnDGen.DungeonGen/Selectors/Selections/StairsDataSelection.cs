@@ -12,10 +12,11 @@ namespace DnDGen.DungeonGen.Selectors.Selections
         public bool HasChamber { get; set; }
         public int LevelChange { get; set; }
         public int DeadEndChance { get; set; }
+        public int ChuteLevels { get; set; }
 
         public override Func<string[], StairsDataSelection> MapTo => Map;
         public override Func<StairsDataSelection, string[]> MapFrom => Map;
-        public override int SectionCount => 4;
+        public override int SectionCount => 5;
 
         public static char Delimiter => '|';
 
@@ -30,6 +31,7 @@ namespace DnDGen.DungeonGen.Selectors.Selections
             HasChamber = Convert.ToBoolean(splitData[DataIndexConstants.StairsData.HasChamber]),
             LevelChange = Convert.ToInt32(splitData[DataIndexConstants.StairsData.LevelChange]),
             DeadEndChance = Convert.ToInt32(splitData[DataIndexConstants.StairsData.DeadEndChance]),
+            ChuteLevels = Convert.ToInt32(splitData[DataIndexConstants.StairsData.ChuteLevels]),
         };
 
         private static IEnumerable<string> Split(string data) => data
@@ -43,6 +45,7 @@ namespace DnDGen.DungeonGen.Selectors.Selections
             data[DataIndexConstants.StairsData.HasChamber] = selection.HasChamber.ToString();
             data[DataIndexConstants.StairsData.LevelChange] = selection.LevelChange.ToString();
             data[DataIndexConstants.StairsData.DeadEndChance] = selection.DeadEndChance.ToString();
+            data[DataIndexConstants.StairsData.ChuteLevels] = selection.ChuteLevels.ToString();
 
             return data;
         }

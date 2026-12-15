@@ -65,7 +65,7 @@ field has one meaning, and a row sets only the fields its kind uses.
 
 `0` means none. Booleans are written `True` and `False`, as in EncounterGen.
 
-## StairsDataSelection (`SectionCount` 4)
+## StairsDataSelection (`SectionCount` 5)
 
 | Field | Type | Was |
 |---|---|---|
@@ -73,6 +73,7 @@ field has one meaning, and a row sets only the fields its kind uses.
 | `HasChamber` | bool | contents `Chamber` |
 | `LevelChange` | int | length (negative is up) |
 | `DeadEndChance` | int | width (a percent) |
+| `ChuteLevels` | int | (new) levels the chute from a dead end goes down (0 for none; a 1 in 6 chance, rolled when the dead end is made) |
 
 ## AreaContentsDataSelection (`SectionCount` 2)
 

@@ -174,7 +174,12 @@ decisions, with what was checked on 2026-12-14.
   contents `Chamber`), `LevelChange` (was length; negative is up), and `DeadEndChance` (was width,
   a percent).
 - **Behaviour kept**: chimneys and trap doors also let the hall continue; stairs that would end above
-  level 1 stay as they were until the amendment below; a chamber suppresses the dead-end roll. The generator builds a new `Area` for the stairs instead of reusing the selected
+  level 1 stay as they were until the amendment below; a chamber suppresses the dead-end roll.
+- **Restored (2026-12-15)**: the conversion to percentiles had lost the book's "up dead end", "down dead end"
+  (each with a 1 in 6 chance of a chute) and "chimney down 2 levels" rows (the 2013 code had them), and
+  gave "down 1 level", "up 1 level", and "trap door down 1 level" 5% too much each. The 3.5 DMG has no
+  stairs table (only descriptive text), so the 1979 table is the source. The table is the book's again, with
+  `ChuteLevels` added to the selection. The generator builds a new `Area` for the stairs instead of reusing the selected
   one and zeroing its length and width.
 - **Amended (2026-12-15, maintainer)**: stairs that would end at level 0 or above are no longer a dead
   end: they are an `Entrance/Exit` area (new public `AreaTypeConstants.EntranceExit`) described `Up to

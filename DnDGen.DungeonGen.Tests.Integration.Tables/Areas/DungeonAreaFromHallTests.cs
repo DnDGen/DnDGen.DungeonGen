@@ -15,6 +15,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         //INFO: Each "min(1,max(0,1d20-17))" is 1 on a 18-20 (3 in 20) and 0 otherwise. It is a second door, then, only if that comes up, a third.
         private const string DoorQuantityRoll = "1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17)))";
         private const int MaxDoors = 3;
+        //INFO: 1,000,000 iterations is what DnDGen.Stress treats as complete confidence (StressorOptions.DefaultConfidenceIterations). At that size, two independent estimates of 85% differ by about 0.05 percentage points from chance alone, so the tolerance is 0.25 (about five standard deviations).
         private const int Iterations = 1_000_000;
         private const double PercentageTolerance = 0.25;
 

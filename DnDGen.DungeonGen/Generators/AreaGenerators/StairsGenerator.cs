@@ -12,6 +12,8 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
     internal class StairsGenerator(IPercentileDataSelector<StairsDataSelection> stairsSelector, Dice dice, IAreaGeneratorFactory areaGeneratorFactory) : IAreaGenerator
     {
+        private const int ChuteDie = 6;
+
         public string AreaType => AreaTypeConstants.Stairs;
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
@@ -59,7 +61,7 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 
                 if (!hallContinues)
                 {
-                    var deadEnd = GetDeadEnd();
+                    var deadEnd = GetDeadEnd(endLevel, selection.ChuteLevels);
                     allStairAreas.Add(deadEnd);
                 }
             }
@@ -79,7 +81,23 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             Descriptions = selection.Descriptions.Union(["Up to the surface"]),
         };
 
-        private static Area GetDeadEnd() => new() { Type = AreaTypeConstants.DeadEnd };
+        private Area GetDeadEnd(int endLevel, int chuteLevels)
+        {
+            var deadEnd = new Area { Type = AreaTypeConstants.DeadEnd };
+
+            if (chuteLevels <= 0)
+                return deadEnd;
+
+            var noChute = dice.Roll().d(ChuteDie).AsTrueOrFalse(2);
+
+            if (noChute)
+                return deadEnd;
+
+            var chuteLevel = endLevel + chuteLevels;
+            deadEnd.Descriptions = [$"Chute down to level {chuteLevel}"];
+
+            return deadEnd;
+        }
 
         private static string GetDirectionDescription(int dungeonLevel, int endLevel)
         {

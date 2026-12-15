@@ -20,6 +20,7 @@
             public const int HasChamber = 1;
             public const int LevelChange = 2;
             public const int DeadEndChance = 3;
+            public const int ChuteLevels = 4;
         }
 
         internal static class AreaContentsData

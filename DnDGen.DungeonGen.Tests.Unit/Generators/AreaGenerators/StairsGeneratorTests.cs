@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Generators.AreaGenerators;
+﻿using DnDGen.DungeonGen.Generators.AreaGenerators;
 using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
@@ -37,11 +37,17 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockAreaGeneratorFactory.Setup(f => f.Build(AreaTypeConstants.Chamber)).Returns(mockChamberGenerator.Object);
             mockStairsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Stairs)).Returns(selectedStairs);
             mockDice.Setup(d => d.Roll(1).d(100).AsTrueOrFalse(It.IsAny<int>())).Returns(true);
+            mockDice.Setup(d => d.Roll(1).d(6).AsTrueOrFalse(It.IsAny<int>())).Returns(true);
         }
 
         private void SetUpHallContinues(int deadEndChance, bool hallContinues)
         {
             mockDice.Setup(d => d.Roll(1).d(100).AsTrueOrFalse(deadEndChance + 1)).Returns(hallContinues);
+        }
+
+        private void SetUpChute(bool chuteFound)
+        {
+            mockDice.Setup(d => d.Roll(1).d(6).AsTrueOrFalse(2)).Returns(!chuteFound);
         }
 
         private static void AssertStairs(Area stairs, params string[] descriptions)
@@ -51,6 +57,15 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(stairs.Contents.IsEmpty, Is.True);
             Assert.That(stairs.Length, Is.EqualTo(0));
             Assert.That(stairs.Width, Is.EqualTo(0));
+        }
+
+        private static void AssertDeadEndWithChute(Area deadEnd, string chute)
+        {
+            Assert.That(deadEnd.Type, Is.EqualTo(AreaTypeConstants.DeadEnd));
+            Assert.That(deadEnd.Contents.IsEmpty, Is.True);
+            Assert.That(deadEnd.Descriptions, Is.EqualTo([chute]));
+            Assert.That(deadEnd.Length, Is.EqualTo(0));
+            Assert.That(deadEnd.Width, Is.EqualTo(0));
         }
 
         private static void AssertDeadEnd(Area deadEnd)
@@ -120,6 +135,82 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             var stairs = stairsGenerator.Generate(9266, specifications).Single();
 
             AssertStairs(stairs, "Down to level 9866");
+        }
+
+        [Test]
+        public void Generate_StairsDownToADeadEndWithAChute_ReturnsStairsAndDeadEndWithTheChute()
+        {
+            selectedStairs.LevelChange = 1;
+            selectedStairs.DeadEndChance = 100;
+            selectedStairs.ChuteLevels = 1;
+            SetUpHallContinues(100, false);
+            SetUpChute(true);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertStairs(stairs[0], "Down to level 9267");
+            AssertDeadEndWithChute(stairs[1], "Chute down to level 9268");
+        }
+
+        [Test]
+        public void Generate_StairsUpToADeadEndWithAChute_ReturnsStairsAndDeadEndWithTheChute()
+        {
+            selectedStairs.LevelChange = -1;
+            selectedStairs.DeadEndChance = 100;
+            selectedStairs.ChuteLevels = 2;
+            SetUpHallContinues(100, false);
+            SetUpChute(true);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertStairs(stairs[0], "Up to level 9265");
+            AssertDeadEndWithChute(stairs[1], "Chute down to level 9267");
+        }
+
+        [Test]
+        public void Generate_DeadEndWithoutAChuteRoll_ReturnsPlainDeadEnd()
+        {
+            selectedStairs.LevelChange = 1;
+            selectedStairs.DeadEndChance = 100;
+            selectedStairs.ChuteLevels = 1;
+            SetUpHallContinues(100, false);
+            SetUpChute(false);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertDeadEnd(stairs[1]);
+        }
+
+        [Test]
+        public void Generate_DeadEndWithNoChuteLevels_ReturnsPlainDeadEndWhateverIsRolled()
+        {
+            selectedStairs.LevelChange = 600;
+            selectedStairs.DeadEndChance = 42;
+            selectedStairs.ChuteLevels = 0;
+            SetUpHallContinues(42, false);
+            SetUpChute(true);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).ToArray();
+
+            Assert.That(stairs, Has.Length.EqualTo(2));
+            AssertDeadEnd(stairs[1]);
+        }
+
+        [Test]
+        public void Generate_StairsThatContinue_HaveNoChute()
+        {
+            selectedStairs.LevelChange = 1;
+            selectedStairs.DeadEndChance = 100;
+            selectedStairs.ChuteLevels = 1;
+            SetUpHallContinues(100, true);
+            SetUpChute(true);
+
+            var stairs = stairsGenerator.Generate(9266, specifications).Single();
+
+            AssertStairs(stairs, "Down to level 9267");
         }
 
         [Test]

@@ -2,48 +2,63 @@
 
 <percentiles>
   <percentile>
-        <lower>1</lower>
-        <content>@False@1@5</content>
-        <upper>30</upper>
-    </percentile>
+    <lower>1</lower>
+    <content>@False@1@5@0</content>
+    <upper>25</upper>
+  </percentile>
+  <percentile>
+    <lower>26</lower>
+    <content>@False@2@10@0</content>
+    <upper>30</upper>
+  </percentile>
   <percentile>
     <lower>31</lower>
-    <content>@False@2@10</content>
+    <content>@False@3@15@0</content>
     <upper>35</upper>
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>@False@3@15</content>
+    <content>@False@-1@0@0</content>
     <upper>40</upper>
   </percentile>
   <percentile>
     <lower>41</lower>
-    <content>@False@-1@0</content>
+    <content>@False@-1@100@2</content>
+    <upper>45</upper>
+  </percentile>
+  <percentile>
+    <lower>46</lower>
+    <content>@False@1@100@1</content>
     <upper>50</upper>
   </percentile>
   <percentile>
     <lower>51</lower>
-    <content>Chimney@False@-1@0</content>
+    <content>Chimney@False@-1@0@0</content>
     <upper>55</upper>
   </percentile>
   <percentile>
     <lower>56</lower>
-    <content>Chimney@False@-2@0</content>
+    <content>Chimney@False@-2@0@0</content>
     <upper>60</upper>
   </percentile>
-    <percentile>
-        <lower>61</lower>
-        <content>Trap door@False@1@0</content>
-        <upper>80</upper>
-    </percentile>
+  <percentile>
+    <lower>61</lower>
+    <content>Chimney@False@2@0@0</content>
+    <upper>65</upper>
+  </percentile>
+  <percentile>
+    <lower>66</lower>
+    <content>Trap door@False@1@0@0</content>
+    <upper>80</upper>
+  </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Trap door@False@2@0</content>
+    <content>Trap door@False@2@0@0</content>
     <upper>85</upper>
   </percentile>
   <percentile>
     <lower>86</lower>
-    <content>@True@1@0</content>
+    <content>@True@1@0@0</content>
     <upper>100</upper>
-    </percentile>
+  </percentile>
 </percentiles>

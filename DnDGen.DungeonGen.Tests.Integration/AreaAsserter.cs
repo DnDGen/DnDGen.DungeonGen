@@ -131,8 +131,12 @@ namespace DnDGen.DungeonGen.Tests.Integration
             Assert.That(deadEnd.Contents.IsEmpty, Is.True);
             Assert.That(deadEnd.Length, Is.EqualTo(0));
             Assert.That(deadEnd.Width, Is.EqualTo(0));
-            Assert.That(deadEnd.Descriptions.FirstOrDefault(), Is.Null.Or.EqualTo("Check for secret doors along already mapped walls"));
             Assert.That(deadEnd.Descriptions.Count(), Is.AtMost(1));
+
+            foreach (var description in deadEnd.Descriptions)
+            {
+                Assert.That(description, Is.EqualTo("Check for secret doors along already mapped walls").Or.StartsWith("Chute down to level "));
+            }
         }
 
         private void AssertEntranceExit(Area entranceExit)
