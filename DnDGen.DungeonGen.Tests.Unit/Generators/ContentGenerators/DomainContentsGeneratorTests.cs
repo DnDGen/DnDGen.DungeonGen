@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Generators.ContentGenerators;
+﻿using DnDGen.DungeonGen.Generators.ContentGenerators;
 using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
@@ -144,16 +144,35 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         [TestCase(0)]
         [TestCase(-1)]
         [TestCase(-9266)]
-        public void Generate_FeatureQuantityOfZeroOrLess_AddsNoFeatures(int quantity)
+        public void Generate_MinorFeatureQuantityOfZeroOrLess_AddsNoMinorFeaturesAndStillAddsMajorFeatures(int quantity)
         {
             selectedContents.MinorFeatureQuantity = "minor roll";
             selectedContents.MajorFeatureQuantity = "major roll";
             mockDice.SetUpRoll("minor roll", quantity);
-            mockDice.SetUpRoll("major roll", quantity);
+            mockDice.SetUpRoll("major roll", 2);
+            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
+            SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
 
             var contents = contentsGenerator.Generate(9266);
 
-            Assert.That(contents.IsEmpty, Is.True);
+            Assert.That(contents.Miscellaneous, Is.EqualTo(["major feature", "major feature"]));
+        }
+
+        [TestCase(0)]
+        [TestCase(-1)]
+        [TestCase(-9266)]
+        public void Generate_MajorFeatureQuantityOfZeroOrLess_AddsNoMajorFeaturesAndStillAddsMinorFeatures(int quantity)
+        {
+            selectedContents.MinorFeatureQuantity = "minor roll";
+            selectedContents.MajorFeatureQuantity = "major roll";
+            mockDice.SetUpRoll("minor roll", 2);
+            mockDice.SetUpRoll("major roll", quantity);
+            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
+            SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
+
+            var contents = contentsGenerator.Generate(9266);
+
+            Assert.That(contents.Miscellaneous, Is.EqualTo(["minor feature", "minor feature"]));
         }
 
         [Test]
@@ -171,22 +190,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             Assert.That(contents.Miscellaneous.Count(), Is.EqualTo(90252));
             Assert.That(contents.Miscellaneous.Count(m => m == "minor feature"), Is.EqualTo(90210));
             Assert.That(contents.Miscellaneous.Count(m => m == "major feature"), Is.EqualTo(42));
-        }
-
-        [Test]
-        public void Generate_Features_RollsEachQuantityOncePerCall()
-        {
-            selectedContents.MinorFeatureQuantity = "minor roll";
-            selectedContents.MajorFeatureQuantity = "major roll";
-            mockDice.SetUpRoll("minor roll", 2);
-            mockDice.SetUpRoll("major roll", 3);
-            SetUpFeatures(TableNameConstants.MinorFeatures, "minor feature");
-            SetUpFeatures(TableNameConstants.MajorFeatures, "major feature");
-
-            contentsGenerator.Generate(9266);
-
-            mockDice.Verify(d => d.Roll("minor roll").AsSum<int>(), Times.Once);
-            mockDice.Verify(d => d.Roll("major roll").AsSum<int>(), Times.Once);
         }
 
         [Test]

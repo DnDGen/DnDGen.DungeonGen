@@ -20,8 +20,12 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
 
             var miscellaneousContents = new List<string>();
             miscellaneousContents.AddRange(selection.Contents);
-            miscellaneousContents.AddRange(GetFeatures(minorFeatureQuantity, TableNameConstants.MinorFeatures));
-            miscellaneousContents.AddRange(GetFeatures(majorFeatureQuantity, TableNameConstants.MajorFeatures));
+
+            var minorFeatures = GetFeatures(minorFeatureQuantity, TableNameConstants.MinorFeatures);
+            miscellaneousContents.AddRange(minorFeatures);
+
+            var majorFeatures = GetFeatures(majorFeatureQuantity, TableNameConstants.MajorFeatures);
+            miscellaneousContents.AddRange(majorFeatures);
 
             var contents = new Contents { Miscellaneous = miscellaneousContents };
 

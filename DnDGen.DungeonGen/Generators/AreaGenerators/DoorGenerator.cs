@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
@@ -23,7 +23,8 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                 selectedDoor = doorSelector.SelectFrom(Config.Name, TableNameConstants.DoorTypes);
             }
 
-            var descriptions = selectedDoor.Descriptions.Concat(specialDoors.SelectMany(d => d.Descriptions));
+            var specialDescriptions = specialDoors.SelectMany(d => d.Descriptions);
+            var descriptions = selectedDoor.Descriptions.Concat(specialDescriptions);
             var stuckDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.StuckDC);
             var lockedDc = ApplySpecialDoors(specialDoors, selectedDoor, selectedDoor.LockedDC);
 

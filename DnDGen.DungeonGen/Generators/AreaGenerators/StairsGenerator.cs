@@ -22,18 +22,24 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             var allStairAreas = new List<Area>();
 
             if (selection.Descriptions.Intersect(passiveStairs).Any())
-                allStairAreas.Add(GetOriginalHall());
+            {
+                var originalHall = GetOriginalHall();
+                allStairAreas.Add(originalHall);
+            }
 
             if (endLevel < 1)
             {
-                allStairAreas.Add(GetSurfaceExit(selection));
+                var surfaceExit = GetSurfaceExit(selection);
+                allStairAreas.Add(surfaceExit);
+
                 return allStairAreas;
             }
 
+            var directionDescription = GetDirectionDescription(dungeonLevel, endLevel);
             var stairs = new Area
             {
                 Type = AreaTypeConstants.Stairs,
-                Descriptions = selection.Descriptions.Union([GetDirectionDescription(dungeonLevel, endLevel)]),
+                Descriptions = selection.Descriptions.Union([directionDescription]),
             };
 
             allStairAreas.Add(stairs);
@@ -47,10 +53,15 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             }
             else
             {
+                //HACK: The percentage overload of AsTrueOrFalse is off by one for some chances (https://github.com/DnDGen/DnDGen.RollGen/issues/120),
+                //so use the inclusive integer overload. When that is fixed, this can be AsTrueOrFalse(selection.DeadEndChance / 100d).
                 var hallContinues = dice.Roll().Percentile().AsTrueOrFalse(selection.DeadEndChance + 1);
 
                 if (!hallContinues)
-                    allStairAreas.Add(GetDeadEnd());
+                {
+                    var deadEnd = GetDeadEnd();
+                    allStairAreas.Add(deadEnd);
+                }
             }
 
             return allStairAreas;
