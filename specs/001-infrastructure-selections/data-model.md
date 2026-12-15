@@ -105,20 +105,21 @@ field has one meaning, and a row sets only the fields its kind uses.
 | `Size` | int | length plus width |
 | `RollAgain` | bool | width greater than zero |
 
-## CaveDataSelection (`SectionCount` 7)
+## CaveDataSelection (`SectionCount` 6)
 
 | Field | Type | Was |
 |---|---|---|
 | `Contents` | `IEnumerable<string>` | contents (`Pool`, `Lake`) |
 | `Length` | string (a roll) | length |
 | `Width` | string (a roll) | width |
-| `HasSecondCavern` | bool | the `Double cavern` description |
 | `SecondCavernLength` | string (a roll) | first content of a double cavern |
 | `SecondCavernWidth` | string (a roll) | second content of a double cavern |
 | `SecondCavernContents` | `IEnumerable<string>` | the rest of a double cavern's contents |
+| `HasSecondCavern` (computed, not in the row) | bool | the `Double cavern` description |
 
-The `Descriptions` field in the first design is gone: the only description a cave row had was `Double cavern`,
-which `HasSecondCavern` replaces. `DescriptionConstants.DoubleCavern` stays (public), unused by the code.
+`HasSecondCavern` is true when the second cavern's length or width is set to anything but `0`, or it has
+contents, so the row cannot disagree with itself. There is no `Descriptions` field: the only description a
+cave row had was `Double cavern`. `DescriptionConstants.DoubleCavern` stays (public), unused by the code.
 
 ## Tables
 

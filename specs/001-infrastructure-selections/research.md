@@ -229,18 +229,10 @@ decisions, with what was checked on 2026-12-14.
 
 ## R15: Special area sizes and caves
 
-- **Built (Phase 11)**: `CaveDataSelection` has `HasSecondCavern` (a bool, like `HasChamber`) in place of the
-  `Double cavern` description, so no row needs a marker description that the generator strips, and no
-  `Descriptions` field. `CaveGenerator` rolls each cavern's length and width itself (it takes `Dice`) and reads
-  the second cavern from named fields, with no `Contents.Miscellaneous.First()` or `Skip(1)`.
-
-- **Built (Phase 10)**: `SpecialAreaSizeDataSelection` (`Size`, `RollAgain`) is bound and read by
-  `SpecialAreaGenerator` through `IPercentileDataSelector`; the last row is `2000@True`. **Repeating**:
-  Table V.B says "roll again and add result to 9-10 above (if another 15-20 repeat the process, doubling
-  9-10 above, and so on)". The maintainer reads "repeat the process" as doing the stated step again, which
-  only adds, so every 15-20 adds the 2,000 and the size that ends the rolling is added last; "doubling"
-  describes two 2,000s, not a multiplier. The 2013 code did the same. A first attempt multiplied the base
-  (2,000, 4,000, 8,000), which the wording does not clearly ask for; it was replaced the same day.
+- **Built (Phase 11)**: `CaveDataSelection` has no `Double cavern` description and no stored flag: a computed
+  `HasSecondCavern` is true when the second cavern's length or width is set (not `0`) or it has contents. There
+  is no `Descriptions` field. `CaveGenerator` rolls each cavern's length and width itself (it takes `Dice`) and
+  reads the second cavern from named fields, with no `Contents.Miscellaneous.First()` or `Skip(1)`.
 - **Decision**: `SpecialAreaSizeDataSelection` with `Size` (was length) and `RollAgain` (was
   "width greater than zero"; that row's `2000` is added to the size, so it becomes `Size` 2000 and
   `RollAgain` true). `CaveDataSelection` with `Descriptions`, `Contents`, `Length`, `Width`, and for

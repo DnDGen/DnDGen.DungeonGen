@@ -65,7 +65,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         {
             selectedCave.Length = "length roll";
             selectedCave.Width = "width roll";
-            selectedCave.HasSecondCavern = true;
             selectedCave.SecondCavernLength = "second length roll";
             selectedCave.SecondCavernWidth = "second width roll";
             mockDice.SetUpRoll("length roll", 20);
@@ -138,19 +137,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             Assert.That(caves[0].Contents.Miscellaneous, Is.EqualTo(["first stuff"]));
             Assert.That(caves[1].Contents.Miscellaneous, Is.EqualTo(["second stuff", "more second stuff"]));
-        }
-
-        [Test]
-        public void Generate_SecondCavernFieldsWithoutASecondCavern_ReturnsOnlyTheFirstCave()
-        {
-            SetUpDoubleCavern();
-            selectedCave.HasSecondCavern = false;
-
-            var caves = caveGenerator.Generate(9266, specifications).ToList();
-
-            Assert.That(caves, Has.Count.EqualTo(1));
-            Assert.That(caves[0].Length, Is.EqualTo(20));
-            Assert.That(caves[0].Width, Is.EqualTo(30));
         }
 
         [Test]

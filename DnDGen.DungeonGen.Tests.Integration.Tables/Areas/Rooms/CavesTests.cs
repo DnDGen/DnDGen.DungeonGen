@@ -16,22 +16,21 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
         [Test]
         public void Caves_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 25, new string[0], "40", "60", false, "0", "0", new string[0])]
-        [TestCase(26, 35, new string[0], "50", "75", false, "0", "0", new string[0])]
-        [TestCase(36, 45, new string[0], "20", "30", true, "60", "60", new string[0])]
-        [TestCase(46, 55, new string[0], "35", "50", true, "80", "90", new[] { ContentsTypeConstants.Pool })]
-        [TestCase(56, 70, new[] { ContentsTypeConstants.Pool }, "95", "125", false, "0", "0", new string[0])]
-        [TestCase(71, 80, new string[0], "120", "150", false, "0", "0", new string[0])]
-        [TestCase(81, 90, new string[0], "150", "200", false, "0", "0", new string[0])]
-        [TestCase(91, 100, new[] { ContentsTypeConstants.Lake }, "1d6*10+240", "1d6*10+340", false, "0", "0", new string[0])]
-        public void Caves_Percentile_ReturnsCave(int lower, int upper, string[] contents, string length, string width, bool hasSecondCavern, string secondCavernLength, string secondCavernWidth, string[] secondCavernContents)
+        [TestCase(1, 25, new string[0], "40", "60", "0", "0", new string[0])]
+        [TestCase(26, 35, new string[0], "50", "75", "0", "0", new string[0])]
+        [TestCase(36, 45, new string[0], "20", "30", "60", "60", new string[0])]
+        [TestCase(46, 55, new string[0], "35", "50", "80", "90", new[] { ContentsTypeConstants.Pool })]
+        [TestCase(56, 70, new[] { ContentsTypeConstants.Pool }, "95", "125", "0", "0", new string[0])]
+        [TestCase(71, 80, new string[0], "120", "150", "0", "0", new string[0])]
+        [TestCase(81, 90, new string[0], "150", "200", "0", "0", new string[0])]
+        [TestCase(91, 100, new[] { ContentsTypeConstants.Lake }, "1d6*10+240", "1d6*10+340", "0", "0", new string[0])]
+        public void Caves_Percentile_ReturnsCave(int lower, int upper, string[] contents, string length, string width, string secondCavernLength, string secondCavernWidth, string[] secondCavernContents)
         {
             var selection = new CaveDataSelection
             {
                 Contents = contents,
                 Length = length,
                 Width = width,
-                HasSecondCavern = hasSecondCavern,
                 SecondCavernLength = secondCavernLength,
                 SecondCavernWidth = secondCavernWidth,
                 SecondCavernContents = secondCavernContents,

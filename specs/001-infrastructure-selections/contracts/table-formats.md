@@ -84,7 +84,7 @@ Feature quantities are in their own table, `FeatureQuantities`, `MinorFeatureQua
 
 ## Caves
 
-`Contents@Length@Width@HasSecondCavern@SecondCavernLength@SecondCavernWidth@SecondCavernContents`:
-`Cave@@@40@60` becomes `@40@60@False@0@0@`; `Cave@Double cavern@80|90|Pool@35@50` becomes
-`@35@50@True@80@90@Pool`; `Cave@@Lake@1d6*10+240@1d6*10+340` becomes
-`Lake@1d6*10+240@1d6*10+340@False@0@0@`.
+`Contents@Length@Width@SecondCavernLength@SecondCavernWidth@SecondCavernContents`:
+`Cave@@@40@60` becomes `@40@60@0@0@`; `Cave@Double cavern@80|90|Pool@35@50` becomes
+`@35@50@80@90@Pool`; `Cave@@Lake@1d6*10+240@1d6*10+340` becomes
+`Lake@1d6*10+240@1d6*10+340@0@0@`.
