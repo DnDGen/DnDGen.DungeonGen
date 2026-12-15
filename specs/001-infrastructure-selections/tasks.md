@@ -355,6 +355,19 @@ rule is in the conventions above.
 - [X] T078 [US3] Verify; record the Coverage log row
 - [X] T079 [US3] Commit and stop: "Read exit rows through ExitDataSelection". Wait for the maintainer's review
 
+## Follow-ups from checking the tables against the DMGs (2026-12-15)
+
+Source of truth: the maintainer's PDFs of the AD&D 1st edition DMG (Appendix A, pp. 170-172) and the 3.5 DMG. Each table test cites its table; differences are noted there as `//INFO:`.
+
+- [ ] T-DOOR [US2] **Door quantity from a hall** (table `DungeonAreaFromHall`, row `Door@1d3`, `DungeonGenerator`). The book (Table I, then the Table II footnote) checks the periodic check again right after a door, and each check has a 3 in 20 chance of another door; the 2013 code was `while (d20 <= 3)`, with one door per wall (left, right, ahead). `1d3` gives two or more doors two thirds of the time instead of about 15%.
+  - Tests first: with the quantity rolled as 1, then a further door each time a 3 in 20 roll succeeds, at most 3 doors (one per wall). Cover 1, 2, and 3 doors, and the roll that stops the chain; see them fail against `1d3`.
+  - Decide the shape: the repeat roll in `DungeonGenerator` (after the first door, roll `1d20` and add a door on 1-3, up to 3 doors), or a small percentile table for the quantity (about 85% / 13% / 2%). The generator is closer to the book.
+  - Update the `DungeonAreaFromHall` test note, and the `Door` row so it no longer carries `1d3`.
+- [ ] T-STAIRS [US2] Restore the book's Table VI rows (`Stairs`): down 1 level 25%, up 1 level 5%, up dead end 5% and down dead end 5% (each with a 1 in 6 chance of a chute, down 2 and down 1 levels), chimney down 2 levels 5%, trap door down 1 level 15%. Needs a decision on how to represent the chute (a `ChuteLevels` field with the 1 in 6 chance as a named constant, or description text only).
+- [ ] T-CONCEAL [US2] `TreasureConcealment`: make 76-100 "in a secret room nearby" (the book's 25%), if the maintainer agrees; visible treasure would be a contents row or flag, not a blank entry.
+- [ ] T-SIDE [US2] `SidePassages`: keep the curves folded into the 45 degrees ahead rows (and record the reason), or add curve results. Awaiting the maintainer's choice.
+- [ ] T-CROSS [US2] `RiverCrossing` and `ChasmCrossing`: no obstacle row, as in the 2013 code. Awaiting the maintainer's confirmation that this is intentional, then record the reason.
+
 ## Phase 10: Special area sizes (commit 10) [US1] [US2] [US3]
 
 **Goal**: `SpecialAreaGenerator` reads a `SpecialAreaSizeDataSelection` with a size and a roll-again flag.
