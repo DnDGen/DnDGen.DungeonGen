@@ -1,7 +1,6 @@
 ﻿using DnDGen.DungeonGen.Tables;
 using DnDGen.RollGen;
 using NUnit.Framework;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -11,13 +10,22 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
     public class DungeonAreaFromHallTests : TypeAndAmountPercentileTests
     {
         //INFO: Source: AD&D 1st edition DMG, Appendix A, Table I: Periodic Check (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
-        //INFO: After a door, the book checks this table again (Table II, footnote *), and each check has a 3 in 20 chance of another door, up to one door per wall (3 doors). The door quantity roll reproduces those odds in one roll: 1 door 85%, 2 doors 12.75%, 3 doors 2.25%.
-        //INFO: Each "min(1,max(0,1d20-17))" is 1 on a 18-20 (3 in 20) and 0 otherwise. It is a second door, then, only if that comes up, a third.
-        private const string DoorQuantityRoll = "1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17)))";
-        private const int MaxDoors = 3;
+        //INFO: After a door, the book checks this table again (Table II, footnote *), and each check has a 3 in 20 chance of another door. The book does not limit the doors, or put them on different walls.
+        //INFO: Each "min(1,max(0,1d20-17))" is 1 on an 18-20 (3 in 20) and 0 otherwise. A further door only counts if the one before it came up, so the roll nests them. It stops at 5 doors, because a sixth has odds of 0.0076%.
+        private const string ExtraDoor = "min(1,max(0,1d20-17))";
+        private const string DoorQuantityRoll = "1+" + ExtraDoor + "*(1+" + ExtraDoor + "*(1+" + ExtraDoor + "*(1+" + ExtraDoor + ")))";
+        private const int MaxDoors = 5;
         //INFO: 1,000,000 iterations is what DnDGen.Stress treats as complete confidence (StressorOptions.DefaultConfidenceIterations). At that size, two independent estimates of 85% differ by about 0.05 percentage points from chance alone, so the tolerance is 0.25 (about five standard deviations).
         private const int Iterations = 1_000_000;
         private const double PercentageTolerance = 0.25;
+
+        private Dice dice;
+
+        [SetUp]
+        public void SetUpDice()
+        {
+            dice = GetNewInstanceOf<Dice>();
+        }
 
         protected override string tableName => TableNameConstants.DungeonAreaFromHall;
 
@@ -39,14 +47,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
         [Test]
         public void DungeonAreaFromHall_DoorQuantity_MatchesTheRepeatedPeriodicCheck()
         {
-            var dice = GetNewInstanceOf<Dice>();
-            var random = new Random();
             var expected = new Dictionary<int, int>();
             var actual = new Dictionary<int, int>();
 
             for (var i = 0; i < Iterations; i++)
             {
-                var checkedDoors = RollDoorsByRepeatingTheCheck(random);
+                var checkedDoors = RollDoorsByRepeatingTheCheck();
                 expected[checkedDoors] = expected.GetValueOrDefault(checkedDoors) + 1;
 
                 var rolledDoors = dice.Roll(DoorQuantityRoll).AsSum<int>();
@@ -64,11 +70,11 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
             }
         }
 
-        private static int RollDoorsByRepeatingTheCheck(Random random)
+        private int RollDoorsByRepeatingTheCheck()
         {
             var doors = 1;
 
-            while (doors < MaxDoors && random.Next(1, 21) <= 3)
+            while (dice.Roll().d20().AsSum() <= 3)
                 doors++;
 
             return doors;

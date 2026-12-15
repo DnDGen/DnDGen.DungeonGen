@@ -12,8 +12,6 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
     internal class StairsGenerator(IPercentileDataSelector<StairsDataSelection> stairsSelector, Dice dice, IAreaGeneratorFactory areaGeneratorFactory) : IAreaGenerator
     {
-        private const int ChuteDie = 6;
-
         public string AreaType => AreaTypeConstants.Stairs;
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
@@ -88,7 +86,7 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             if (chuteLevels <= 0)
                 return deadEnd;
 
-            var noChute = dice.Roll().d(ChuteDie).AsTrueOrFalse(2);
+            var noChute = dice.Roll().d6().AsTrueOrFalse(2);
 
             if (noChute)
                 return deadEnd;

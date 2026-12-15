@@ -8,7 +8,7 @@
     </percentile>
     <percentile>
         <lower>11</lower>
-        <content>Door@1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17)))</content>
+        <content>Door@1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17))*(1+min(1,max(0,1d20-17)))))</content>
         <upper>25</upper>
     </percentile>
     <percentile>
