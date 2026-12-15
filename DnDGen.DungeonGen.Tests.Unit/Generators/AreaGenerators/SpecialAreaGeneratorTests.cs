@@ -1,4 +1,4 @@
-using DnDGen.DungeonGen.Generators.AreaGenerators;
+﻿using DnDGen.DungeonGen.Generators.AreaGenerators;
 using DnDGen.DungeonGen.Generators;
 using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
@@ -95,47 +95,47 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
-        public void Generate_RollAgainTwice_DoublesTheBaseTheSecondTime()
+        public void Generate_RollAgainTwice_AddsTheBaseEachTime()
         {
             SetUpShape("dodecahedron");
             SetUpSizes((2000, true), (2000, true), (900, false));
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2000 + 4000 + 900));
+            Assert.That(area.Length, Is.EqualTo(2000 + 2000 + 900));
         }
 
         [Test]
-        public void Generate_RollAgainManyTimes_DoublesTheBaseEachTime()
+        public void Generate_RollAgainManyTimes_AddsTheBaseEachTime()
         {
             SetUpShape("dodecahedron");
             SetUpSizes((2000, true), (2000, true), (2000, true), (2000, true), (500, false));
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2000 + 4000 + 8000 + 16000 + 500));
+            Assert.That(area.Length, Is.EqualTo(2000 * 4 + 500));
         }
 
         [Test]
-        public void Generate_RollAgainRowWithAnotherBase_DoublesThatBase()
+        public void Generate_RollAgainRowWithAnotherBase_AddsThatBaseEachTime()
         {
             SetUpShape("dodecahedron");
             SetUpSizes((42, true), (42, true), (10, false));
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(42 + 84 + 10));
+            Assert.That(area.Length, Is.EqualTo(42 + 42 + 10));
         }
 
         [Test]
-        public void Generate_SizeThatEndsTheRolling_IsNotDoubled()
+        public void Generate_RollAgainRowsAndSizes_AddsEverySelectedSize()
         {
             SetUpShape("dodecahedron");
-            SetUpSizes((2000, true), (2000, true), (2000, false));
+            SetUpSizes((500, true), (900, true), (1300, false));
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2000 + 4000 + 2000));
+            Assert.That(area.Length, Is.EqualTo(500 + 900 + 1300));
         }
 
         [Test]

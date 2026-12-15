@@ -48,22 +48,12 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             area.Width = 1;
             area.Descriptions = new[] { shape };
 
-            var rollAgainBase = 0;
             SpecialAreaSizeDataSelection size;
 
             do
             {
                 size = sizeSelector.SelectFrom(Config.Name, TableNameConstants.SpecialAreaSizes);
-
-                if (size.RollAgain)
-                {
-                    rollAgainBase = rollAgainBase == 0 ? size.Size : rollAgainBase * 2;
-                    area.Length += rollAgainBase;
-                }
-                else
-                {
-                    area.Length += size.Size;
-                }
+                area.Length += size.Size;
             } while (size.RollAgain);
 
             if (area.Descriptions.Contains(DescriptionConstants.Circular))

@@ -1,4 +1,4 @@
-# Research: Infrastructure Data Selections for Areas, Traps, and Lists
+﻿# Research: Infrastructure Data Selections for Areas, Traps, and Lists
 
 No `NEEDS CLARIFICATION` remained after the spec's clarifications. These are the plan-level
 decisions, with what was checked on 2026-12-14.
@@ -230,13 +230,12 @@ decisions, with what was checked on 2026-12-14.
 ## R15: Special area sizes and caves
 
 - **Built (Phase 10)**: `SpecialAreaSizeDataSelection` (`Size`, `RollAgain`) is bound and read by
-  `SpecialAreaGenerator` through `IPercentileDataSelector`; the last row is `2000@True`. **Doubling**: the
-  book (Table V.B) says that on a 15-20 you roll again and add the result to the 2,000 sq. ft. row, and
-  that another 15-20 repeats the process "doubling" that row, "and so on". The generator reads that as
-  adding 2,000 for the first roll again, 4,000 for the second, 8,000 for the third, and so on, then the
-  size that ends the rolling (not doubled). The 2013 code and the conversion added 2,000 every time. This
-  is a reading of ambiguous wording; the test records it.
-
+  `SpecialAreaGenerator` through `IPercentileDataSelector`; the last row is `2000@True`. **Repeating**:
+  Table V.B says "roll again and add result to 9-10 above (if another 15-20 repeat the process, doubling
+  9-10 above, and so on)". The maintainer reads "repeat the process" as doing the stated step again, which
+  only adds, so every 15-20 adds the 2,000 and the size that ends the rolling is added last; "doubling"
+  describes two 2,000s, not a multiplier. The 2013 code did the same. A first attempt multiplied the base
+  (2,000, 4,000, 8,000), which the wording does not clearly ask for; it was replaced the same day.
 - **Decision**: `SpecialAreaSizeDataSelection` with `Size` (was length) and `RollAgain` (was
   "width greater than zero"; that row's `2000` is added to the size, so it becomes `Size` 2000 and
   `RollAgain` true). `CaveDataSelection` with `Descriptions`, `Contents`, `Length`, `Width`, and for
