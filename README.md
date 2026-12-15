@@ -35,6 +35,12 @@ var dungeonGenerator = kernel.Get<IDungeonGenerator>();
 
 Your particular syntax for how the Ninject injection should work will depend on your project (class library, web site, etc.)
 
+### Where the Rules Come From
+
+The way areas connect is based on the random dungeon generation in Appendix A of the AD&D 1st edition *Dungeon Master's Guide* (1979): the periodic check, doors, side passages, turns, chambers and rooms (shape, size, exits, contents), stairs, traps, and caves with their pools and lakes. Those tables roll a d20, and here they are written as percentile tables so they match the rest of DnDGen. The door types and similar tables follow the percentile tables of D&D 3.5 edition.
+
+For example, the number of exits for a room or chamber (`RoomExits` and `ChamberExits`) is that appendix's "Number of Exits" table: a space over a size limit gets one more exit than a smaller one, and the last row swaps a door for a passage depending on whether it is a room or a chamber.
+
 ### Installing DungeonGen
 
 The project is on [NuGet](https://www.nuget.org/packages/DnDGen.DungeonGen).
