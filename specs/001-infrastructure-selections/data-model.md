@@ -109,13 +109,16 @@ field has one meaning, and a row sets only the fields its kind uses.
 
 | Field | Type | Was |
 |---|---|---|
-| `Descriptions` | `IEnumerable<string>` | descriptions (`Double cavern`) |
 | `Contents` | `IEnumerable<string>` | contents (`Pool`, `Lake`) |
 | `Length` | string (a roll) | length |
 | `Width` | string (a roll) | width |
+| `HasSecondCavern` | bool | the `Double cavern` description |
 | `SecondCavernLength` | string (a roll) | first content of a double cavern |
 | `SecondCavernWidth` | string (a roll) | second content of a double cavern |
 | `SecondCavernContents` | `IEnumerable<string>` | the rest of a double cavern's contents |
+
+The `Descriptions` field in the first design is gone: the only description a cave row had was `Double cavern`,
+which `HasSecondCavern` replaces. `DescriptionConstants.DoubleCavern` stays (public), unused by the code.
 
 ## Tables
 

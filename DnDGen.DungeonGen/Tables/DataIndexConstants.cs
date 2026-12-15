@@ -48,6 +48,17 @@
             public const int RollAgain = 1;
         }
 
+        internal static class CaveData
+        {
+            public const int Contents = 0;
+            public const int Length = 1;
+            public const int Width = 2;
+            public const int HasSecondCavern = 3;
+            public const int SecondCavernLength = 4;
+            public const int SecondCavernWidth = 5;
+            public const int SecondCavernContents = 6;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

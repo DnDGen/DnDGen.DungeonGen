@@ -1,43 +1,31 @@
 ﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
-using System;
+using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class CaveGenerator(IAreaPercentileSelector areaPercentileSelector, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : IAreaGenerator
+    internal class CaveGenerator(IPercentileDataSelector<CaveDataSelection> caveSelector, Dice dice, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Cave;
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
         {
-            var selectedCave = areaPercentileSelector.SelectFrom(TableNameConstants.Caves);
+            var selection = caveSelector.SelectFrom(Config.Name, TableNameConstants.Caves);
 
-            var caves = new List<Area>
+            var firstCave = BuildCave(selection.Length, selection.Width, selection.Contents);
+            var caves = new List<Area> { firstCave };
+
+            if (selection.HasSecondCavern)
             {
-                selectedCave
-            };
-
-            if (selectedCave.Descriptions.Contains(DescriptionConstants.DoubleCavern))
-            {
-                var secondCave = new Area
-                {
-                    Type = AreaTypeConstants.Cave,
-                    Length = Convert.ToInt32(selectedCave.Contents.Miscellaneous.First()),
-                    Width = Convert.ToInt32(selectedCave.Contents.Miscellaneous.Skip(1).First())
-                };
-                secondCave.Contents.Miscellaneous = selectedCave.Contents.Miscellaneous.Skip(2);
-
+                var secondCave = BuildCave(selection.SecondCavernLength, selection.SecondCavernWidth, selection.SecondCavernContents);
                 caves.Add(secondCave);
-
-                selectedCave.Contents.Miscellaneous = [];
-                selectedCave.Descriptions = selectedCave.Descriptions.Except([DescriptionConstants.DoubleCavern]);
             }
 
             foreach (var cave in caves)
@@ -74,6 +62,19 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             }
 
             return caves;
+        }
+
+        private Area BuildCave(string lengthRoll, string widthRoll, IEnumerable<string> contents)
+        {
+            var cave = new Area
+            {
+                Type = AreaTypeConstants.Cave,
+                Length = dice.Roll(lengthRoll).AsSum<int>(),
+                Width = dice.Roll(widthRoll).AsSum<int>(),
+            };
+            cave.Contents.Miscellaneous = contents;
+
+            return cave;
         }
     }
 }

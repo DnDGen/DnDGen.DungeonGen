@@ -393,17 +393,17 @@ Source of truth: the maintainer's PDFs of the AD&D 1st edition DMG (Appendix A, 
 
 ### Tests first
 
-- [ ] T088 [P] [US2] Add `CaveDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, a single cave, a double cavern with and without a pool, a lake, roll dimensions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [ ] T089 [P] [US2] Rewrite the double-cavern cases of `CaveGeneratorTests.cs` (second cavern dimensions and contents, the first cave's contents cleared, `DoubleCavern` removed from the description); see them fail
-- [ ] T090 [P] [US2] Rewrite `Areas/Rooms/CavesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+- [X] T088 [P] [US2] Add `CaveDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, a single cave, a double cavern with and without a pool, a lake, roll dimensions. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [X] T089 [P] [US2] Rewrite the double-cavern cases of `CaveGeneratorTests.cs` (second cavern dimensions and contents, the first cave's contents cleared, `DoubleCavern` removed from the description); see them fail
+- [X] T090 [P] [US2] Rewrite `Areas/Rooms/CavesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T091 [US2] Implement `CaveDataSelection` and its indices; bind it
-- [ ] T092 [US2] Change `CaveGenerator.cs` to read it, with no `Contents.Miscellaneous.First()` or `Skip(1)` as sizes; the generator tests pass
-- [ ] T093 [US2] Rewrite `Caves.xml` with the script; the tables test passes
-- [ ] T094 [US3] Verify; record the Coverage log row
-- [ ] T095 [US3] Commit and stop: "Read cave rows through CaveDataSelection". Wait for the maintainer's review
+- [X] T091 [US2] Implement `CaveDataSelection` and its indices; bind it
+- [X] T092 [US2] Change `CaveGenerator.cs` to read it, with no `Contents.Miscellaneous.First()` or `Skip(1)` as sizes; the generator tests pass
+- [X] T093 [US2] Rewrite `Caves.xml` with the script; the tables test passes
+- [X] T094 [US3] Verify; record the Coverage log row
+- [X] T095 [US3] Commit and stop: "Read cave rows through CaveDataSelection". Wait for the maintainer's review
 
 ## Phase 12: Release (commit 12) [US3]
 
@@ -457,6 +457,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Features fix (after commit 9) | 100% (974 of 974) | blocks 100%, 0 not covered | 673 unit, 30 IoC, 596 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the contents generator caught |
 
 | Special area sizes (commit 10) | 100% (1024 of 1024) | blocks 100%, 0 not covered | mutations of the size logic caught; each roll again adds the 2,000 (the book's "doubling" is read as two 2,000s, as the 2013 code did) |
+
+| Caves (commit 11) | 100% (1055 of 1055) | blocks 100%, 0 not covered | 583 table, 761 unit, 30 IoC, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; eight mutations of the cave generator caught; no `Miscellaneous.First()` or `Skip(1)` left in the generators |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

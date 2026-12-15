@@ -1,4 +1,4 @@
-﻿# Research: Infrastructure Data Selections for Areas, Traps, and Lists
+# Research: Infrastructure Data Selections for Areas, Traps, and Lists
 
 No `NEEDS CLARIFICATION` remained after the spec's clarifications. These are the plan-level
 decisions, with what was checked on 2026-12-14.
@@ -228,6 +228,11 @@ decisions, with what was checked on 2026-12-14.
   boundary was untested before: an area exactly equal to the threshold gets no extra exit.
 
 ## R15: Special area sizes and caves
+
+- **Built (Phase 11)**: `CaveDataSelection` has `HasSecondCavern` (a bool, like `HasChamber`) in place of the
+  `Double cavern` description, so no row needs a marker description that the generator strips, and no
+  `Descriptions` field. `CaveGenerator` rolls each cavern's length and width itself (it takes `Dice`) and reads
+  the second cavern from named fields, with no `Contents.Miscellaneous.First()` or `Skip(1)`.
 
 - **Built (Phase 10)**: `SpecialAreaSizeDataSelection` (`Size`, `RollAgain`) is bound and read by
   `SpecialAreaGenerator` through `IPercentileDataSelector`; the last row is `2000@True`. **Repeating**:

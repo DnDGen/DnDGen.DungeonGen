@@ -2,43 +2,43 @@
 
 <percentiles>
   <percentile>
-        <lower>1</lower>
-        <content>Cave@@@40@60</content>
-        <upper>25</upper>
-    </percentile>
+    <lower>1</lower>
+    <content>@40@60@False@0@0@</content>
+    <upper>25</upper>
+  </percentile>
   <percentile>
     <lower>26</lower>
-    <content>Cave@@@50@75</content>
+    <content>@50@75@False@0@0@</content>
     <upper>35</upper>
   </percentile>
-    <percentile>
-        <lower>36</lower>
-        <content>Cave@Double cavern@60|60@20@30</content>
-        <upper>45</upper>
-    </percentile>
-    <percentile>
-        <lower>46</lower>
-        <content>Cave@Double cavern@80|90|Pool@35@50</content>
-        <upper>55</upper>
-    </percentile>
-    <percentile>
-        <lower>56</lower>
-        <content>Cave@@Pool@95@125</content>
-        <upper>70</upper>
-    </percentile>
-    <percentile>
-        <lower>71</lower>
-        <content>Cave@@@120@150</content>
-        <upper>80</upper>
-    </percentile>
+  <percentile>
+    <lower>36</lower>
+    <content>@20@30@True@60@60@</content>
+    <upper>45</upper>
+  </percentile>
+  <percentile>
+    <lower>46</lower>
+    <content>@35@50@True@80@90@Pool</content>
+    <upper>55</upper>
+  </percentile>
+  <percentile>
+    <lower>56</lower>
+    <content>Pool@95@125@False@0@0@</content>
+    <upper>70</upper>
+  </percentile>
+  <percentile>
+    <lower>71</lower>
+    <content>@120@150@False@0@0@</content>
+    <upper>80</upper>
+  </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Cave@@@150@200</content>
+    <content>@150@200@False@0@0@</content>
     <upper>90</upper>
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Cave@@Lake@1d6*10+240@1d6*10+340</content>
+    <content>Lake@1d6*10+240@1d6*10+340@False@0@0@</content>
     <upper>100</upper>
-    </percentile>
+  </percentile>
 </percentiles>
