@@ -1,6 +1,6 @@
 ﻿using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.Infrastructure.Selectors.Percentiles;
@@ -16,18 +16,18 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             get { return AreaTypeConstants.Special; }
         }
 
-        private readonly IAreaPercentileSelector areaPercentileSelector;
+        private readonly IPercentileDataSelector<SpecialAreaSizeDataSelection> sizeSelector;
         private readonly IPercentileSelector percentileSelector;
         private readonly IPoolGenerator poolGenerator;
         private readonly IAreaGeneratorFactory areaGeneratorFactory;
 
         public SpecialAreaGenerator(
-            IAreaPercentileSelector areaPercentileSelector,
+            IPercentileDataSelector<SpecialAreaSizeDataSelection> sizeSelector,
             IPercentileSelector percentileSelector,
             IPoolGenerator poolGenerator,
             IAreaGeneratorFactory areaGeneratorFactory)
         {
-            this.areaPercentileSelector = areaPercentileSelector;
+            this.sizeSelector = sizeSelector;
             this.percentileSelector = percentileSelector;
             this.poolGenerator = poolGenerator;
             this.areaGeneratorFactory = areaGeneratorFactory;
@@ -48,14 +48,23 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             area.Width = 1;
             area.Descriptions = new[] { shape };
 
-            var shouldReroll = false;
+            var rollAgainBase = 0;
+            SpecialAreaSizeDataSelection size;
 
             do
             {
-                var size = areaPercentileSelector.SelectFrom(TableNameConstants.SpecialAreaSizes);
-                area.Length += size.Width + size.Length;
-                shouldReroll = size.Width > 0;
-            } while (shouldReroll);
+                size = sizeSelector.SelectFrom(Config.Name, TableNameConstants.SpecialAreaSizes);
+
+                if (size.RollAgain)
+                {
+                    rollAgainBase = rollAgainBase == 0 ? size.Size : rollAgainBase * 2;
+                    area.Length += rollAgainBase;
+                }
+                else
+                {
+                    area.Length += size.Size;
+                }
+            } while (size.RollAgain);
 
             if (area.Descriptions.Contains(DescriptionConstants.Circular))
             {

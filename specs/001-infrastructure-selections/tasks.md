@@ -373,17 +373,17 @@ Source of truth: the maintainer's PDFs of the AD&D 1st edition DMG (Appendix A, 
 
 ### Tests first
 
-- [ ] T080 [P] [US2] Add `SpecialAreaSizeDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, roll again and not. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
-- [ ] T081 [P] [US2] Rewrite the size cases of `SpecialAreaGeneratorTests.cs` (one size, roll again once, roll again many times, sizes accumulate); see them fail
-- [ ] T082 [P] [US2] Rewrite `SpecialAreaSizesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
+- [X] T080 [P] [US2] Add `SpecialAreaSizeDataSelectionTests`: defaults, `SectionCount`, `Map` both ways, roll again and not. Selection tests follow the conventions above (defaults, `SectionCount`, `Map` both ways, empty and boundary cases, joined with the selection's `Delimiter`). Add a shell; see them fail
+- [X] T081 [P] [US2] Rewrite the size cases of `SpecialAreaGeneratorTests.cs` (one size, roll again once, roll again many times, sizes accumulate); see them fail
+- [X] T082 [P] [US2] Rewrite `SpecialAreaSizesTests.cs` through `DataHelper.Parse`, and add the IoC resolution test; see them fail
 
 ### Implementation
 
-- [ ] T083 [US2] Implement `SpecialAreaSizeDataSelection` and its indices; bind it
-- [ ] T084 [US2] Change `SpecialAreaGenerator.cs` to read it, with no `size.Width > 0` roll-again test; the generator tests pass
-- [ ] T085 [US2] Rewrite `SpecialAreaSizes.xml` with the script; the tables test passes
-- [ ] T086 [US3] Verify; record the Coverage log row
-- [ ] T087 [US3] Commit and stop: "Read special area sizes through SpecialAreaSizeDataSelection". Wait for the maintainer's review
+- [X] T083 [US2] Implement `SpecialAreaSizeDataSelection` and its indices; bind it
+- [X] T084 [US2] Change `SpecialAreaGenerator.cs` to read it, with no `size.Width > 0` roll-again test; the generator tests pass
+- [X] T085 [US2] Rewrite `SpecialAreaSizes.xml` with the script; the tables test passes
+- [X] T086 [US3] Verify; record the Coverage log row
+- [X] T087 [US3] Commit and stop: "Read special area sizes through SpecialAreaSizeDataSelection". Wait for the maintainer's review
 
 ## Phase 11: Caves (commit 11) [US1] [US2] [US3]
 
@@ -455,6 +455,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 | Exits (commit 9) | 100% (948 of 948) | blocks 100%, 0 not covered | 656 unit, 29 IoC, 592 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of each exit generator caught; no `Width--` left |
 
 | Features fix (after commit 9) | 100% (974 of 974) | blocks 100%, 0 not covered | 673 unit, 30 IoC, 596 tables, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; nine mutations of the contents generator caught |
+
+| Special area sizes (commit 10) | 100% (1024 of 1024) | blocks 100%, 0 not covered | seven mutations of the size logic caught; the repeated roll again now doubles its base |
 
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:

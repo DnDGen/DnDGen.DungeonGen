@@ -42,6 +42,12 @@
             public const int Quantity = 2;
         }
 
+        internal static class SpecialAreaSizeData
+        {
+            public const int Size = 0;
+            public const int RollAgain = 1;
+        }
+
         internal static class AreaData
         {
             public const int Type = 0;

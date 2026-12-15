@@ -229,6 +229,14 @@ decisions, with what was checked on 2026-12-14.
 
 ## R15: Special area sizes and caves
 
+- **Built (Phase 10)**: `SpecialAreaSizeDataSelection` (`Size`, `RollAgain`) is bound and read by
+  `SpecialAreaGenerator` through `IPercentileDataSelector`; the last row is `2000@True`. **Doubling**: the
+  book (Table V.B) says that on a 15-20 you roll again and add the result to the 2,000 sq. ft. row, and
+  that another 15-20 repeats the process "doubling" that row, "and so on". The generator reads that as
+  adding 2,000 for the first roll again, 4,000 for the second, 8,000 for the third, and so on, then the
+  size that ends the rolling (not doubled). The 2013 code and the conversion added 2,000 every time. This
+  is a reading of ambiguous wording; the test records it.
+
 - **Decision**: `SpecialAreaSizeDataSelection` with `Size` (was length) and `RollAgain` (was
   "width greater than zero"; that row's `2000` is added to the size, so it becomes `Size` 2000 and
   `RollAgain` true). `CaveDataSelection` with `Descriptions`, `Contents`, `Length`, `Width`, and for
