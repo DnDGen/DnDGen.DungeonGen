@@ -78,41 +78,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
             Assert.That(area.Descriptions, Is.EqualTo(["dodecahedron"]));
-            Assert.That(area.Length, Is.EqualTo(90210));
-            Assert.That(area.Width, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void Generate_SpecialShape_SquareFeetIsTheSize()
-        {
-            SetUpShape("dodecahedron");
-            SetUpSize(90210);
-
-            var area = specialAreaGenerator.Generate(9266, specifications).Single();
-
             Assert.That(area.SquareFeet, Is.EqualTo(90210));
-        }
-
-        [Test]
-        public void Generate_RollAgainRowsAndSizes_SquareFeetIsTheSumOfEverySelectedSize()
-        {
-            SetUpShape("dodecahedron");
-            SetUpSizes((500, true), (900, true), (1300, false));
-
-            var area = specialAreaGenerator.Generate(9266, specifications).Single();
-
-            Assert.That(area.SquareFeet, Is.EqualTo(500 + 900 + 1300));
-        }
-
-        [Test]
-        public void Generate_CircularShape_SquareFeetIsTheSize()
-        {
-            SetUpShape(DescriptionConstants.Circular);
-            SetUpSize(42);
-
-            var area = specialAreaGenerator.Generate(9266, specifications).Single();
-
-            Assert.That(area.SquareFeet, Is.EqualTo(42));
+            Assert.That(area.Length, Is.Zero);
+            Assert.That(area.Width, Is.Zero);
         }
 
         [Test]
@@ -123,8 +91,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2900));
-            Assert.That(area.Width, Is.EqualTo(1));
+            Assert.That(area.SquareFeet, Is.EqualTo(2900));
+            Assert.That(area.Length, Is.Zero);
+            Assert.That(area.Width, Is.Zero);
         }
 
         [Test]
@@ -135,7 +104,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2000 + 2000 + 900));
+            Assert.That(area.SquareFeet, Is.EqualTo(2000 + 2000 + 900));
         }
 
         [Test]
@@ -146,7 +115,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(2000 * 4 + 500));
+            Assert.That(area.SquareFeet, Is.EqualTo(2000 * 4 + 500));
         }
 
         [Test]
@@ -157,7 +126,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(42 + 42 + 10));
+            Assert.That(area.SquareFeet, Is.EqualTo(42 + 42 + 10));
         }
 
         [Test]
@@ -168,7 +137,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
 
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
-            Assert.That(area.Length, Is.EqualTo(500 + 900 + 1300));
+            Assert.That(area.SquareFeet, Is.EqualTo(500 + 900 + 1300));
         }
 
         [Test]
@@ -183,8 +152,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
             Assert.That(area.Descriptions, Is.EqualTo([DescriptionConstants.Circular]));
-            Assert.That(area.Length, Is.EqualTo(90210));
-            Assert.That(area.Width, Is.EqualTo(1));
+            Assert.That(area.SquareFeet, Is.EqualTo(90210));
+            Assert.That(area.Length, Is.Zero);
+            Assert.That(area.Width, Is.Zero);
             Assert.That(area.Contents.Pool, Is.EqualTo(pool));
         }
 
@@ -200,8 +170,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
             Assert.That(area.Descriptions, Is.EqualTo(["dodecahedron"]));
-            Assert.That(area.Length, Is.EqualTo(90210));
-            Assert.That(area.Width, Is.EqualTo(1));
+            Assert.That(area.SquareFeet, Is.EqualTo(90210));
+            Assert.That(area.Length, Is.Zero);
+            Assert.That(area.Width, Is.Zero);
             Assert.That(area.Contents.Pool, Is.Null);
         }
 
@@ -217,8 +188,9 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             var area = specialAreaGenerator.Generate(9266, specifications).Single();
 
             Assert.That(area.Descriptions, Is.EqualTo([DescriptionConstants.Circular]));
-            Assert.That(area.Length, Is.EqualTo(90210));
-            Assert.That(area.Width, Is.EqualTo(1));
+            Assert.That(area.SquareFeet, Is.EqualTo(90210));
+            Assert.That(area.Length, Is.Zero);
+            Assert.That(area.Width, Is.Zero);
             Assert.That(area.Contents.Pool, Is.Null);
         }
 
