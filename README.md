@@ -33,7 +33,7 @@ var dungeonGenerator = kernel.Get<IDungeonGenerator>();
 
 ## Use
 
-Tell `IDungeonGenerator` the dungeon level (1 to 20) and the `EncounterSpecifications` (from [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen)) that describe the environment and party level for any encounters. Each call returns the areas generated, with their contents:
+Tell `IDungeonGenerator` the physical level of the dungeon you are on and the `EncounterSpecifications` (from [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen)) that describe the environment and party level for any encounters. Each call returns the areas generated, with their contents:
 
 ```C#
 var specifications = new EncounterSpecifications
@@ -54,16 +54,16 @@ Stairs and chimneys that lead up past level 1 reach the surface, and produce an 
 
 #### IDungeonGenerator
 
-Both methods return the areas in the order you meet them, and the same specifications are used for every encounter, trap, and treasure along the way.
+Both methods return the areas in the order you meet them. The same specifications are used for every encounter, trap, and treasure along the way.
 
 | Method | Returns |
 | --- | --- |
-| `GenerateFromHall(int dungeonLevel, EncounterSpecifications environment)` | The areas found while walking down a hall: each periodic check, in turn, until it finds a real area. If the only area found is a hall, its `Width` is 0. If it finds doors, you get every door on the hall, and a 30 foot hall that continues if none is straight ahead |
-| `GenerateFromDoor(int dungeonLevel, EncounterSpecifications environment)` | The areas found on opening a door: what is behind it. A hall behind the door is generated as a hall, so you get its size and any special features |
+| `GenerateFromHall(int dungeonLevel, EncounterSpecifications environment)` | What comes next while walking down a hall: a door, a turn, a side passage, a room, stairs, and so on, along with anything the periodic check finds on the way. If it is doors, you get every door along the hall, and the hall continues 30 feet if none of them is straight ahead |
+| `GenerateFromDoor(int dungeonLevel, EncounterSpecifications environment)` | What is behind a door. A hall behind the door is generated as a hall, with its size and any special features |
 
 How the parameters are used:
 
-- `dungeonLevel` is the level of the dungeon you are on, from 1 to 20. It only matters for stairs, which go up or down from it: "Down to level 8", or a surface exit when the stairs lead up past level 1.
+- `dungeonLevel` is the physical level of the dungeon (1 is the top), not the level of the party. It only matters for stairs, which go up or down from it: "Down to level 8", or a surface exit when the stairs lead up past level 1.
 - `environment` is the [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen) `EncounterSpecifications` for any encounters. Its `Level` is the party level for treasure, traps, and encounters. DungeonGen sets `AllowAquatic` itself for each area's encounters: true for an area with water (a pool, lake, stream, or river), false for any other, whatever you set. Encounters in a cave's pool are always allowed to be aquatic.
 - A trap's challenge rating follows the party level: 1 to 6 gets the low-level traps, 7 to 12 the mid-level traps, and 13 and above the high-level traps.
 
@@ -79,7 +79,7 @@ Loads DungeonGen, and its dependencies, into a Ninject kernel. Its only method i
 
 #### Area
 
-One part of the dungeon. A hall, turn, side passage, or stairs is a passage; a room, chamber, or cave is a space you walk into.
+One part of the dungeon, such as a hall, a door, or a room.
 
 | Constructor |
 | --- |
@@ -88,9 +88,9 @@ One part of the dungeon. A hall, turn, side passage, or stairs is a passage; a r
 | Property | Type | Description |
 | --- | --- | --- |
 | `Type` | `string` | The kind of area, from `AreaTypeConstants`. Empty by default |
-| `Length` | `int` | The length in feet. 0 by default, and 0 for areas that don't have one, such as a door or a dead end |
-| `Width` | `int` | The width in feet. 0 by default, and 0 for passages, which have only a length |
-| `Descriptions` | `IEnumerable<string>` | What is notable about the area, such as the way a door opens, where it is, or which way the stairs go. Empty by default. Some are from `DescriptionConstants` or `SidePassageConstants` |
+| `Length` | `int` | The length in feet. 0 by default, and for areas with none, such as a door or a dead end. For an area with a `Width` of 1, it is the area in square feet |
+| `Width` | `int` | The width in feet. 0 by default, which means the same width as the passage it continues from, such as a hall that goes on or a turn. 1 means `Length` is the area in square feet, for rooms and chambers of an odd shape |
+| `Descriptions` | `IEnumerable<string>` | What is notable about the area, such as a door's material, whether it slides, is stuck or locked, and where it is, or which way the stairs go. Empty by default. Some are from `DescriptionConstants` or `SidePassageConstants` |
 | `Contents` | `Contents` | What is in the area. Empty by default, not null |
 
 #### Contents
@@ -105,14 +105,14 @@ What is in an area. The collections are empty, not null, when the area has none 
 | --- | --- | --- |
 | `Encounters` | `IEnumerable<Encounter>` | An [EncounterGen](https://github.com/DnDGen/DnDGen.EncounterGen) `Encounter` for each encounter in the area |
 | `Treasures` | `IEnumerable<DungeonTreasure>` | The treasure, and how it is kept |
-| `Miscellaneous` | `IEnumerable<string>` | The rest of what is in the area, as text: the features of a room or chamber, the water crossing a hall, and a marker for each encounter, trap, or treasure that has its own entry in the other collections. Some are from `ContentsConstants` or `ContentsTypeConstants` |
+| `Miscellaneous` | `IEnumerable<string>` | The rest of what is in the area, as text: the features of a room or chamber, and the water crossing a hall. It also has a marker (`Encounter`, `Trap`, `Treasure`, or `Pool`) for each of those the area holds, which repeats the entry in the other collection. Some are from `ContentsConstants` or `ContentsTypeConstants` |
 | `Traps` | `IEnumerable<Trap>` | The traps |
-| `Pool` | `Pool` | The pool in the area, for a cave with one. Null by default |
+| `Pool` | `Pool` | The pool in the area. Null by default |
 | `IsEmpty` | `bool` | True if there are no encounters, treasures, miscellaneous contents, or traps, and no pool. Read only |
 
 #### DungeonTreasure
 
-Treasure in a dungeon is in something, and sometimes hidden.
+Treasure in a dungeon is in something, and hidden.
 
 | Constructor |
 | --- |
@@ -122,7 +122,7 @@ Treasure in a dungeon is in something, and sometimes hidden.
 | --- | --- | --- |
 | `Container` | `string` | What the treasure is in, such as chests, sacks, or pottery jars. Empty by default |
 | `Treasure` | `Treasure` | The [TreasureGen](https://github.com/DnDGen/DnDGen.TreasureGen) `Treasure`, generated for the party level. A new, empty one by default |
-| `Concealment` | `string` | How the treasure is hidden, if it is. Empty by default |
+| `Concealment` | `string` | How the treasure is hidden. Every treasure the generator makes is hidden. Empty by default |
 
 #### Pool
 
@@ -148,7 +148,7 @@ The pool of a cave. A pool can hold a creature, treasure, a magic power, or none
 | --- | --- | --- |
 | `Name` | `string` | The trap, from the 3.5 System Reference Document's sample traps. Empty by default |
 | `Descriptions` | `IEnumerable<string>` | How the trap works: its type, trigger, reset, and effect. Empty by default |
-| `ChallengeRating` | `int` | The trap's challenge rating, 1 to 10. 0 by default |
+| `ChallengeRating` | `int` | The trap's challenge rating. 0 by default |
 | `SearchDC` | `int` | The DC to find the trap with the Search skill. 0 by default |
 | `DisableDeviceDC` | `int` | The DC to disarm the trap with the Disable Device skill. 0 by default |
 
