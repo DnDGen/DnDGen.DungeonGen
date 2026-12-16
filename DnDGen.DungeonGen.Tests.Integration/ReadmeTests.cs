@@ -81,6 +81,7 @@ namespace DnDGen.DungeonGen.Tests.Integration
             Assert.That(area.Type, Is.Empty);
             Assert.That(area.Length, Is.Zero);
             Assert.That(area.Width, Is.Zero);
+            Assert.That(area.SquareFeet, Is.Zero);
             Assert.That(area.Descriptions, Is.Empty);
             Assert.That(area.Contents, Is.Not.Null);
             Assert.That(area.Contents.IsEmpty, Is.True);
