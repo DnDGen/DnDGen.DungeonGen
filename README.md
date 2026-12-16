@@ -112,7 +112,7 @@ What is in an area. The collections are empty, not null, when the area has none 
 
 #### DungeonTreasure
 
-Treasure in a dungeon is in something, and hidden.
+Treasure in a dungeon is kept in a container and concealed.
 
 | Constructor |
 | --- |
@@ -122,7 +122,7 @@ Treasure in a dungeon is in something, and hidden.
 | --- | --- | --- |
 | `Container` | `string` | What the treasure is in, such as chests, sacks, or pottery jars. Empty by default |
 | `Treasure` | `Treasure` | The [TreasureGen](https://github.com/DnDGen/DnDGen.TreasureGen) `Treasure`, generated for the party level. A new, empty one by default |
-| `Concealment` | `string` | How the treasure is hidden. Every treasure the generator makes is hidden. Empty by default |
+| `Concealment` | `string` | How the treasure is concealed. Empty by default |
 
 #### Pool
 
