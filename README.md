@@ -156,8 +156,8 @@ The pool of a cave. A pool can hold a creature, treasure, a magic power, or none
 
 | Constants | What it names |
 | --- | --- |
-| `AreaTypeConstants` | The kinds of area for `Area.Type`: `Cave`, `Chamber`, `Dead end`, `Door`, `Entrance/Exit`, `General`, `Hall`, `Room`, `Side passage`, `Special`, `Stairs`, and `Turn`. A `General` area is the periodic check that finds a trap or a wandering encounter in the passage. The generator keeps going past it |
-| `ContentsConstants` | Specific entries of `Contents.Miscellaneous`: a chasm, river, or stream across a hall, the gallery of a hall and its stairs, and the pools. Some have a word in capitals, such as `ALIGNMENT` or `DESTINATION`, that is replaced in the generated pool |
+| `AreaTypeConstants` | The kinds of area for `Area.Type`: `Cave`, `Chamber`, `Dead end`, `Door`, `Entrance/Exit`, `General`, `Hall`, `Room`, `Side passage`, `Special`, `Stairs`, and `Turn`. A `General` area is a trap or a wandering encounter the periodic check found in the passage, and holds only that. The generator keeps going past it to the next area |
+| `ContentsConstants` | Specific entries of `Contents.Miscellaneous`: a chasm, river, or stream across a hall, the gallery of a hall and its stairs, and the pools. Some have a placeholder in capitals, such as `ALIGNMENT` or `DESTINATION`, that gets filled with a random value during generation |
 | `ContentsTypeConstants` | The markers in `Contents.Miscellaneous` for what an area holds: `Encounter`, `Lake`, `Pool`, `Trap`, and `Treasure` |
 | `DescriptionConstants` | Entries of `Area.Descriptions`: the way a door or the stairs is built or opens (`Wooden`, `Stone`, `Iron`, `Magically reinforced`, `Slides up`, `Trap door`, `Chimney`, and so on), the shape of a room (`Circular`), `Double cavern`, and where a door is (`On the left`, `On the right`, and `Straight ahead`) |
 | `SidePassageConstants` | The kinds of side passage, in `Area.Descriptions`: the 90 and 45 degree turns left and right, the T, Y, cross, and X intersections, and the parallel passage |
