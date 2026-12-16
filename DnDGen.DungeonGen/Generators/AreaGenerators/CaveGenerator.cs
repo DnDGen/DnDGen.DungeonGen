@@ -69,6 +69,7 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                 Length = dice.Roll(lengthRoll).AsSum<int>(),
                 Width = dice.Roll(widthRoll).AsSum<int>(),
             };
+            cave.CalculateSquareFeet();
             cave.Contents.Miscellaneous = contents;
 
             return cave;

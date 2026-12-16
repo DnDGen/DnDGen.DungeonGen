@@ -23,6 +23,7 @@ namespace DnDGen.DungeonGen.Models
 
         internal void CalculateSquareFeet()
         {
+            SquareFeet = Length > 0 && Width > 0 ? Length * Width : 0;
         }
 
         internal static Area From(AreaDataSelection selection, Dice dice)
@@ -35,6 +36,7 @@ namespace DnDGen.DungeonGen.Models
                 Width = dice.Roll(selection.Width).AsSum(),
             };
 
+            area.CalculateSquareFeet();
             area.Contents.Miscellaneous = selection.Contents;
 
             return area;

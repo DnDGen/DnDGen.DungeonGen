@@ -56,6 +56,9 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                 area.Length += size.Size;
             } while (size.RollAgain);
 
+            //INFO: A width of 1 means the length is the area in square feet
+            area.CalculateSquareFeet();
+
             if (area.Descriptions.Contains(DescriptionConstants.Circular))
             {
                 area.Contents.Pool = poolGenerator.Generate(environment);
