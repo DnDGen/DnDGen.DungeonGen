@@ -25,8 +25,12 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC
             Assert.That(first, Is.EqualTo(second));
         }
 
+        //INFO: The first resolution of a type pays a one-time cost (JIT, Ninject planning, loading data tables),
+        //which on a busy CI runner can take several hundred milliseconds. Resolve once untimed, then time a warm resolution,
+        //so the limit catches work done on every resolution rather than the cold start.
         private T InjectAndAssertDuration<T>(int timeLimit = TimeLimitInMilliseconds)
         {
+            GetNewInstanceOf<T>();
             Stopwatch.Restart();
 
             var instance = GetNewInstanceOf<T>();
@@ -37,6 +41,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.IoC
 
         private T InjectAndAssertDuration<T>(string name, int timeLimit = TimeLimitInMilliseconds)
         {
+            GetNewInstanceOf<T>(name);
             Stopwatch.Restart();
 
             var instance = GetNewInstanceOf<T>(name);
