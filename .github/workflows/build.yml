@@ -7,9 +7,29 @@ on:
 permissions:
   contents: read
 
+# TEMPORARY, diagnostic branch only: runs just the IoC tier, with the same runner, build and test command as
+# DnDGen/.github's nuget-build.yml@v1. Restore the shared workflow before this branch goes anywhere.
+concurrency:
+  group: ioc-only-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: build
-    uses: DnDGen/.github/.github/workflows/nuget-build.yml@v1
-    with:
-      project: DnDGen.DungeonGen
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PROJECT: DnDGen.DungeonGen
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Build
+        run: dotnet build "$env:PROJECT/$env:PROJECT.csproj" --configuration Release
+
+      - name: IoC tests
+        env:
+          TESTS: DnDGen.DungeonGen.Tests.Integration.IoC
+        run: dotnet test "$env:TESTS/$env:TESTS.csproj" -v normal --collect "Code Coverage;Format=cobertura" --settings CodeCoverage.runsettings --results-directory TestResults
