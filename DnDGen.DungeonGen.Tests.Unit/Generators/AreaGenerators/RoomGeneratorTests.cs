@@ -7,7 +7,6 @@ using DnDGen.DungeonGen.Selectors;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.Infrastructure.Factories;
 using Moq;
 using NUnit.Framework;
 using System.Linq;
@@ -24,7 +23,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         private Mock<IExitGenerator> mockExitGenerator;
         private Mock<IContentsGenerator> mockContentsGenerator;
         private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
-        private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -35,8 +33,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockExitGenerator = new Mock<IExitGenerator>();
             mockContentsGenerator = new Mock<IContentsGenerator>();
             mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
-            mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            roomGenerator = new RoomGenerator(mockAreaPercentileSelector.Object, mockAreaGeneratorFactory.Object, mockJustInTimeFactory.Object, mockContentsGenerator.Object);
+            roomGenerator = new RoomGenerator(mockAreaPercentileSelector.Object, mockAreaGeneratorFactory.Object, mockExitGenerator.Object, mockContentsGenerator.Object);
 
             specifications = new EncounterSpecifications();
             selectedRoom = new Area
@@ -48,7 +45,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockAreaGeneratorFactory.Setup(f => f.Build(AreaTypeConstants.Special)).Returns(mockSpecialAreaGenerator.Object);
             mockAreaPercentileSelector.Setup(s => s.SelectFrom(TableNameConstants.Rooms)).Returns(selectedRoom);
             mockContentsGenerator.Setup(g => g.Generate(It.IsAny<int>())).Returns(() => new Contents());
-            mockJustInTimeFactory.Setup(f => f.Build<IExitGenerator>(AreaTypeConstants.Room)).Returns(mockExitGenerator.Object);
         }
 
         [Test]

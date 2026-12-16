@@ -4,7 +4,6 @@ using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen;
@@ -26,7 +25,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         private List<string> selectedPool;
         private Encounter encounter;
         private Treasure treasure;
-        private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -36,8 +34,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             mockCollectionSelector = new Mock<ICollectionSelector>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
-            mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            poolGenerator = new PoolGenerator(mockPercentileSelector.Object, mockCollectionSelector.Object, mockJustInTimeFactory.Object);
+            poolGenerator = new PoolGenerator(mockPercentileSelector.Object, mockCollectionSelector.Object, mockEncounterGenerator.Object, mockTreasureGenerator.Object);
 
             specifications = new EncounterSpecifications();
             selectedPool = [];
@@ -49,8 +46,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             specifications.Temperature = "temperature";
             specifications.TimeOfDay = "time of day";
 
-            mockJustInTimeFactory.Setup(f => f.Build<IEncounterGenerator>()).Returns(mockEncounterGenerator.Object);
-            mockJustInTimeFactory.Setup(f => f.Build<ITreasureGenerator>()).Returns(mockTreasureGenerator.Object);
             mockPercentileSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Pools)).Returns("pool key");
             mockCollectionSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.PoolContents, "pool key")).Returns(() => selectedPool);
             mockEncounterGenerator.Setup(g => g.Generate(

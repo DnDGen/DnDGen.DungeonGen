@@ -1,7 +1,6 @@
 ﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
 using DnDGen.TreasureGen.Generators;
@@ -10,7 +9,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class ContentsGenerator(IPercentileDataSelector<AreaContentsDataSelection> contentsSelector, IPercentileDataSelector<FeatureQuantityDataSelection> featureQuantitySelector, Dice dice, IPercentileSelector percentileSelector, JustInTimeFactory justInTimeFactory) : IContentsGenerator
+    internal class ContentsGenerator(IPercentileDataSelector<AreaContentsDataSelection> contentsSelector, IPercentileDataSelector<FeatureQuantityDataSelection> featureQuantitySelector, Dice dice, IPercentileSelector percentileSelector, ITreasureGenerator treasureGenerator) : IContentsGenerator
     {
         public Contents Generate(int partyLevel)
         {
@@ -35,7 +34,6 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
                     Container = percentileSelector.SelectFrom(Config.Name, TableNameConstants.TreasureContainers)
                 };
 
-                var treasureGenerator = justInTimeFactory.Build<ITreasureGenerator>();
                 dungeonTreasure.Treasure = treasureGenerator.GenerateAtLevel(partyLevel);
 
                 contents.Treasures = [dungeonTreasure];

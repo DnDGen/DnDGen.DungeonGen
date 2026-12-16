@@ -1,7 +1,6 @@
 ﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.TreasureGen.Generators;
@@ -9,7 +8,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.ContentGenerators
 {
-    internal class PoolGenerator(IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, JustInTimeFactory justInTimeFactory) : IPoolGenerator
+    internal class PoolGenerator(IPercentileSelector percentileSelector, ICollectionSelector collectionSelector, IEncounterGenerator encounterGenerator, ITreasureGenerator treasureGenerator) : IPoolGenerator
     {
         public Pool Generate(EncounterSpecifications environment)
         {
@@ -28,7 +27,6 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
                     var specifications = environment.Clone();
                     specifications.AllowAquatic = true;
 
-                    var encounterGenerator = justInTimeFactory.Build<IEncounterGenerator>();
                     pool.Encounter = encounterGenerator.Generate(specifications);
                 }
 
@@ -39,7 +37,6 @@ namespace DnDGen.DungeonGen.Generators.ContentGenerators
                         Container = percentileSelector.SelectFrom(Config.Name, TableNameConstants.TreasureContainers)
                     };
 
-                    var treasureGenerator = justInTimeFactory.Build<ITreasureGenerator>();
                     pool.Treasure.Treasure = treasureGenerator.GenerateAtLevel(environment.Level);
                 }
 
