@@ -88,8 +88,8 @@ One part of the dungeon, such as a hall, a door, or a room.
 | Property | Type | Description |
 | --- | --- | --- |
 | `Type` | `string` | The kind of area, from `AreaTypeConstants`. Empty by default |
-| `Length` | `int` | The length in feet. 0 by default, and for areas with none, such as a door or a dead end. For oddly shaped areas, see `SquareFeet` |
-| `Width` | `int` | The width in feet. 0 by default, which means the same width as the passage it continues from, such as a hall that goes on or a turn. For oddly shaped areas, see `SquareFeet` |
+| `Length` | `int` | The length in feet. 0 by default, and for areas with none, such as a door or a dead end. For oddly shaped areas, it is 0 and the size is in `SquareFeet` |
+| `Width` | `int` | The width in feet. 0 by default, which means the same width as the passage it continues from, such as a hall that goes on or a turn. For oddly shaped areas, it is also 0 and the size is in `SquareFeet` |
 | `SquareFeet` | `int` | The size of the area in square feet. 0 by default, which means unknown, such as for a door or a hall that continues the width of the passage before it |
 | `Descriptions` | `IEnumerable<string>` | What is notable about the area, such as a door's material, whether it slides, is stuck or locked, and where it is, or which way the stairs go. Empty by default. Some are from `DescriptionConstants` or `SidePassageConstants` |
 | `Contents` | `Contents` | What is in the area. Empty by default, not null |

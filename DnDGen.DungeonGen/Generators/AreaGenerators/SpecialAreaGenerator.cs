@@ -45,7 +45,6 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             }
 
             var area = new Area();
-            area.Width = 1;
             area.Descriptions = new[] { shape };
 
             SpecialAreaSizeDataSelection size;
@@ -53,11 +52,8 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             do
             {
                 size = sizeSelector.SelectFrom(Config.Name, TableNameConstants.SpecialAreaSizes);
-                area.Length += size.Size;
+                area.SquareFeet += size.Size;
             } while (size.RollAgain);
-
-            //INFO: A width of 1 means the length is the area in square feet
-            area.CalculateSquareFeet();
 
             if (area.Descriptions.Contains(DescriptionConstants.Circular))
             {
