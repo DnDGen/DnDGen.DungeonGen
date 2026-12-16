@@ -41,11 +41,11 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                     var lakeKey = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Lakes);
                     var lake = collectionSelector.SelectFrom(Config.Name, TableNameConstants.LakeContents, lakeKey);
 
-                    foreach (var section in lake)
+                    foreach (var content in lake)
                     {
-                        cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([section]);
+                        cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([content]);
 
-                        if (section == ContentsTypeConstants.Encounter)
+                        if (content == ContentsTypeConstants.Encounter)
                         {
                             var specifications = environment.Clone();
                             //INFO: Because this is for a lake
