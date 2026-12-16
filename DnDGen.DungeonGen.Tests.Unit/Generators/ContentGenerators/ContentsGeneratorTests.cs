@@ -2,7 +2,6 @@
 using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
 using DnDGen.TreasureGen;
@@ -24,7 +23,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
         private Mock<Dice> mockDice;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ITreasureGenerator> mockTreasureGenerator;
-        private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
         [SetUp]
         public void Setup()
@@ -34,14 +32,12 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.ContentGenerators
             mockDice = new Mock<Dice>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockTreasureGenerator = new Mock<ITreasureGenerator>();
-            mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            contentsGenerator = new ContentsGenerator(mockContentsSelector.Object, mockFeatureQuantitySelector.Object, mockDice.Object, mockPercentileSelector.Object, mockJustInTimeFactory.Object);
+            contentsGenerator = new ContentsGenerator(mockContentsSelector.Object, mockFeatureQuantitySelector.Object, mockDice.Object, mockPercentileSelector.Object, mockTreasureGenerator.Object);
             selectedContents = new AreaContentsDataSelection();
             selectedFeatureQuantities = new FeatureQuantityDataSelection();
 
             mockContentsSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Contents)).Returns(selectedContents);
             mockFeatureQuantitySelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.FeatureQuantities)).Returns(selectedFeatureQuantities);
-            mockJustInTimeFactory.Setup(f => f.Build<ITreasureGenerator>()).Returns(mockTreasureGenerator.Object);
             mockDice.SetUpRoll("0", 0);
         }
 

@@ -2,7 +2,6 @@
 using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
@@ -11,7 +10,7 @@ using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class CaveGenerator(IPercentileDataSelector<CaveDataSelection> caveSelector, Dice dice, JustInTimeFactory justInTimeFactory, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : IAreaGenerator
+    internal class CaveGenerator(IPercentileDataSelector<CaveDataSelection> caveSelector, Dice dice, IPoolGenerator poolGenerator, IEncounterGenerator encounterGenerator, IPercentileSelector percentileSelector, ICollectionSelector collectionSelector) : IAreaGenerator
     {
         public string AreaType => AreaTypeConstants.Cave;
 
@@ -32,7 +31,6 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             {
                 if (cave.Contents.Miscellaneous.Contains(ContentsTypeConstants.Pool))
                 {
-                    var poolGenerator = justInTimeFactory.Build<IPoolGenerator>();
                     cave.Contents.Pool = poolGenerator.Generate(environment);
                 }
 
@@ -41,17 +39,16 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
                     var lakeKey = percentileSelector.SelectFrom(Config.Name, TableNameConstants.Lakes);
                     var lake = collectionSelector.SelectFrom(Config.Name, TableNameConstants.LakeContents, lakeKey);
 
-                    foreach (var section in lake)
+                    foreach (var content in lake)
                     {
-                        cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([section]);
+                        cave.Contents.Miscellaneous = cave.Contents.Miscellaneous.Union([content]);
 
-                        if (section == ContentsTypeConstants.Encounter)
+                        if (content == ContentsTypeConstants.Encounter)
                         {
                             var specifications = environment.Clone();
                             //INFO: Because this is for a lake
                             specifications.AllowAquatic = true;
 
-                            var encounterGenerator = justInTimeFactory.Build<IEncounterGenerator>();
                             var encounter = encounterGenerator.Generate(specifications);
                             cave.Contents.Encounters = cave.Contents.Encounters.Union([encounter]);
                         }

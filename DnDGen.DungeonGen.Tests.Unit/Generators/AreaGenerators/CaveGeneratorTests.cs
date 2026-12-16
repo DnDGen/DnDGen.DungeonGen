@@ -5,7 +5,6 @@ using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
 using DnDGen.EncounterGen.Models;
-using DnDGen.Infrastructure.Factories;
 using DnDGen.Infrastructure.Selectors.Collections;
 using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
@@ -26,7 +25,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<ICollectionSelector> mockCollectionSelector;
         private Mock<IEncounterGenerator> mockEncounterGenerator;
-        private Mock<JustInTimeFactory> mockJustInTimeFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
@@ -38,8 +36,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             mockPercentileSelector = new Mock<IPercentileSelector>();
             mockCollectionSelector = new Mock<ICollectionSelector>();
             mockEncounterGenerator = new Mock<IEncounterGenerator>();
-            mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            caveGenerator = new CaveGenerator(mockCaveSelector.Object, mockDice.Object, mockJustInTimeFactory.Object, mockPercentileSelector.Object, mockCollectionSelector.Object);
+            caveGenerator = new CaveGenerator(mockCaveSelector.Object, mockDice.Object, mockPoolGenerator.Object, mockEncounterGenerator.Object, mockPercentileSelector.Object, mockCollectionSelector.Object);
             selectedCave = new CaveDataSelection();
             specifications = new EncounterSpecifications
             {
@@ -50,8 +47,6 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             };
 
             mockCaveSelector.Setup(s => s.SelectFrom(Config.Name, TableNameConstants.Caves)).Returns(selectedCave);
-            mockJustInTimeFactory.Setup(f => f.Build<IPoolGenerator>()).Returns(mockPoolGenerator.Object);
-            mockJustInTimeFactory.Setup(f => f.Build<IEncounterGenerator>()).Returns(mockEncounterGenerator.Object);
             mockDice.SetUpRoll("0", 0);
         }
 
