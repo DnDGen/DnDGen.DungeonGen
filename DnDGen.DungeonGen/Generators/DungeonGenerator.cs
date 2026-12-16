@@ -74,6 +74,7 @@ namespace DnDGen.DungeonGen.Generators
                 if (area.Type == AreaTypeConstants.Hall && tableName == TableNameConstants.DungeonAreaFromHall)
                 {
                     area.Width = 0;
+                    area.CalculateSquareFeet();
                 }
             }
 

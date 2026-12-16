@@ -54,6 +54,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(originalHall.Type, Is.EqualTo(AreaTypeConstants.Hall));
             Assert.That(originalHall.Length, Is.EqualTo(30));
             Assert.That(originalHall.Width, Is.EqualTo(0));
+            Assert.That(originalHall.SquareFeet, Is.EqualTo(0));
 
             Assert.That(sidePassage, Is.EqualTo(generatedSidePassage));
             Assert.That(sidePassage.Descriptions.Single(), Is.EqualTo("description"));
@@ -122,6 +123,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(middle.Type, Is.EqualTo(AreaTypeConstants.Hall));
             Assert.That(middle.Length, Is.EqualTo(30));
             Assert.That(middle.Width, Is.EqualTo(0));
+            Assert.That(middle.SquareFeet, Is.EqualTo(0));
             Assert.That(last, Is.EqualTo(rightHall));
             Assert.That(last.Descriptions.Single(), Is.EqualTo(SidePassageConstants.Right90Degrees));
         }

@@ -36,6 +36,9 @@ namespace DnDGen.DungeonGen.Generators.AreaGenerators
             leftPassage.Width = maxWidth;
             rightPassage.Width = maxWidth;
 
+            leftPassage.CalculateSquareFeet();
+            rightPassage.CalculateSquareFeet();
+
             return [leftPassage, rightPassage];
         }
     }

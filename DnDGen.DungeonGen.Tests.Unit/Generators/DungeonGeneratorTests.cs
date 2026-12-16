@@ -338,6 +338,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             Assert.That(last, Is.Not.EqualTo(otherDoor));
             Assert.That(last.Type, Is.EqualTo(AreaTypeConstants.Hall));
             Assert.That(last.Width, Is.EqualTo(0));
+            Assert.That(last.SquareFeet, Is.EqualTo(0));
             Assert.That(last.Length, Is.EqualTo(30));
             Assert.That(last.Contents.IsEmpty, Is.True);
             Assert.That(last.Descriptions, Is.Empty);
@@ -368,6 +369,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
             Assert.That(hall.Type, Is.EqualTo(AreaTypeConstants.Hall));
             Assert.That(hall.Length, Is.EqualTo(30));
             Assert.That(hall.Width, Is.EqualTo(0));
+            Assert.That(hall.SquareFeet, Is.EqualTo(0));
             Assert.That(hall.Contents.IsEmpty, Is.True);
             Assert.That(hall.Descriptions, Is.Empty);
         }
@@ -517,13 +519,14 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators
         [Test]
         public void GenerateFromHall_LoneHall_ResetsWidthToContinueAtTheSameWidth()
         {
-            var selectedArea = new Area { Type = AreaTypeConstants.Hall, Length = 600, Width = 42 };
+            var selectedArea = new Area { Type = AreaTypeConstants.Hall, Length = 600, Width = 42, SquareFeet = 600 * 42 };
             SetUpAreas(TableNameConstants.DungeonAreaFromHall, selectedArea);
 
             var area = dungeonGenerator.GenerateFromHall(9266, specifications).Single();
             Assert.That(area.Type, Is.EqualTo(AreaTypeConstants.Hall));
             Assert.That(area.Length, Is.EqualTo(600));
             Assert.That(area.Width, Is.EqualTo(0));
+            Assert.That(area.SquareFeet, Is.EqualTo(0));
         }
 
         [Test]

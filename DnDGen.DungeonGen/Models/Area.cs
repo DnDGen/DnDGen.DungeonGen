@@ -10,6 +10,7 @@ namespace DnDGen.DungeonGen.Models
         public string Type { get; set; }
         public int Length { get; set; }
         public int Width { get; set; }
+        public int SquareFeet { get; set; }
         public IEnumerable<string> Descriptions { get; set; }
         public Contents Contents { get; set; }
 
@@ -18,6 +19,11 @@ namespace DnDGen.DungeonGen.Models
             Contents = new Contents();
             Descriptions = Enumerable.Empty<string>();
             Type = string.Empty;
+        }
+
+        internal void CalculateSquareFeet()
+        {
+            SquareFeet = Length * Width;
         }
 
         internal static Area From(AreaDataSelection selection, Dice dice)
@@ -30,6 +36,7 @@ namespace DnDGen.DungeonGen.Models
                 Width = dice.Roll(selection.Width).AsSum(),
             };
 
+            area.CalculateSquareFeet();
             area.Contents.Miscellaneous = selection.Contents;
 
             return area;

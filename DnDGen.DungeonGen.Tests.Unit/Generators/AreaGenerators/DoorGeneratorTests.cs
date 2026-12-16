@@ -64,6 +64,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(door.Descriptions, Is.EquivalentTo(descriptions));
             Assert.That(door.Length, Is.EqualTo(0));
             Assert.That(door.Width, Is.EqualTo(0));
+            Assert.That(door.SquareFeet, Is.EqualTo(0));
         }
 
         [Test]

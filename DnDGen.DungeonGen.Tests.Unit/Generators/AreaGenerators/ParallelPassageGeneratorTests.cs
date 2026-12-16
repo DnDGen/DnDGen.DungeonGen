@@ -76,6 +76,20 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
+        public void SquareFeetUseTheSharedWidth()
+        {
+            var leftHall = new Area { Length = 30, Width = 10, SquareFeet = 300 };
+            var rightHall = new Area { Length = 60, Width = 20, SquareFeet = 1200 };
+
+            mockHallGenerator.SetupSequence(g => g.Generate(9266, specifications)).Returns(new[] { leftHall }).Returns(new[] { rightHall });
+
+            var passages = parallelPassageGenerator.Generate(9266, specifications);
+            Assert.That(passages.Count(), Is.EqualTo(2));
+            Assert.That(leftHall.SquareFeet, Is.EqualTo(30 * 20));
+            Assert.That(rightHall.SquareFeet, Is.EqualTo(60 * 20));
+        }
+
+        [Test]
         public void UseRightHallWidthIfGreater()
         {
             var leftHall = new Area();
