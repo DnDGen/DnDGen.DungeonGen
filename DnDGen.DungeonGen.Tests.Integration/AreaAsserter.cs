@@ -93,6 +93,12 @@ namespace DnDGen.DungeonGen.Tests.Integration
                 case AreaTypeConstants.Turn: AssertTurn(area); break;
                 default: throw new ArgumentException($"Untested area type {area.Type}");
             }
+
+            //INFO: SquareFeet of 0 means unknown, such as for areas with no size or a width that continues the previous passage
+            if (area.Length > 0 && area.Width > 0)
+                Assert.That(area.SquareFeet, Is.EqualTo(area.Length * area.Width), $"{area.Type}: {area.Length} x {area.Width}");
+            else
+                Assert.That(area.SquareFeet, Is.Zero, $"{area.Type}: {area.Length} x {area.Width}");
         }
 
         private void AssertTurn(Area turn)
@@ -180,6 +186,7 @@ namespace DnDGen.DungeonGen.Tests.Integration
 
             Assert.That(chamber.Length, Is.AtLeast(10));
             Assert.That(chamber.Width, Is.Positive);
+            Assert.That(chamber.SquareFeet, Is.Positive);
         }
 
         private void AssertExits(IEnumerable<Area> areas, string primaryExitType)

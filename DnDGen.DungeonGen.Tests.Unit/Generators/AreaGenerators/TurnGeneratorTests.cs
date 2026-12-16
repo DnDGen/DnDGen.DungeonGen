@@ -50,6 +50,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(turn.Length, Is.EqualTo(30));
             Assert.That(turn.Type, Is.EqualTo(AreaTypeConstants.Turn));
             Assert.That(turn.Width, Is.EqualTo(0));
+            Assert.That(turn.SquareFeet, Is.EqualTo(0));
         }
     }
 }

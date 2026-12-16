@@ -57,6 +57,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(stairs.Contents.IsEmpty, Is.True);
             Assert.That(stairs.Length, Is.EqualTo(0));
             Assert.That(stairs.Width, Is.EqualTo(0));
+            Assert.That(stairs.SquareFeet, Is.EqualTo(0));
         }
 
         private static void AssertDeadEndWithChute(Area deadEnd, string chute)
@@ -66,6 +67,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(deadEnd.Descriptions, Is.EqualTo([chute]));
             Assert.That(deadEnd.Length, Is.EqualTo(0));
             Assert.That(deadEnd.Width, Is.EqualTo(0));
+            Assert.That(deadEnd.SquareFeet, Is.EqualTo(0));
         }
 
         private static void AssertDeadEnd(Area deadEnd)
@@ -75,6 +77,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(deadEnd.Descriptions, Is.Empty);
             Assert.That(deadEnd.Length, Is.EqualTo(0));
             Assert.That(deadEnd.Width, Is.EqualTo(0));
+            Assert.That(deadEnd.SquareFeet, Is.EqualTo(0));
         }
 
         private static void AssertEntranceExit(Area exit, params string[] descriptions)
@@ -84,6 +87,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(exit.Contents.IsEmpty, Is.True);
             Assert.That(exit.Length, Is.EqualTo(0));
             Assert.That(exit.Width, Is.EqualTo(0));
+            Assert.That(exit.SquareFeet, Is.EqualTo(0));
         }
 
         private static void AssertContinuingHall(Area hall)
@@ -93,6 +97,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(hall.Descriptions, Is.Empty);
             Assert.That(hall.Length, Is.EqualTo(30));
             Assert.That(hall.Width, Is.EqualTo(0));
+            Assert.That(hall.SquareFeet, Is.EqualTo(0));
         }
 
         [Test]

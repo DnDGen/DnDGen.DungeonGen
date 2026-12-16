@@ -28,7 +28,89 @@ namespace DnDGen.DungeonGen.Tests.Unit.Models
             Assert.That(area.Descriptions, Is.Empty);
             Assert.That(area.Length, Is.EqualTo(0));
             Assert.That(area.Width, Is.EqualTo(0));
+            Assert.That(area.SquareFeet, Is.EqualTo(0));
             Assert.That(area.Type, Is.Empty);
+        }
+
+        [Test]
+        public void From_SelectionWithLengthAndWidth_ReturnsAreaWithSquareFeetOfLengthTimesWidth()
+        {
+            mockDice.SetUpRoll("length roll", 30);
+            mockDice.SetUpRoll("width roll", 20);
+            var selection = new AreaDataSelection { Type = "area type", Length = "length roll", Width = "width roll" };
+
+            var newArea = Area.From(selection, mockDice.Object);
+            Assert.That(newArea.SquareFeet, Is.EqualTo(600));
+        }
+
+        [Test]
+        public void From_SelectionWithOnlyLength_ReturnsAreaWithUnknownSquareFeet()
+        {
+            mockDice.SetUpRoll("length roll", 30);
+            var selection = new AreaDataSelection { Type = "area type", Length = "length roll" };
+
+            var newArea = Area.From(selection, mockDice.Object);
+            Assert.That(newArea.SquareFeet, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void From_SelectionWithOnlyWidth_ReturnsAreaWithUnknownSquareFeet()
+        {
+            mockDice.SetUpRoll("width roll", 20);
+            var selection = new AreaDataSelection { Type = "area type", Width = "width roll" };
+
+            var newArea = Area.From(selection, mockDice.Object);
+            Assert.That(newArea.SquareFeet, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void From_EmptySelection_ReturnsAreaWithUnknownSquareFeet()
+        {
+            var newArea = Area.From(new AreaDataSelection(), mockDice.Object);
+            Assert.That(newArea.SquareFeet, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void CalculateSquareFeet_LengthAndWidth_SetsTheProduct()
+        {
+            area.Length = 9266;
+            area.Width = 42;
+
+            area.CalculateSquareFeet();
+            Assert.That(area.SquareFeet, Is.EqualTo(9266 * 42));
+        }
+
+        [Test]
+        public void CalculateSquareFeet_WidthChanged_UpdatesTheProduct()
+        {
+            area.Length = 30;
+            area.Width = 20;
+            area.CalculateSquareFeet();
+
+            area.Width = 40;
+            area.CalculateSquareFeet();
+            Assert.That(area.SquareFeet, Is.EqualTo(1200));
+        }
+
+        [Test]
+        public void CalculateSquareFeet_WidthResetToZero_ClearsTheSquareFeet()
+        {
+            area.Length = 30;
+            area.Width = 20;
+            area.CalculateSquareFeet();
+
+            area.Width = 0;
+            area.CalculateSquareFeet();
+            Assert.That(area.SquareFeet, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void CalculateSquareFeet_NoLength_LeavesSquareFeetUnknown()
+        {
+            area.Width = 20;
+
+            area.CalculateSquareFeet();
+            Assert.That(area.SquareFeet, Is.EqualTo(0));
         }
 
         private static void AssertArea(Area actual, string type, string[] descriptions, string[] contents, int length, int width)

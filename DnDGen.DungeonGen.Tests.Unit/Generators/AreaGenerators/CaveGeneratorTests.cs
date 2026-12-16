@@ -87,6 +87,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(cave.Type, Is.EqualTo(AreaTypeConstants.Cave));
             Assert.That(cave.Length, Is.EqualTo(600));
             Assert.That(cave.Width, Is.EqualTo(42));
+            Assert.That(cave.SquareFeet, Is.EqualTo(600 * 42));
             Assert.That(cave.Descriptions, Is.Empty);
             Assert.That(cave.Contents.IsEmpty, Is.True);
         }
@@ -112,11 +113,13 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
             Assert.That(caves[0].Type, Is.EqualTo(AreaTypeConstants.Cave));
             Assert.That(caves[0].Length, Is.EqualTo(20));
             Assert.That(caves[0].Width, Is.EqualTo(30));
+            Assert.That(caves[0].SquareFeet, Is.EqualTo(20 * 30));
             Assert.That(caves[0].Descriptions, Is.Empty);
             Assert.That(caves[0].Contents.IsEmpty, Is.True);
             Assert.That(caves[1].Type, Is.EqualTo(AreaTypeConstants.Cave));
             Assert.That(caves[1].Length, Is.EqualTo(42));
             Assert.That(caves[1].Width, Is.EqualTo(600));
+            Assert.That(caves[1].SquareFeet, Is.EqualTo(42 * 600));
             Assert.That(caves[1].Descriptions, Is.Empty);
             Assert.That(caves[1].Contents.IsEmpty, Is.True);
         }

@@ -83,6 +83,39 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
         }
 
         [Test]
+        public void Generate_SpecialShape_SquareFeetIsTheSize()
+        {
+            SetUpShape("dodecahedron");
+            SetUpSize(90210);
+
+            var area = specialAreaGenerator.Generate(9266, specifications).Single();
+
+            Assert.That(area.SquareFeet, Is.EqualTo(90210));
+        }
+
+        [Test]
+        public void Generate_RollAgainRowsAndSizes_SquareFeetIsTheSumOfEverySelectedSize()
+        {
+            SetUpShape("dodecahedron");
+            SetUpSizes((500, true), (900, true), (1300, false));
+
+            var area = specialAreaGenerator.Generate(9266, specifications).Single();
+
+            Assert.That(area.SquareFeet, Is.EqualTo(500 + 900 + 1300));
+        }
+
+        [Test]
+        public void Generate_CircularShape_SquareFeetIsTheSize()
+        {
+            SetUpShape(DescriptionConstants.Circular);
+            SetUpSize(42);
+
+            var area = specialAreaGenerator.Generate(9266, specifications).Single();
+
+            Assert.That(area.SquareFeet, Is.EqualTo(42));
+        }
+
+        [Test]
         public void Generate_RollAgainOnce_AddsTheBaseAndTheNextSize()
         {
             SetUpShape("dodecahedron");
