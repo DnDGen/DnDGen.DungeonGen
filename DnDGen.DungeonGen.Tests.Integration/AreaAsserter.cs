@@ -191,7 +191,7 @@ namespace DnDGen.DungeonGen.Tests.Integration
                 return;
 
             Assert.That(chamber.Length, Is.AtLeast(10));
-            Assert.That(chamber.Width, Is.Positive);
+            Assert.That(chamber.Width, Is.AtLeast(10));
             Assert.That(chamber.SquareFeet, Is.EqualTo(chamber.Length * chamber.Width));
         }
 
