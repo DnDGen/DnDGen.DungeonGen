@@ -411,9 +411,9 @@ Source of truth: the maintainer's PDFs of the AD&D 1st edition DMG (Appendix A, 
 - [ ] T097 [US3] Run the SC-001 searches in [quickstart.md](quickstart.md); both must print nothing
 - [ ] T098 [US3] Verify SC-004: final merged coverage is at least the baseline row, line and block
 - [ ] T099 [US3] Rebuild, regenerate the public surface as in T005, and diff it against `public-surface-before.txt`; the only difference allowed is the one added constant `AreaTypeConstants.EntranceExit` (contracts/public-api.md)
-- [ ] T100 [US3] Record the stress run time under **Stress log** as the "after" figure; no change beyond the ±10% noise (I.2.b)
-- [ ] T101 [US3] Draft the PR description (250 words or fewer, from the actual diff against `main`, stating what was verified and what was not), titled `6.1.0: <summary>`, reviewer `cidthecoatrack`
-- [ ] T102 [US3] Commit and stop: "6.1.0: release notes and version". Wait for the maintainer's go-ahead before pushing or opening the PR
+- [X] T100 [US3] Record the stress run time under **Stress log** as the "after" figure; no change beyond the ±10% noise (I.2.b)
+- [X] T101 [US3] Draft the PR description (250 words or fewer, from the actual diff against `main`, stating what was verified and what was not), titled `6.1.0: <summary>`, reviewer `cidthecoatrack`
+- [X] T102 [US3] Commit and stop: "6.1.0: release notes and version". Wait for the maintainer's go-ahead before pushing or opening the PR
 
 ## Dependencies & Execution Order
 
@@ -460,6 +460,8 @@ and most self-contained first; phase 5 (dungeon areas) is the one that changes h
 
 | Caves (commit 11) | 100% (1055 of 1055) | blocks 100%, 0 not covered | 583 table, 761 unit, 30 IoC, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; eight mutations of the cave generator caught; no `Miscellaneous.First()` or `Skip(1)` left in the generators |
 
+| Final (6.1.0) | 100% (1055 of 1055) | blocks 100% (1,607 of 1,607) | 583 table, 767 unit, 30 IoC, 1 integration, 2 stress tests pass; public surface differs only by `AreaTypeConstants.EntranceExit`; SC-001 searches print nothing |
+
 **Per-tier line coverage** of `DnDGen.DungeonGen.dll` (821 lines), each tier on its own: unit 95.6%
 (785), IoC 17.3% (142), tables 6.1% (50), integration 69.5% (571), stress 93.8% (770). Test counts:
 330, 21, 565, 1, 2.
@@ -472,4 +474,4 @@ not depend on random generation.
 
 | Run | Before (`main`) | After (6.1.0) |
 |---|---|---|
-| Stress tests (2 tests, Debug configuration) | 2 s (7 s with build and coverage start-up) | |
+| Stress tests (2 tests, Debug configuration) | 2 s (7 s with build and coverage start-up) | 2 s (three runs, no coverage; the same, within the 10% noise) |

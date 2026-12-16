@@ -22,6 +22,8 @@ var fromDoor = dungeonGenerator.GenerateFromDoor(15, specifications);
 var fromHall = dungeonGenerator.GenerateFromHall(7, specifications);
 ```
 
+Each area has a `Type` from `AreaTypeConstants`. Stairs and chimneys that lead up past level 1 reach the surface, and produce an `Entrance/Exit` area (`AreaTypeConstants.EntranceExit`) described "Up to the surface", where a dead end used to be.
+
 ### Getting the Generators
 
 Because the generators are very complex and are decorated in various ways, there is not a (recommended) way to build them manually. Load the modules into your Ninject kernel with `DungeonGenModuleLoader`, then ask the kernel for the generator. `DungeonGenModuleLoader.LoadModules(IKernel kernel)` is static. It also loads the modules of DnDGen.Infrastructure, RollGen, TreasureGen, and EncounterGen (and so CharacterGen), so you don't.

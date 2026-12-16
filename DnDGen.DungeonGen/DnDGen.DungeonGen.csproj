@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
-		<Version>6.0.0</Version>
+		<Version>6.1.0</Version>
 		<Authors>Karl M. Speer</Authors>
 		<Company>DnDGen</Company>
 		<Product>DungeonGen</Product>
 		<Description>This generates dungeons for the Dungeons and Dragons 3.5 system.  Dungeons are fully fleshed out with details, traps, and encounters.</Description>
-		<PackageReleaseNotes>Upgraded to .NET 10 and updated all packages. DungeonGenModuleLoader.LoadModules is now static. The README is corrected and is included in the package.</PackageReleaseNotes>
+		<PackageReleaseNotes>Stairs and chimneys that reach the surface now give an Entrance/Exit area (the new public AreaTypeConstants.EntranceExit) instead of a dead end. The tables follow the AD&amp;D 1st edition and 3.5 Dungeon Master's Guides again where they had drifted: more doors from a hall (the book's repeated check), the full stairs table (dead end stairs with chutes, chimney down two levels), room features (1d4 minor, 1d4 major, or both), the river and chasm obstacle, hidden treasure, cave sizes, magic pool odds and destinations, feature and trap names, and several trap details. Every table row is now read through Infrastructure 8 data selections, and the area, contents, and generator types follow the I-prefix naming convention (all internal).</PackageReleaseNotes>
 		<PackageProjectUrl>https://github.com/DnDGen/DnDGen.DungeonGen</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/DnDGen/DnDGen.DungeonGen</RepositoryUrl>
 		<PackageTags>dungeon encounter treasure generator dice dungeons dragons d20 dnd 3.5 gen</PackageTags>

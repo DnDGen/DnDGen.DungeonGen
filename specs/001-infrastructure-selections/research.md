@@ -187,7 +187,7 @@ decisions, with what was checked on 2026-12-14.
   stairs table (only descriptive text), so the 1979 table is the source. The table is the book's again, with
   `ChuteLevels` added to the selection. The generator builds a new `Area` for the stairs instead of reusing the selected
   one and zeroing its length and width.
-- **Amended (2026-12-15, maintainer)**: stairs that would end at level 0 or above are no longer a dead
+- **Amended (2026-12-15, maintainer)**: stairs that would go up to level 0, or past it, are no longer a dead
   end: they are an `Entrance/Exit` area (new public `AreaTypeConstants.EntranceExit`) described `Up to
   the surface`, and a chimney does the same after its continuing hall (a trap door goes down, so it
   never does). The chamber is dropped there, as before. This is a behaviour change, so the release

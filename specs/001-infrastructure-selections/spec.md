@@ -54,7 +54,7 @@ DungeonGen parses three kinds of row by hand today:
   release becomes **6.1.0** (maintainer is the table designer and approved a MINOR). This adds one
   public constant, `AreaTypeConstants.EntranceExit` (`"Entrance/Exit"`), so "Public API unchanged"
   below applies to everything else. Stairs (and a chimney, which also keeps the hall) that reach
-  level 0 or above return an `Entrance/Exit` area described `Up to the surface` instead of a dead
+  level 0 or beyond (up past level 1) return an `Entrance/Exit` area described `Up to the surface` instead of a dead
   end. The dead end remains for the dead-end chance.
 
 ### Session 2026-12-14
