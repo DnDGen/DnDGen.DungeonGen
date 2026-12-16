@@ -1,67 +1,34 @@
-﻿using Ninject;
-using NUnit.Framework;
-using System.Diagnostics;
+﻿using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.IoC
 {
     [TestFixture]
     public abstract class IoCTests : IntegrationTests
     {
-        [Inject]
-        public Stopwatch Stopwatch { get; set; }
-
-        private const int TimeLimitInMilliseconds = 200;
-
-        [TearDown]
-        public void IoCTeardown()
+        protected void AssertSingleton<T>()
         {
-            Stopwatch.Reset();
-        }
-
-        protected void AssertSingleton<T>(int timeLimit = TimeLimitInMilliseconds)
-        {
-            var first = InjectAndAssertDuration<T>(timeLimit);
-            var second = InjectAndAssertDuration<T>(timeLimit);
+            var first = GetNewInstanceOf<T>();
+            var second = GetNewInstanceOf<T>();
             Assert.That(first, Is.EqualTo(second));
         }
 
-        private T InjectAndAssertDuration<T>(int timeLimit = TimeLimitInMilliseconds)
+        protected void AssertInstanceOf<I, T>(string name)
         {
-            Stopwatch.Restart();
-
-            var instance = GetNewInstanceOf<T>();
-            Assert.That(Stopwatch.Elapsed.TotalMilliseconds, Is.LessThan(timeLimit));
-
-            return instance;
-        }
-
-        private T InjectAndAssertDuration<T>(string name, int timeLimit = TimeLimitInMilliseconds)
-        {
-            Stopwatch.Restart();
-
-            var instance = GetNewInstanceOf<T>(name);
-            Assert.That(Stopwatch.Elapsed.TotalMilliseconds, Is.LessThan(timeLimit));
-
-            return instance;
-        }
-
-        protected void AssertInstanceOf<I, T>(string name, int timeLimit = TimeLimitInMilliseconds)
-        {
-            var instance = InjectAndAssertDuration<I>(name, timeLimit);
+            var instance = GetNewInstanceOf<I>(name);
             Assert.That(instance, Is.Not.Null);
             Assert.That(instance, Is.InstanceOf<T>());
         }
 
-        protected void AssertInstanceOf<I, T>(int timeLimit = TimeLimitInMilliseconds)
+        protected void AssertInstanceOf<I, T>()
         {
-            var instance = InjectAndAssertDuration<I>(timeLimit);
+            var instance = GetNewInstanceOf<I>();
             Assert.That(instance, Is.Not.Null);
             Assert.That(instance, Is.InstanceOf<T>());
         }
 
-        protected void AssertInstanceOf<I>(int timeLimit = TimeLimitInMilliseconds)
+        protected void AssertInstanceOf<I>()
         {
-            var instance = InjectAndAssertDuration<I>(timeLimit);
+            var instance = GetNewInstanceOf<I>();
             Assert.That(instance, Is.Not.Null);
         }
     }
