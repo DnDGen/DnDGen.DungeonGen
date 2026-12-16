@@ -94,14 +94,11 @@ namespace DnDGen.DungeonGen.Tests.Integration
                 default: throw new ArgumentException($"Untested area type {area.Type}");
             }
 
-            //INFO: SquareFeet of 0 means unknown, such as for areas with no size or a width that continues the previous passage
             //INFO: Oddly shaped areas have no length or width, only square feet
             if (area.Length == 0 && area.Width == 0)
                 Assert.That(area.SquareFeet, Is.Not.Negative, area.Type);
-            else if (area.Length > 0 && area.Width > 0)
-                Assert.That(area.SquareFeet, Is.EqualTo(area.Length * area.Width), $"{area.Type}: {area.Length} x {area.Width}");
             else
-                Assert.That(area.SquareFeet, Is.Zero, $"{area.Type}: {area.Length} x {area.Width}");
+                Assert.That(area.SquareFeet, Is.EqualTo(area.Length * area.Width), $"{area.Type}: {area.Length} x {area.Width}");
         }
 
         private void AssertTurn(Area turn)
@@ -187,14 +184,15 @@ namespace DnDGen.DungeonGen.Tests.Integration
                 .Or.EqualTo(AreaTypeConstants.Cave)
                 .Or.EqualTo(AreaTypeConstants.Room));
 
-            //INFO: Oddly shaped chambers have no length or width, only square feet
-            if (chamber.Length > 0 || chamber.Width > 0)
-            {
-                Assert.That(chamber.Length, Is.AtLeast(10));
-                Assert.That(chamber.Width, Is.Positive);
-            }
-
+            //INFO: Either it has a length, width, and square feet, or it is oddly shaped with only square feet
             Assert.That(chamber.SquareFeet, Is.Positive);
+
+            if (chamber.Length == 0 && chamber.Width == 0)
+                return;
+
+            Assert.That(chamber.Length, Is.AtLeast(10));
+            Assert.That(chamber.Width, Is.Positive);
+            Assert.That(chamber.SquareFeet, Is.EqualTo(chamber.Length * chamber.Width));
         }
 
         private void AssertExits(IEnumerable<Area> areas, string primaryExitType)
