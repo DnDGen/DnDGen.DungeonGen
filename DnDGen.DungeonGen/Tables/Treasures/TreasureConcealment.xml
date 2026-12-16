@@ -49,11 +49,6 @@
     <percentile>
         <lower>76</lower>
         <content>In a secret room nearby</content>
-        <upper>85</upper>
+        <upper>100</upper>
     </percentile>
-  <percentile>
-    <lower>86</lower>
-    <content></content>
-    <upper>100</upper>
-  </percentile>
 </percentiles>

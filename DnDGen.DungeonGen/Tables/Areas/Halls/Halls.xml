@@ -3,27 +3,27 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Hall{30x10}</content>
+        <content>Hall@@@30@10</content>
         <upper>60</upper>
     </percentile>
   <percentile>
     <lower>61</lower>
-    <content>Hall{30x20}</content>
+    <content>Hall@@@30@20</content>
     <upper>80</upper>
   </percentile>
     <percentile>
         <lower>81</lower>
-        <content>Hall{30x30}</content>
+        <content>Hall@@@30@30</content>
         <upper>85</upper>
     </percentile>
     <percentile>
         <lower>86</lower>
-        <content>Hall{30x5}</content>
+        <content>Hall@@@30@5</content>
         <upper>90</upper>
     </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Special</content>
+    <content>Special@@@0@0</content>
     <upper>100</upper>
     </percentile>
 </percentiles>

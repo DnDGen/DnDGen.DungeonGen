@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<collections>
+  <collection>
+    <name>None</name>
+  </collection>
+  <collection>
+    <name>Pool</name>
+    <entry>Pool</entry>
+  </collection>
+  <collection>
+    <name>Encounter</name>
+    <entry>Encounter</entry>
+  </collection>
+  <collection>
+    <name>Encounter and treasure</name>
+    <entry>Encounter</entry>
+    <entry>Treasure</entry>
+  </collection>
+  <collection>
+    <name>Magic pool</name>
+    <entry>Magic pool</entry>
+  </collection>
+</collections>

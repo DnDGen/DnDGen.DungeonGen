@@ -1,96 +1,103 @@
 ﻿using DnDGen.DungeonGen.Generators.Factories;
 using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Selectors;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
 using DnDGen.EncounterGen.Generators;
+using DnDGen.Infrastructure.Selectors.Percentiles;
 using DnDGen.RollGen;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class StairsGenerator : AreaGenerator
+    internal class StairsGenerator(IPercentileDataSelector<StairsDataSelection> stairsSelector, Dice dice, IAreaGeneratorFactory areaGeneratorFactory) : IAreaGenerator
     {
-        public string AreaType
-        {
-            get { return AreaTypeConstants.Stairs; }
-        }
-
-        private readonly IAreaPercentileSelector areaPercentileSelector;
-        private readonly Dice dice;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
-
-        public StairsGenerator(IAreaPercentileSelector areaPercentileSelector, Dice dice, AreaGeneratorFactory areaGeneratorFactory)
-        {
-            this.areaPercentileSelector = areaPercentileSelector;
-            this.dice = dice;
-            this.areaGeneratorFactory = areaGeneratorFactory;
-        }
+        public string AreaType => AreaTypeConstants.Stairs;
 
         public IEnumerable<Area> Generate(int dungeonLevel, EncounterSpecifications environment)
         {
-            var stairs = areaPercentileSelector.SelectFrom(TableNameConstants.Stairs);
-            var endLevel = dungeonLevel + stairs.Length;
+            var selection = stairsSelector.SelectFrom(Config.Name, TableNameConstants.Stairs);
+            var endLevel = dungeonLevel + selection.LevelChange;
             var passiveStairs = new[] { DescriptionConstants.Chimney, DescriptionConstants.TrapDoor };
             var allStairAreas = new List<Area>();
 
-            if (stairs.Descriptions.Intersect(passiveStairs).Any())
+            if (selection.Descriptions.Intersect(passiveStairs).Any())
             {
                 var originalHall = GetOriginalHall();
                 allStairAreas.Add(originalHall);
-
-                if (endLevel < 1)
-                    return allStairAreas;
             }
-            else if (endLevel < 1)
+
+            if (endLevel < 1)
             {
-                return new[] { GetDeadEnd() };
+                var surfaceExit = GetSurfaceExit(selection);
+                allStairAreas.Add(surfaceExit);
+
+                return allStairAreas;
             }
 
             var directionDescription = GetDirectionDescription(dungeonLevel, endLevel);
-            stairs.Descriptions = stairs.Descriptions.Union(new[] { directionDescription });
+            var stairs = new Area
+            {
+                Type = AreaTypeConstants.Stairs,
+                Descriptions = selection.Descriptions.Union([directionDescription]),
+            };
 
             allStairAreas.Add(stairs);
 
-            if (stairs.Contents.Miscellaneous.Contains(AreaTypeConstants.Chamber))
+            if (selection.HasChamber)
             {
-                stairs.Contents.Miscellaneous = stairs.Contents.Miscellaneous.Except(new[] { AreaTypeConstants.Chamber });
-
                 var chamberGenerator = areaGeneratorFactory.Build(AreaTypeConstants.Chamber);
                 var chambers = chamberGenerator.Generate(dungeonLevel, environment);
 
                 allStairAreas.AddRange(chambers);
             }
-            else if (dice.Roll().Percentile().AsSum() <= stairs.Width)
+            else
             {
-                var deadEnd = GetDeadEnd();
-                allStairAreas.Add(deadEnd);
-            }
+                //HACK: The percentage overload of AsTrueOrFalse is off by one for some chances (https://github.com/DnDGen/DnDGen.RollGen/issues/120),
+                //so use the inclusive integer overload. When that is fixed, this can be AsTrueOrFalse(selection.DeadEndChance / 100d).
+                var hallContinues = dice.Roll().Percentile().AsTrueOrFalse(selection.DeadEndChance + 1);
 
-            stairs.Length = 0;
-            stairs.Width = 0;
+                if (!hallContinues)
+                {
+                    var deadEnd = GetDeadEnd(endLevel, selection.ChuteLevels);
+                    allStairAreas.Add(deadEnd);
+                }
+            }
 
             return allStairAreas;
         }
 
-        private Area GetOriginalHall()
+        private static Area GetOriginalHall() => new()
         {
-            return new Area
-            {
-                Type = AreaTypeConstants.Hall,
-                Length = 30
-            };
-        }
+            Type = AreaTypeConstants.Hall,
+            Length = 30,
+        };
 
-        private Area GetDeadEnd()
+        private static Area GetSurfaceExit(StairsDataSelection selection) => new()
         {
-            var deadEnd = new Area();
-            deadEnd.Type = AreaTypeConstants.DeadEnd;
+            Type = AreaTypeConstants.EntranceExit,
+            Descriptions = selection.Descriptions.Union(["Up to the surface"]),
+        };
+
+        private Area GetDeadEnd(int endLevel, int chuteLevels)
+        {
+            var deadEnd = new Area { Type = AreaTypeConstants.DeadEnd };
+
+            if (chuteLevels <= 0)
+                return deadEnd;
+
+            var noChute = dice.Roll().d6().AsTrueOrFalse(2);
+
+            if (noChute)
+                return deadEnd;
+
+            var chuteLevel = endLevel + chuteLevels;
+            deadEnd.Descriptions = [$"Chute down to level {chuteLevel}"];
 
             return deadEnd;
         }
 
-        private string GetDirectionDescription(int dungeonLevel, int endLevel)
+        private static string GetDirectionDescription(int dungeonLevel, int endLevel)
         {
             if (dungeonLevel > endLevel)
                 return $"Up to level {endLevel}";

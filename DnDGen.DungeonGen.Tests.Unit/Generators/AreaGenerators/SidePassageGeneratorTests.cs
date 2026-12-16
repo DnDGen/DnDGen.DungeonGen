@@ -13,18 +13,18 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class SidePassageGeneratorTests
     {
-        private AreaGenerator sidePassageGenerator;
-        private Mock<AreaGenerator> mockHallGenerator;
+        private IAreaGenerator sidePassageGenerator;
+        private Mock<IAreaGenerator> mockHallGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
         public void Setup()
         {
-            mockHallGenerator = new Mock<AreaGenerator>();
+            mockHallGenerator = new Mock<IAreaGenerator>();
             mockPercentileSelector = new Mock<IPercentileSelector>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             sidePassageGenerator = new SidePassageGenerator(mockPercentileSelector.Object, mockAreaGeneratorFactory.Object);
 
             specifications = new EncounterSpecifications();

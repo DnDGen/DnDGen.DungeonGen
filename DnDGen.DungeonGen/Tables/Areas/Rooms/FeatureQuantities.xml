@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<percentiles>
+  <percentile>
+    <lower>1</lower>
+    <content>1d4@0</content>
+    <upper>40</upper>
+  </percentile>
+  <percentile>
+    <lower>41</lower>
+    <content>0@1d4</content>
+    <upper>80</upper>
+  </percentile>
+  <percentile>
+    <lower>81</lower>
+    <content>1d4@1d4</content>
+    <upper>100</upper>
+  </percentile>
+</percentiles>

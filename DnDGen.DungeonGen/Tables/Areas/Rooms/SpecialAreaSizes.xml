@@ -3,37 +3,37 @@
 <percentiles>
   <percentile>
     <lower>1</lower>
-    <content>{500x0}</content>
+    <content>500@False</content>
     <upper>15</upper>
   </percentile>
   <percentile>
     <lower>16</lower>
-    <content>{900x0}</content>
+    <content>900@False</content>
     <upper>30</upper>
   </percentile>
-    <percentile>
-        <lower>31</lower>
-        <content>{1300x0}</content>
-        <upper>40</upper>
-    </percentile>
+  <percentile>
+    <lower>31</lower>
+    <content>1300@False</content>
+    <upper>40</upper>
+  </percentile>
   <percentile>
     <lower>41</lower>
-    <content>{2000x0}</content>
+    <content>2000@False</content>
     <upper>50</upper>
   </percentile>
-    <percentile>
-        <lower>51</lower>
-        <content>{2700x0}</content>
-        <upper>60</upper>
-    </percentile>
-    <percentile>
-        <lower>61</lower>
-        <content>{3400x0}</content>
-        <upper>70</upper>
-    </percentile>
+  <percentile>
+    <lower>51</lower>
+    <content>2700@False</content>
+    <upper>60</upper>
+  </percentile>
+  <percentile>
+    <lower>61</lower>
+    <content>3400@False</content>
+    <upper>70</upper>
+  </percentile>
   <percentile>
     <lower>71</lower>
-    <content>{0x2000}</content>
+    <content>2000@True</content>
     <upper>100</upper>
-    </percentile>
+  </percentile>
 </percentiles>

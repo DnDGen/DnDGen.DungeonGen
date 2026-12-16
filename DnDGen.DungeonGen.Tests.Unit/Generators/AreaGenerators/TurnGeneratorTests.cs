@@ -12,7 +12,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class TurnGeneratorTests
     {
-        private AreaGenerator turnGenerator;
+        private IAreaGenerator turnGenerator;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private EncounterSpecifications specifications;
 

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace DnDGen.DungeonGen.Generators.AreaGenerators
 {
-    internal class TurnGenerator : AreaGenerator
+    internal class TurnGenerator : IAreaGenerator
     {
         public string AreaType
         {

@@ -10,21 +10,21 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.Factories
     [TestFixture]
     public class AreaGeneratorFactoryTests
     {
-        private AreaGeneratorFactory areaGeneratorFactory;
+        private IAreaGeneratorFactory areaGeneratorFactory;
         private Mock<JustInTimeFactory> mockJustInTimeFactory;
 
         [SetUp]
         public void Setup()
         {
             mockJustInTimeFactory = new Mock<JustInTimeFactory>();
-            areaGeneratorFactory = new DomainAreaGeneratorFactory(mockJustInTimeFactory.Object);
+            areaGeneratorFactory = new AreaGeneratorFactory(mockJustInTimeFactory.Object);
         }
 
         [Test]
         public void BuildGenerator()
         {
-            var mockGenerator = new Mock<AreaGenerator>();
-            mockJustInTimeFactory.Setup(f => f.Build<AreaGenerator>("area type")).Returns(mockGenerator.Object);
+            var mockGenerator = new Mock<IAreaGenerator>();
+            mockJustInTimeFactory.Setup(f => f.Build<IAreaGenerator>("area type")).Returns(mockGenerator.Object);
 
             var generator = areaGeneratorFactory.Build("area type");
             Assert.That(generator, Is.Not.Null);

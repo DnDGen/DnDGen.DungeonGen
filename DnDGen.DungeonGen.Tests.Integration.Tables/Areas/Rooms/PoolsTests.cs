@@ -1,5 +1,4 @@
-﻿using DnDGen.DungeonGen.Models;
-using DnDGen.DungeonGen.Tables;
+﻿using DnDGen.DungeonGen.Tables;
 using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
@@ -7,28 +6,17 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
     [TestFixture]
     public class PoolsTests : PercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.Pools;
-            }
-        }
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table VIII.A: Pools (p. 172). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        protected override string tableName => TableNameConstants.Pools;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void Pools_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 40, "")]
+        [TestCase(1, 40, "None")]
         [TestCase(41, 50, "Pool")]
-        [TestCase(51, 60, ContentsTypeConstants.Encounter)]
-        [TestCase(61, 90, ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure)]
-        [TestCase(91, 100, ContentsConstants.MagicPool)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        [TestCase(51, 60, "Encounter")]
+        [TestCase(61, 90, "Encounter and treasure")]
+        [TestCase(91, 100, "Magic pool")]
+        public void Pools_Percentile_ReturnsPoolContentsName(int lower, int upper, string key) => AssertPercentile(lower, upper, key);
     }
 }

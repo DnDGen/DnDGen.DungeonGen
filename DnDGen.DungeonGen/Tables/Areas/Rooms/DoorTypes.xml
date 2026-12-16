@@ -3,172 +3,172 @@
 <percentiles>
   <percentile>
     <lower>1</lower>
-    <content>Door(Simple/Wooden)</content>
+    <content>Simple|Wooden@False@0@0@False@0@0@0</content>
     <upper>8</upper>
   </percentile>
   <percentile>
     <lower>9</lower>
-    <content>Door(Simple/Wooden)[Trap]</content>
+    <content>Simple|Wooden@True@0@0@False@0@0@0</content>
     <upper>9</upper>
   </percentile>
   <percentile>
         <lower>10</lower>
-        <content>Door(Simple/Wooden){13x0}</content>
+        <content>Simple|Wooden@False@13@0@False@0@0@0</content>
         <upper>23</upper>
     </percentile>
   <percentile>
     <lower>24</lower>
-    <content>Door(Simple/Wooden)[Trap]{13x0}</content>
+    <content>Simple|Wooden@True@13@0@False@0@0@0</content>
     <upper>24</upper>
   </percentile>
   <percentile>
     <lower>25</lower>
-    <content>Door(Simple/Wooden){0x15}</content>
+    <content>Simple|Wooden@False@0@15@False@0@0@0</content>
     <upper>29</upper>
   </percentile>
   <percentile>
     <lower>30</lower>
-    <content>Door(Simple/Wooden)[Trap]{0x15}</content>
+    <content>Simple|Wooden@True@0@15@False@0@0@0</content>
     <upper>30</upper>
   </percentile>
   <percentile>
     <lower>31</lower>
-    <content>Door(Good/Wooden)</content>
+    <content>Good|Wooden@False@0@0@False@0@0@0</content>
     <upper>35</upper>
   </percentile>
   <percentile>
     <lower>36</lower>
-    <content>Door(Good/Wooden)[Trap]</content>
+    <content>Good|Wooden@True@0@0@False@0@0@0</content>
     <upper>36</upper>
   </percentile>
   <percentile>
     <lower>37</lower>
-    <content>Door(Good/Wooden){18x0}</content>
+    <content>Good|Wooden@False@18@0@False@0@0@0</content>
     <upper>44</upper>
   </percentile>
   <percentile>
     <lower>45</lower>
-    <content>Door(Good/Wooden)[Trap]{18x0}</content>
+    <content>Good|Wooden@True@18@0@False@0@0@0</content>
     <upper>45</upper>
   </percentile>
   <percentile>
     <lower>46</lower>
-    <content>Door(Good/Wooden){0x18}</content>
+    <content>Good|Wooden@False@0@18@False@0@0@0</content>
     <upper>49</upper>
   </percentile>
   <percentile>
     <lower>50</lower>
-    <content>Door(Good/Wooden)[Trap]{0x18}</content>
+    <content>Good|Wooden@True@0@18@False@0@0@0</content>
     <upper>50</upper>
   </percentile>
   <percentile>
     <lower>51</lower>
-    <content>Door(Strong/Wooden)</content>
+    <content>Strong|Wooden@False@0@0@False@0@0@0</content>
     <upper>55</upper>
   </percentile>
   <percentile>
     <lower>56</lower>
-    <content>Door(Strong/Wooden)[Trap]</content>
+    <content>Strong|Wooden@True@0@0@False@0@0@0</content>
     <upper>56</upper>
   </percentile>
   <percentile>
     <lower>57</lower>
-    <content>Door(Strong/Wooden){23x0}</content>
+    <content>Strong|Wooden@False@23@0@False@0@0@0</content>
     <upper>64</upper>
   </percentile>
   <percentile>
     <lower>65</lower>
-    <content>Door(Strong/Wooden)[Trap]{23x0}</content>
+    <content>Strong|Wooden@True@23@0@False@0@0@0</content>
     <upper>65</upper>
   </percentile>
   <percentile>
     <lower>66</lower>
-    <content>Door(Strong/Wooden){0x25}</content>
+    <content>Strong|Wooden@False@0@25@False@0@0@0</content>
     <upper>69</upper>
   </percentile>
   <percentile>
     <lower>70</lower>
-    <content>Door(Strong/Wooden)[Trap]{0x25}</content>
+    <content>Strong|Wooden@True@0@25@False@0@0@0</content>
     <upper>70</upper>
   </percentile>
   <percentile>
     <lower>71</lower>
-    <content>Door(Stone)</content>
+    <content>Stone@False@0@0@False@0@0@0</content>
     <upper>71</upper>
   </percentile>
   <percentile>
     <lower>72</lower>
-    <content>Door(Stone)[Trap]</content>
+    <content>Stone@True@0@0@False@0@0@0</content>
     <upper>72</upper>
   </percentile>
   <percentile>
     <lower>73</lower>
-    <content>Door(Stone){28x0}</content>
+    <content>Stone@False@28@0@False@0@0@0</content>
     <upper>75</upper>
   </percentile>
   <percentile>
     <lower>76</lower>
-    <content>Door(Stone)[Trap]{28x0}</content>
+    <content>Stone@True@28@0@False@0@0@0</content>
     <upper>76</upper>
   </percentile>
   <percentile>
     <lower>77</lower>
-    <content>Door(Stone){0x28}</content>
+    <content>Stone@False@0@28@False@0@0@0</content>
     <upper>79</upper>
   </percentile>
   <percentile>
     <lower>80</lower>
-    <content>Door(Stone)[Trap]{0x28}</content>
+    <content>Stone@True@0@28@False@0@0@0</content>
     <upper>80</upper>
   </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Door(Iron)</content>
+    <content>Iron@False@0@0@False@0@0@0</content>
     <upper>81</upper>
   </percentile>
   <percentile>
     <lower>82</lower>
-    <content>Door(Iron)[Trap]</content>
+    <content>Iron@True@0@0@False@0@0@0</content>
     <upper>82</upper>
   </percentile>
   <percentile>
     <lower>83</lower>
-    <content>Door(Iron){28x0}</content>
+    <content>Iron@False@28@0@False@0@0@0</content>
     <upper>85</upper>
   </percentile>
   <percentile>
     <lower>86</lower>
-    <content>Door(Iron)[Trap]{28x0}</content>
+    <content>Iron@True@28@0@False@0@0@0</content>
     <upper>86</upper>
   </percentile>
   <percentile>
     <lower>87</lower>
-    <content>Door(Iron){0x28}</content>
+    <content>Iron@False@0@28@False@0@0@0</content>
     <upper>89</upper>
   </percentile>
   <percentile>
     <lower>90</lower>
-    <content>Door(Iron)[Trap]{0x28}</content>
+    <content>Iron@True@0@28@False@0@0@0</content>
     <upper>90</upper>
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Special(Slides to one side){1x0}</content>
+    <content>Slides to one side@False@0@0@True@1@0@0</content>
     <upper>93</upper>
   </percentile>
   <percentile>
     <lower>94</lower>
-    <content>Special(Slides down){1x0}</content>
+    <content>Slides down@False@0@0@True@1@0@0</content>
     <upper>96</upper>
   </percentile>
   <percentile>
     <lower>97</lower>
-    <content>Special(Slides up){2x0}</content>
+    <content>Slides up@False@0@0@True@2@0@0</content>
     <upper>99</upper>
   </percentile>
   <percentile>
     <lower>100</lower>
-    <content>Special(Magically reinforced){30x40}</content>
+    <content>Magically reinforced@False@0@0@True@0@30@40</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

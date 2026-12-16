@@ -18,14 +18,17 @@ namespace DnDGen.DungeonGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.DungeonAreaFromDoor, "DungeonAreaFromDoor")]
         [TestCase(TableNameConstants.ExitDirection, "ExitDirection")]
         [TestCase(TableNameConstants.ExitLocation, "ExitLocation")]
+        [TestCase(TableNameConstants.FeatureQuantities, "FeatureQuantities")]
         [TestCase(TableNameConstants.GalleryStairs, "GalleryStairs")]
         [TestCase(TableNameConstants.Halls, "Halls")]
+        [TestCase(TableNameConstants.LakeContents, "LakeContents")]
         [TestCase(TableNameConstants.Lakes, "Lakes")]
         [TestCase(TableNameConstants.MagicPoolAlignments, "MagicPoolAlignments")]
         [TestCase(TableNameConstants.MagicPoolPowers, "MagicPoolPowers")]
         [TestCase(TableNameConstants.MagicPoolTeleportationDestinations, "MagicPoolTeleportationDestinations")]
         [TestCase(TableNameConstants.MajorFeatures, "MajorFeatures")]
         [TestCase(TableNameConstants.MinorFeatures, "MinorFeatures")]
+        [TestCase(TableNameConstants.PoolContents, "PoolContents")]
         [TestCase(TableNameConstants.Pools, "Pools")]
         [TestCase(TableNameConstants.RiverCrossing, "RiverCrossing")]
         [TestCase(TableNameConstants.RoomExits, "RoomExits")]
@@ -42,7 +45,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Tables
         [TestCase(TableNameConstants.TreasureConcealment, "TreasureConcealment")]
         [TestCase(TableNameConstants.TreasureContainers, "TreasureContainers")]
         [TestCase(TableNameConstants.Turns, "Turns")]
-        public void Constant(string constant, string value)
+        public void Constant_Name_HasExpectedValue(string constant, string value)
         {
             Assert.That(constant, Is.EqualTo(value));
         }

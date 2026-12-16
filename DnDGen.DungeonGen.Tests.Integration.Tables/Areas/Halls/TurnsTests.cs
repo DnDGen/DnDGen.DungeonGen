@@ -7,6 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class TurnsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table IV: Turns (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
         protected override string tableName
         {
             get
@@ -16,10 +17,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void Turns_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 40, SidePassageConstants.Left90Degrees)]
         [TestCase(41, 45, SidePassageConstants.Left45DegreesAhead)]
@@ -27,9 +25,6 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         [TestCase(51, 90, SidePassageConstants.Right90Degrees)]
         [TestCase(91, 95, SidePassageConstants.Right45DegreesAhead)]
         [TestCase(96, 100, SidePassageConstants.Right45DegreesBehind)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void Turns_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

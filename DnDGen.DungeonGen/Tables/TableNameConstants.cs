@@ -14,14 +14,17 @@
         public const string DungeonAreaFromDoor = "DungeonAreaFromDoor";
         public const string ExitDirection = "ExitDirection";
         public const string ExitLocation = "ExitLocation";
+        public const string FeatureQuantities = "FeatureQuantities";
         public const string GalleryStairs = "GalleryStairs";
         public const string Halls = "Halls";
+        public const string LakeContents = "LakeContents";
         public const string Lakes = "Lakes";
         public const string MagicPoolAlignments = "MagicPoolAlignments";
         public const string MagicPoolPowers = "MagicPoolPowers";
         public const string MagicPoolTeleportationDestinations = "MagicPoolTeleportationDestinations";
         public const string MajorFeatures = "MajorFeatures";
         public const string MinorFeatures = "MinorFeatures";
+        public const string PoolContents = "PoolContents";
         public const string Pools = "Pools";
         public const string RiverCrossing = "RiverCrossing";
         public const string RoomExits = "RoomExits";

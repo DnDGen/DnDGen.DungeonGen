@@ -14,7 +14,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class HallGeneratorTests
     {
-        private AreaGenerator hallGenerator;
+        private IAreaGenerator hallGenerator;
         private Mock<IAreaPercentileSelector> mockAreaPercentileSelector;
         private Mock<IPercentileSelector> mockPercentileSelector;
         private Mock<Dice> mockDice;

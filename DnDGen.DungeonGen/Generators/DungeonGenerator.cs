@@ -13,21 +13,21 @@ namespace DnDGen.DungeonGen.Generators
 {
     internal class DungeonGenerator : IDungeonGenerator
     {
-        private readonly IAreaPercentileSelector areaPercentileSelector;
-        private readonly AreaGeneratorFactory areaGeneratorFactory;
+        private readonly IAreaPercentileSelector areaSelector;
+        private readonly IAreaGeneratorFactory areaGeneratorFactory;
         private readonly ITrapGenerator trapGenerator;
         private readonly IPercentileSelector percentileSelector;
         private readonly IEnumerable<string> waterContents;
         private readonly IEncounterGenerator encounterGenerator;
 
-        public DungeonGenerator(IAreaPercentileSelector areaPercentileSelector,
-            AreaGeneratorFactory areaGeneratorFactory,
+        public DungeonGenerator(IAreaPercentileSelector areaSelector,
+            IAreaGeneratorFactory areaGeneratorFactory,
             ITrapGenerator trapGenerator,
             IPercentileSelector percentileSelector,
             IEncounterGenerator encounterGenerator)
         {
             this.areaGeneratorFactory = areaGeneratorFactory;
-            this.areaPercentileSelector = areaPercentileSelector;
+            this.areaSelector = areaSelector;
             this.trapGenerator = trapGenerator;
             this.percentileSelector = percentileSelector;
             this.encounterGenerator = encounterGenerator;
@@ -66,7 +66,7 @@ namespace DnDGen.DungeonGen.Generators
             }
 
             var specificAreas = areas.Where(a => a.Type != AreaTypeConstants.General);
-            var doorsAreFromHall = specificAreas.All(a => a.Type == AreaTypeConstants.Door);
+            var doorsAreFromHall = tableName == TableNameConstants.DungeonAreaFromHall && specificAreas.All(a => a.Type == AreaTypeConstants.Door);
 
             if (specificAreas.Count() == 1)
             {
@@ -80,13 +80,16 @@ namespace DnDGen.DungeonGen.Generators
             foreach (var area in areas)
             {
                 if (doorsAreFromHall && area.Type == AreaTypeConstants.Door)
-                {
-                    var doorLocation = percentileSelector.SelectFrom(Config.Name, TableNameConstants.DoorLocations);
-                    area.Descriptions = area.Descriptions.Union([doorLocation]);
-                }
+                    AddDoorLocation(area);
 
-                area.Contents.Encounters = GenerateEncounters(area, environment);
-                area.Contents.Traps = GenerateTraps(area, environment.Level);
+                GenerateContents(area, environment);
+            }
+
+            if (doorsAreFromHall)
+            {
+                var lastDoor = areas.Last(a => a.Type == AreaTypeConstants.Door);
+                var repeatedDoors = GenerateRepeatedDoors(lastDoor, dungeonLevel, environment, tableName);
+                areas.AddRange(repeatedDoors);
             }
 
             if (doorsAreFromHall && areas.Any(a => a.Descriptions.Contains(DescriptionConstants.StraightAhead)) == false)
@@ -101,32 +104,66 @@ namespace DnDGen.DungeonGen.Generators
             return areas;
         }
 
+        private IEnumerable<Area> GenerateRepeatedDoors(Area lastDoor, int dungeonLevel, EncounterSpecifications environment, string tableName)
+        {
+            var repeatedDoors = new List<Area>();
+
+            while (!lastDoor.Descriptions.Contains(DescriptionConstants.StraightAhead))
+            {
+                var area = areaSelector.SelectFrom(tableName);
+
+                if (area.Type != AreaTypeConstants.Door)
+                    break;
+
+                var doors = GenerateArea(area, dungeonLevel, environment, tableName).ToList();
+
+                foreach (var door in doors)
+                {
+                    AddDoorLocation(door);
+                    GenerateContents(door, environment);
+                }
+
+                repeatedDoors.AddRange(doors);
+                lastDoor = doors.Last();
+            }
+
+            return repeatedDoors;
+        }
+
+        private void AddDoorLocation(Area door)
+        {
+            var doorLocation = percentileSelector.SelectFrom(Config.Name, TableNameConstants.DoorLocations);
+            door.Descriptions = door.Descriptions.Union([doorLocation]);
+        }
+
+        private void GenerateContents(Area area, EncounterSpecifications environment)
+        {
+            area.Contents.Encounters = GenerateEncounters(area, environment);
+            area.Contents.Traps = GenerateTraps(area, environment.Level);
+        }
+
         private IEnumerable<Area> GenerateAreas(int dungeonLevel, EncounterSpecifications environment, string tableName)
         {
-            var area = areaPercentileSelector.SelectFrom(tableName);
+            var area = areaSelector.SelectFrom(tableName);
+            return GenerateArea(area, dungeonLevel, environment, tableName);
+        }
 
+        private IEnumerable<Area> GenerateArea(Area area, int dungeonLevel, EncounterSpecifications environment, string tableName)
+        {
             if (NeedToGenerateNewHall(area, tableName))
             {
                 var hallGenerator = areaGeneratorFactory.Build(AreaTypeConstants.Hall);
                 var newHall = hallGenerator.Generate(dungeonLevel, environment).Single();
                 newHall.Descriptions = newHall.Descriptions.Union(area.Descriptions);
 
-                return new[] { newHall };
+                return [newHall];
             }
 
             if (areaGeneratorFactory.HasSpecificGenerator(area.Type) == false)
-                return new[] { area };
+                return [area];
 
             var areaGenerator = areaGeneratorFactory.Build(area.Type);
-            var specificAreas = new List<Area>();
-
-            while (area.Width-- > 0)
-            {
-                var newAreas = areaGenerator.Generate(dungeonLevel, environment);
-                specificAreas.AddRange(newAreas);
-            }
-
-            return specificAreas;
+            return areaGenerator.Generate(dungeonLevel, environment);
         }
 
         private bool NeedToGenerateNewHall(Area area, string tablename)

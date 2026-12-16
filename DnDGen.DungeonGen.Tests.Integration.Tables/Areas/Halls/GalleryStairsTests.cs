@@ -7,6 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class GalleryStairsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage, footnote * (p. 170): stairs up to the gallery are at the end of the passage (1-15) or the beginning (16-20).
         protected override string tableName
         {
             get
@@ -16,16 +17,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void GalleryStairs_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 75, ContentsConstants.GalleryStairs_End)]
         [TestCase(76, 100, ContentsConstants.GalleryStairs_Beginning)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void GalleryStairs_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

@@ -7,6 +7,7 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
     [TestFixture]
     public class AdditionalGalleryStairsTests : PercentileTests
     {
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table III.B: Special Passage, footnote * (p. 170): end stairs are replaced (1-10) or supplemented (11-20).
         protected override string tableName
         {
             get
@@ -16,16 +17,10 @@ namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Halls
         }
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void AdditionalGalleryStairs_Percentiles_AreComplete() => AssertTableIsComplete();
 
         [TestCase(1, 50, "")]
         [TestCase(51, 100, ContentsConstants.GalleryStairs_End)]
-        public override void Percentile(int lower, int upper, string content)
-        {
-            base.Percentile(lower, upper, content);
-        }
+        public void AdditionalGalleryStairs_Percentile_ReturnsContent(int lower, int upper, string content) => AssertPercentile(lower, upper, content);
     }
 }

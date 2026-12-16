@@ -3,47 +3,47 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Hall{30x0}</content>
+        <content>Hall@@@30@0</content>
         <upper>10</upper>
     </percentile>
     <percentile>
         <lower>11</lower>
-        <content>Door{0x1d3}</content>
+        <content>Door@@@0@0</content>
         <upper>25</upper>
     </percentile>
     <percentile>
         <lower>26</lower>
-        <content>Side passage{30x1}</content>
+        <content>Side passage@@@30@0</content>
         <upper>50</upper>
     </percentile>
     <percentile>
         <lower>51</lower>
-        <content>Turn{30x1}</content>
+        <content>Turn@@@30@0</content>
         <upper>65</upper>
     </percentile>
     <percentile>
         <lower>66</lower>
-        <content>Chamber{0x1}</content>
+        <content>Chamber@@@0@0</content>
         <upper>80</upper>
     </percentile>
   <percentile>
     <lower>81</lower>
-    <content>Stairs{0x1}</content>
+    <content>Stairs@@@0@0</content>
     <upper>85</upper>
   </percentile>
     <percentile>
         <lower>86</lower>
-        <content>Dead end(Check for secret doors along already mapped walls)</content>
+        <content>Dead end@Check for secret doors along already mapped walls@@0@0</content>
         <upper>90</upper>
     </percentile>
     <percentile>
         <lower>91</lower>
-        <content>General[Trap]</content>
+        <content>General@@Trap@0@0</content>
         <upper>95</upper>
     </percentile>
   <percentile>
     <lower>96</lower>
-    <content>General[Encounter]</content>
+    <content>General@@Encounter@0@0</content>
     <upper>100</upper>
   </percentile>
 </percentiles>

@@ -10,6 +10,7 @@ namespace DnDGen.DungeonGen.Tests.Unit.Models
         [TestCase(AreaTypeConstants.Chamber, "Chamber")]
         [TestCase(AreaTypeConstants.DeadEnd, "Dead end")]
         [TestCase(AreaTypeConstants.Door, "Door")]
+        [TestCase(AreaTypeConstants.EntranceExit, "Entrance/Exit")]
         [TestCase(AreaTypeConstants.Hall, "Hall")]
         [TestCase(AreaTypeConstants.General, "General")]
         [TestCase(AreaTypeConstants.Room, "Room")]

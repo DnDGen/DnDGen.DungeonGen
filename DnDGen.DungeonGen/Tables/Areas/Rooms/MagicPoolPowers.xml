@@ -3,12 +3,12 @@
 <percentiles>
   <percentile>
         <lower>1</lower>
-        <content>Changes gold to lead one time</content>
-        <upper>20</upper>
+        <content>Changes gold to platinum one time</content>
+        <upper>22</upper>
     </percentile>
   <percentile>
-    <lower>21</lower>
-    <content>Changes gold to platinum one time</content>
+    <lower>23</lower>
+    <content>Changes gold to lead one time</content>
     <upper>40</upper>
   </percentile>
   <percentile>

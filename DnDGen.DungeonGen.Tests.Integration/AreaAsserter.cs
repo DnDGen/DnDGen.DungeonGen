@@ -87,6 +87,7 @@ namespace DnDGen.DungeonGen.Tests.Integration
                 case AreaTypeConstants.Cave:
                 case AreaTypeConstants.Chamber: AssertChamber(area); break;
                 case AreaTypeConstants.DeadEnd: AssertDeadEnd(area); break;
+                case AreaTypeConstants.EntranceExit: AssertEntranceExit(area); break;
                 case AreaTypeConstants.Stairs: AssertStairs(area); break;
                 case AreaTypeConstants.General: AssertGeneralArea(area); break;
                 case AreaTypeConstants.Turn: AssertTurn(area); break;
@@ -130,8 +131,21 @@ namespace DnDGen.DungeonGen.Tests.Integration
             Assert.That(deadEnd.Contents.IsEmpty, Is.True);
             Assert.That(deadEnd.Length, Is.EqualTo(0));
             Assert.That(deadEnd.Width, Is.EqualTo(0));
-            Assert.That(deadEnd.Descriptions.FirstOrDefault(), Is.Null.Or.EqualTo("Check for secret doors along already mapped walls"));
             Assert.That(deadEnd.Descriptions.Count(), Is.AtMost(1));
+
+            foreach (var description in deadEnd.Descriptions)
+            {
+                Assert.That(description, Is.EqualTo("Check for secret doors along already mapped walls").Or.StartsWith("Chute down to level "));
+            }
+        }
+
+        private void AssertEntranceExit(Area entranceExit)
+        {
+            Assert.That(entranceExit.Type, Is.EqualTo(AreaTypeConstants.EntranceExit));
+            Assert.That(entranceExit.Contents.IsEmpty, Is.True);
+            Assert.That(entranceExit.Length, Is.EqualTo(0));
+            Assert.That(entranceExit.Width, Is.EqualTo(0));
+            Assert.That(entranceExit.Descriptions, Contains.Item("Up to the surface"));
         }
 
         private void AssertDoor(Area door)

@@ -1,44 +1,26 @@
-﻿using DnDGen.DungeonGen.Generators.Factories;
-using DnDGen.DungeonGen.Models;
+﻿using DnDGen.DungeonGen.Models;
 using DnDGen.DungeonGen.Tables;
-using Ninject;
 using NUnit.Framework;
-using System;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas
 {
     [TestFixture]
     public class DungeonAreaFromDoorTests : AreaPercentileTests
     {
-        [Inject]
-        internal AreaGeneratorFactory AreaGeneratorFactory { get; set; }
-
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.DungeonAreaFromDoor;
-            }
-        }
+        //INFO: Source: AD&D 1st edition DMG, Appendix A, Table II: Doors, "Space Beyond Door Is" (p. 170). The book rolls a d20; the results are converted to percentiles (each d20 result is 5%).
+        //INFO: The book words its "45 degrees ahead/behind" rows from the point of view of someone facing forward in the hallway. They are "Hall, 45 degrees left" and "Hall, 45 degrees right" here, from the point of view of someone facing the door.
+        protected override string tableName => TableNameConstants.DungeonAreaFromDoor;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void DungeonAreaFromDoor_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 20, SidePassageConstants.ParallelPassage, "", "", 30, 1)]
-        [TestCase(21, 40, AreaTypeConstants.Hall, "Straight ahead", "", 30, 0)]
-        [TestCase(41, 45, AreaTypeConstants.Hall, "45 degrees left", "", 30, 0)]
-        [TestCase(46, 50, AreaTypeConstants.Hall, "45 degrees right", "", 30, 0)]
-        [TestCase(51, 90, AreaTypeConstants.Room, "", "", 0, 1)]
-        [TestCase(91, 100, AreaTypeConstants.Chamber, "", "", 0, 1)]
-        public override void AreaPercentile(int lower, int upper, string areaType, string description, string contents, int length, int width)
-        {
-            base.AreaPercentile(lower, upper, areaType, description, contents, length, width);
-
-            var expectedWidth = Convert.ToInt32(AreaGeneratorFactory.HasSpecificGenerator(areaType));
-            Assert.That(width, Is.EqualTo(expectedWidth));
-        }
+        [TestCase(1, 20, SidePassageConstants.ParallelPassage, new string[0], new string[0], 30, 0)]
+        [TestCase(21, 40, AreaTypeConstants.Hall, new[] { DescriptionConstants.StraightAhead }, new string[0], 30, 0)]
+        [TestCase(41, 45, AreaTypeConstants.Hall, new[] { "45 degrees left" }, new string[0], 30, 0)]
+        [TestCase(46, 50, AreaTypeConstants.Hall, new[] { "45 degrees right" }, new string[0], 30, 0)]
+        [TestCase(51, 90, AreaTypeConstants.Room, new string[0], new string[0], 0, 0)]
+        [TestCase(91, 100, AreaTypeConstants.Chamber, new string[0], new string[0], 0, 0)]
+        public void DungeonAreaFromDoor_Percentile_ReturnsArea(int lower, int upper, string areaType, string[] descriptions, string[] contents, int length, int width)
+            => AssertAreaPercentile(lower, upper, areaType, descriptions, contents, length, width);
     }
 }

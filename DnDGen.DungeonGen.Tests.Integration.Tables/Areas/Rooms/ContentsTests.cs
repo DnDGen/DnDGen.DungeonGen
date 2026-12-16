@@ -1,50 +1,47 @@
 ﻿using DnDGen.DungeonGen.Models;
+using DnDGen.DungeonGen.Selectors.Selections;
 using DnDGen.DungeonGen.Tables;
+using DnDGen.Infrastructure.Helpers;
 using NUnit.Framework;
 
 namespace DnDGen.DungeonGen.Tests.Integration.Tables.Areas.Rooms
 {
     [TestFixture]
-    public class ContentsTests : AreaPercentileTests
+    public class ContentsTests : PercentileTests
     {
-        protected override string tableName
-        {
-            get
-            {
-                return TableNameConstants.Contents;
-            }
-        }
+        //INFO: Source: DMG 3.5, Table 3-18: Random Room Contents (p. 78).
+        //INFO: The book's "hidden treasure" results are "Treasure" here, because treasure has a concealment property.
+        protected override string tableName => TableNameConstants.Contents;
 
         [Test]
-        public override void TableIsComplete()
-        {
-            AssertTableIsComplete();
-        }
+        public void Contents_Percentiles_AreComplete() => AssertTableIsComplete();
 
-        [TestCase(1, 18, "", "", ContentsTypeConstants.Encounter, 0, 0)]
-        [TestCase(45, 45, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure, 0, 0)]
-        [TestCase(46, 46, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Trap, 0, 0)]
-        [TestCase(49, 49, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure + "/" + ContentsTypeConstants.Trap, 0, 0)]
-        [TestCase(80, 80, "", "", ContentsTypeConstants.Treasure, 0, 0)]
-        [TestCase(81, 81, "", "", ContentsTypeConstants.Treasure + "/" + ContentsTypeConstants.Trap, 0, 0)]
-        [TestCase(82, 82, "", "", ContentsTypeConstants.Trap, 0, 0)]
-        [TestCase(83, 100, "", "", "", 0, 0)]
-        public override void AreaPercentile(int lower, int upper, string areaType, string description, string contents, int length, int width)
+        [TestCase(1, 18, new[] { ContentsTypeConstants.Encounter }, false)]
+        [TestCase(19, 44, new[] { ContentsTypeConstants.Encounter }, true)]
+        [TestCase(45, 45, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure }, false)]
+        [TestCase(46, 46, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Trap }, false)]
+        [TestCase(47, 47, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure }, true)]
+        [TestCase(48, 48, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Trap }, true)]
+        [TestCase(49, 49, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, false)]
+        [TestCase(50, 50, new[] { ContentsTypeConstants.Encounter, ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, true)]
+        [TestCase(51, 76, new string[0], true)]
+        [TestCase(77, 77, new[] { ContentsTypeConstants.Treasure }, true)]
+        [TestCase(78, 78, new[] { ContentsTypeConstants.Trap }, true)]
+        [TestCase(79, 79, new[] { ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, true)]
+        [TestCase(80, 80, new[] { ContentsTypeConstants.Treasure }, false)]
+        [TestCase(81, 81, new[] { ContentsTypeConstants.Treasure, ContentsTypeConstants.Trap }, false)]
+        [TestCase(82, 82, new[] { ContentsTypeConstants.Trap }, false)]
+        [TestCase(83, 100, new string[0], false)]
+        public void Contents_Percentile_ReturnsContents(int lower, int upper, string[] contents, bool hasFeatures)
         {
-            base.AreaPercentile(lower, upper, areaType, description, contents, length, width);
-        }
+            var selection = new AreaContentsDataSelection
+            {
+                Contents = contents,
+                HasFeatures = hasFeatures,
+            };
 
-        [TestCase(19, 44, "", "", ContentsTypeConstants.Encounter, "1d6-2", "1d8-4")]
-        [TestCase(47, 47, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure, "1d6-2", "1d8-4")]
-        [TestCase(48, 48, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Trap, "1d6-2", "1d8-4")]
-        [TestCase(50, 50, "", "", ContentsTypeConstants.Encounter + "/" + ContentsTypeConstants.Treasure + "/" + ContentsTypeConstants.Trap, "1d6-2", "1d8-4")]
-        [TestCase(51, 76, "", "", "", "1d6-2", "1d8-4")]
-        [TestCase(77, 77, "", "", ContentsTypeConstants.Treasure, "1d6-2", "1d8-4")]
-        [TestCase(78, 78, "", "", ContentsTypeConstants.Trap, "1d6-2", "1d8-4")]
-        [TestCase(79, 79, "", "", ContentsTypeConstants.Treasure + "/" + ContentsTypeConstants.Trap, "1d6-2", "1d8-4")]
-        public override void AreaPercentile(int lower, int upper, string areaType, string description, string contents, string length, string width)
-        {
-            base.AreaPercentile(lower, upper, areaType, description, contents, length, width);
+            var content = DataHelper.Parse(selection);
+            AssertPercentile(lower, upper, content);
         }
     }
 }

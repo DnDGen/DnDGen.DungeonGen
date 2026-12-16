@@ -11,16 +11,16 @@ namespace DnDGen.DungeonGen.Tests.Unit.Generators.AreaGenerators
     [TestFixture]
     public class ParallelPassageGeneratorTests
     {
-        private AreaGenerator parallelPassageGenerator;
-        private Mock<AreaGenerator> mockHallGenerator;
-        private Mock<AreaGeneratorFactory> mockAreaGeneratorFactory;
+        private IAreaGenerator parallelPassageGenerator;
+        private Mock<IAreaGenerator> mockHallGenerator;
+        private Mock<IAreaGeneratorFactory> mockAreaGeneratorFactory;
         private EncounterSpecifications specifications;
 
         [SetUp]
         public void Setup()
         {
-            mockHallGenerator = new Mock<AreaGenerator>();
-            mockAreaGeneratorFactory = new Mock<AreaGeneratorFactory>();
+            mockHallGenerator = new Mock<IAreaGenerator>();
+            mockAreaGeneratorFactory = new Mock<IAreaGeneratorFactory>();
             parallelPassageGenerator = new ParallelPassageGenerator(mockAreaGeneratorFactory.Object);
 
             specifications = new EncounterSpecifications();

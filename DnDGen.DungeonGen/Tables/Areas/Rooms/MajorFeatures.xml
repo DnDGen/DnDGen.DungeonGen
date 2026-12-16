@@ -18,7 +18,7 @@
   </percentile>
   <percentile>
     <lower>4</lower>
-    <content>Arrow slit in the wall or murder hole in the ceiling</content>
+    <content>Arrow slit (wall)/murder hole (ceiling)</content>
     <upper>4</upper>
   </percentile>
   <percentile>
@@ -153,7 +153,7 @@
   </percentile>
   <percentile>
         <lower>31</lower>
-        <content>Broken door</content>
+        <content>Door (broken)</content>
         <upper>31</upper>
     </percentile>
   <percentile>
@@ -198,7 +198,7 @@
   </percentile>
   <percentile>
     <lower>40</lower>
-    <content>Broken furniture</content>
+    <content>Furniture (broken)</content>
     <upper>40</upper>
   </percentile>
   <percentile>
@@ -208,7 +208,7 @@
   </percentile>
   <percentile>
     <lower>42</lower>
-    <content>Pile of hay</content>
+    <content>Hay (pile)</content>
     <upper>42</upper>
   </percentile>
   <percentile>
@@ -218,7 +218,7 @@
   </percentile>
   <percentile>
     <lower>44</lower>
-    <content>Blasted hole</content>
+    <content>Hole (blasted)</content>
     <upper>44</upper>
   </percentile>
   <percentile>
@@ -328,7 +328,7 @@
     </percentile>
   <percentile>
     <lower>66</lower>
-    <content>Shallow pit</content>
+    <content>Pit (shallow)</content>
     <upper>66</upper>
   </percentile>
   <percentile>
@@ -408,7 +408,7 @@
   </percentile>
   <percentile>
     <lower>82</lower>
-    <content>Toppled statue</content>
+    <content>Statue (toppled)</content>
     <upper>82</upper>
   </percentile>
   <percentile>
@@ -433,12 +433,12 @@
   </percentile>
   <percentile>
     <lower>87</lower>
-    <content>Large table</content>
+    <content>Table (large)</content>
     <upper>87</upper>
   </percentile>
   <percentile>
     <lower>88</lower>
-    <content>Small table</content>
+    <content>Table (small)</content>
     <upper>88</upper>
   </percentile>
   <percentile>
@@ -453,7 +453,7 @@
   </percentile>
   <percentile>
     <lower>91</lower>
-    <content>Pile of trash</content>
+    <content>Trash (pile)</content>
     <upper>91</upper>
   </percentile>
   <percentile>
