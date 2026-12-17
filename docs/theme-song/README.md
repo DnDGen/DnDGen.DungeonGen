@@ -1,8 +1,8 @@
-# What Lies Behind the Door -DnDGen.DungeonGen Theme-
+# Ongen Gunde -DnDGen.DungeonGen Theme-
 
-[![What Lies Behind the Door album art](cover.png)](SUNO_LINK)
+[![Ongen Gunde album art](cover.png)](SUNO_LINK)
 
-The DnDGen.DungeonGen theme song: a slow dungeon synth piece for the dungeon crawl. Like the genre, it is almost entirely keyboards, with one short whispered passage.
+The DnDGen.DungeonGen theme song: a slow dungeon synth piece for the dungeon crawl. Like the genre, it is almost entirely keyboards, with a few whispered lines spread through it.
 Its words come from the [DnDGen.DungeonGen README](https://github.com/DnDGen/DnDGen.DungeonGen/blob/main/README.md), in plain English,
 and the dungeon is *Ongen Gunde*, DungeonGen's leitmotif from the [DnDGen main theme](https://github.com/DnDGen/.github/blob/main/theme-song/README.md).
 
@@ -21,7 +21,7 @@ Every pull request that changes the README gets a song check:
 When the song needs updating, it happens in the same pull request:
 
 1. The contributor updates the Lyrics and Sources here to match the new README.
-   Names are sung as words, never as code. Keep the passage short: the song is mostly keyboards.
+   Names are sung as words, never as code. Keep the fragments short and few: the song is mostly keyboards.
 2. The maintainer makes the new song in Suno:
    - **Cover the current song**, so the theme stays recognizably the same song as it evolves.
    - Use the Title, Style, and Lyrics from this page. **Leave the Style as it is**: only the lyrics change.
@@ -33,51 +33,70 @@ When the song needs updating, it happens in the same pull request:
 ## Title
 
 ```
-What Lies Behind the Door -DnDGen.DungeonGen Theme-
+Ongen Gunde -DnDGen.DungeonGen Theme-
 ```
 
 ## Style
 
 ```
-Dungeon synth, an almost entirely instrumental keyboard piece recorded on cheap old synthesizers with tape hiss. Slow, stately, minor key. A cold pad holds a long low drone, a thin synth flute carries a plain medieval melody, and a church-organ patch and a slow harpsichord patch answer it, in long unhurried passages that grow a little each time. A single low male voice enters only once, late in the piece, whispering a short passage, spoken rather than sung and heavily processed, over the drone, and then the keyboards return alone. Dark, cavernous, patient, ending with the flute alone fading into the hiss.
+Dungeon synth, slow and lo-fi, almost entirely instrumental, played on cheap old synthesizers and keyboards with tape hiss. A cold analog pad holds a long low drone under cavernous synth bass, a thin synth flute carries a plain medieval minor-key melody, and a church-organ patch and a slow harpsichord patch answer it, with tape echo and long decaying reverb. Minimal movement, gradual evolution, and immense negative space, one phrase growing a little each time. Hypnotic and atmospheric, with restrained dynamics. A single low male voice appears in sparse fragments between the long keyboard passages, a line or two at a time, whispered or almost spoken, heavily processed and drenched in reverb. Cold, cavernous, and patient, like walking through an enormous dark stone space, ending with the flute alone fading into the hiss.
 ```
 
 ## Lyrics
 
 ```
-[Intro - instrumental, slow and lo-fi, a cold synth pad rises out of tape hiss, a lone synth flute states a plain minor-key melody, keyboards only, no voice]
+[Intro - distant, heavily reverberated, whispered]
+Ongen Gunde...
 
-[Instrumental - the organ patch and the harpsichord patch answer the flute, the same melody grows a little each time, long and unhurried, no voice]
+[Instrumental - a cold synth pad rises out of tape hiss, a lone synth flute states a plain minor-key melody, no voice]
 
-[Spoken passage - the only voice in the song, a low male voice, whispered and spoken rather than sung, heavily processed, slow, over the drone]
-A dungeon is built one step at a time
-You stand at a door or in a hall
-And the generator rolls what comes next
-Halls, turns, side passages
-Rooms, chambers, caves
-Stairs, and dead ends
-Whatever waits inside
-Ongen Gunde
+[Whispered]
+A dungeon is built one step at a time.
 
-[Instrumental - the keyboards return alone, the flute carries the melody over the drone, no voice]
+[Instrumental - the organ patch and the harpsichord patch answer the flute, deep synth bass enters, no voice]
 
-[Outro - the flute alone fades into the hiss, no voice]
+[Verse - sparse, almost spoken]
+You stand at a door.
+Or in a hall.
+
+[Long instrumental - the same melody grows a little each time, no voice]
+
+[Whispered]
+And the generator rolls what comes next.
+
+[Instrumental - no voice]
+
+[Break - almost spoken, a long pause between each line]
+Halls. Turns. Side passages.
+Rooms. Chambers. Caves.
+Stairs. Dead ends.
+
+[Deep vocal]
+Whatever waits inside.
+
+[Long instrumental - the flute carries the melody over the drone, no voice]
+
+[Final vocal - whispered]
+Ongen Gunde...
+
+[Long instrumental outro - the flute alone fades into the hiss, no voice]
 ```
 
-*Ongen Gunde* is the dungeon, and the dungeon is DungeonGen itself: it is the leitmotif from the main theme, an anagram of the repository's name (the main theme glosses it as Old High German *gund*, battle). It is the last thing the voice says.
+*Ongen Gunde* is the title and the dungeon, and the dungeon is DungeonGen itself: it is the leitmotif from the main theme, an anagram of the repository's name (the main theme glosses it as Old High German *gund*, battle). The voice whispers it at the start and again at the end, so the song begins and closes on its own name.
 
 ## Sources
 
 | Lyric | From the README |
 |---|---|
-| A dungeon is built one step at a time | Introduction: "A dungeon is built one step at a time" |
-| You stand at a door or in a hall | Introduction: "you stand at a door or in a hall" |
-| And the generator rolls what comes next | Introduction: "DungeonGen rolls what comes next" |
-| Halls, turns, side passages | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
-| Rooms, chambers, caves | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
-| Stairs, and dead ends | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
-| Whatever waits inside | Introduction: "with whatever is in them" |
-| Ongen Gunde | Not from the README: DungeonGen's leitmotif from the DnDGen main theme |
+| Ongen Gunde... | Not from the README: DungeonGen's leitmotif from the DnDGen main theme, and the song's title |
+| A dungeon is built one step at a time. | Introduction: "A dungeon is built one step at a time" |
+| You stand at a door. | Introduction: "you stand at a door or in a hall" |
+| Or in a hall. | Introduction: "you stand at a door or in a hall" |
+| And the generator rolls what comes next. | Introduction: "DungeonGen rolls what comes next" |
+| Halls. Turns. Side passages. | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
+| Rooms. Chambers. Caves. | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
+| Stairs. Dead ends. | Introduction: "halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends" |
+| Whatever waits inside. | Introduction: "with whatever is in them" |
 
 ## Suno Notes
 
@@ -91,10 +110,11 @@ The structure and the vocals come from the genre alone, not from the other DnDGe
 - **Researched: the founding example has almost no voice.** Mortiis's *Født til å herske* (1994) is one 53-minute piece in two tracks ([Wikipedia](https://en.wikipedia.org/wiki/F%C3%B8dt_til_%C3%A5_herske)). It is described as instrumental for the most part, with limited, heavily processed vocals from Mortiis himself in the second half, a spoken passage that starts around the 18-minute mark of that part ([Metal Archives](https://www.metal-archives.com/reviews/Mortiis/F%C3%B8dt_til_%C3%A5_herske/285/), [Wikipedia](https://en.wikipedia.org/wiki/F%C3%B8dt_til_%C3%A5_herske)). Mortiis's 2020 remakes of his next album are reviewed as instrumental apart from synthesised choral backing ([Noizze](https://noizze.co.uk/?p=13525)).
 - **Researched: some dungeon synth has lyrics, in one folk-leaning example.** Karl supplied the lyrics of Morrowdim's *Wandering Songs* (2019; [Morrowdim on Last.fm](https://last.fm/music/Morrowdim)) for comparison, copied from the songs' Bandcamp pages, and they are not reproduced here. I have not heard the songs, so this is about the words on the page, not the delivery. They show: rhymed, archaic-English verse about a wanderer, with Norse and Tolkien references; stanzas; in "Of Wandering I", a refrain after every stanza, a shouted call-and-response line, and parenthetical whispered echoes, with the first stanza returning at the end; and in "Longing (Interlude)", a 77-second block of spoken prose. So verse and refrain exist in vocal dungeon synth, but this is one artist, and the genre as a whole stays instrumental. An earlier draft of this record also named Morgan the Bard and Hasufel's *Exaltation* from a search summary: I found no reliable source for the first, and the second is instrumental, so both are removed.
 - **Mostly not found: a lyric form for the genre.** Outside the Morrowdim example, I found no source on lyric structure in dungeon synth. The genre's usual form is the long instrumental piece that develops its melody, so this song has **no refrain and no verses**. A refrain-and-stanza version in the manner of "Of Wandering I" is possible, but it would rest on one folk-leaning artist, so it is not the default.
-- **Choice: the voice is one short passage.** It follows the Mortiis precedent: a single spoken, heavily processed passage, with the keyboards before and after it. It is placed after two long instrumental sections, because the voice comes in late in the founding example. How late is **assumed**.
-- **Choice: the words are the README's own, trimmed.** Eight short lines: what a dungeon is built from and what is in it, then the leitmotif as the last word. The README's rules, doors, and traps are left out because a sparse passage can't carry them.
+- **Choice: a few whispered fragments, spread out.** The founding example (Mortiis) has one spoken, heavily processed passage deep in a long instrumental piece, and Morrowdim has spoken interludes, so the voice stays sparse and processed. The placement is a Suno-craft choice from Karl's own ambient dub song "Down Here" ([Suno](https://suno.com/s/4xKTOoTRs62Y48Dq), 7:09): about 40 words, in short fragments with their own delivery tags (`[Whispered]`, `[Verse — sparse, almost spoken]`, `[Deep vocal]`) between `[Instrumental]`, `[Long instrumental]` and `[Long pause]` tags, with echoes in parentheses. That sparse lyric made a seven-minute song, and its Style was one long run of texture clauses. It is a generation lesson, not a genre convention.
+- **Choice: the title is the leitmotif.** Dungeon synth titles often carry the story, and the research found titles and art doing that job. The title is *Ongen Gunde*, and the voice whispers it once at each end, the way "Down Here" opens on a name. It is not a refrain: it is not repeated between the fragments. The main theme asks each generator's song to bring its name back, so it stays in the words, not only the title.
+- **Choice: the words are the README's own, trimmed.** Short lines: what a dungeon is built from and what is in it. The README's rules, doors, and traps are left out because a sparse song can't carry them.
 - **Alternative: a Suno Speech track.** The passage could be generated as a Speech track (beta) with dungeon synth as the tone, since Mortiis's voice is a spoken, processed passage and Morrowdim has a spoken interlude. Karl's experience: a short metered passage worked well, a long backstory degenerated into nonsense. Speech takes a script and a tone but probably not section tags, so it may make a very short track and not "keyboards, then a passage, then keyboards". If the sung-song take fails (Suno sings the passage, or the instrumental sections vanish), this is the fallback, with the same words as the Lyrics and the tone in place of the Style. It would also need Karl to check whether Speech accepts a Sample.
-- **Untested: the Style.** Suno needs lyrics to have a voice, and may sing the passage instead of speaking it, so "whispered", "spoken rather than sung" and "heavily processed" are in both the Style and the tag. Suno may also fill the instrumental tags with strings or a choir because of the Sample, or run short, since only the passage has words: the real length should be measured and recorded here.
+- **Untested: the Style and the tags.** The Style follows "Down Here": a long run of texture clauses, with no instrument named beyond the keyboards. Suno may still sing the fragments, or fill the instrumental tags with strings or a choir because of the Sample. "Whispered", "almost spoken" and "heavily processed" are in both the Style and the tags for that reason. The expected length is long ("Down Here" ran 7:09 on fewer words): measure the real length and record it here.
 
 ## Album Art
 
@@ -109,6 +129,6 @@ If Edge reads `cover.html` as a web address, pass it as a full `file:///` URL in
 
 - It is the main theme's [cover](https://github.com/DnDGen/.github/blob/main/theme-song/cover.html), recoloured for the dungeon.
   The d20 is a cold green light in a stone doorway, and the ghost copies behind it are the rolls that came before.
-  The title is the song's, *What Lies Behind the Door*.
+  The title is the song's, *Ongen Gunde*, DungeonGen's leitmotif.
 - The d20 is the dndgen.com loading spinner, from [DnDGen.Web](https://github.com/DnDGen/DnDGen.Web/blob/main/dndgen-web/src/assets/loadingDice.svg), originally from [a gist by hperantunes](https://gist.github.com/hperantunes/f4c2fd407c2ea74c6c9d).
 - The title is set in [Cinzel](https://github.com/NDISCOVER/Cinzel), included as [Cinzel.ttf](Cinzel.ttf) under the [SIL Open Font License](Cinzel-OFL.txt).
