@@ -18,6 +18,8 @@ namespace DnDGen.DungeonGen.Tests.Integration
     [TestFixture]
     public partial class ReadmeTests : IntegrationTests
     {
+        private const string ThemeSongBadge = "[![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)]";
+        private const string RecordUrl = "https://github.com/DnDGen/DnDGen.DungeonGen/blob/main/docs/theme-song/README.md";
         private const BindingFlags DeclaredPublicMembers = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
 
         private static readonly Type[] PublicTypes = typeof(Area).Assembly.GetExportedTypes();
@@ -138,6 +140,42 @@ namespace DnDGen.DungeonGen.Tests.Integration
             Assert.That(trap.ChallengeRating, Is.Zero);
             Assert.That(trap.SearchDC, Is.Zero);
             Assert.That(trap.DisableDeviceDC, Is.Zero);
+        }
+
+        [Test]
+        public void ThemeSong_HasBadgeBesideTheBuildBadge()
+        {
+            var buildBadgeLine = _readme.FirstOrDefault(line => line.StartsWith("[![Build Status]")) ?? string.Empty;
+            Assert.That(buildBadgeLine, Does.Contain($" {ThemeSongBadge}(https://suno.com/s/"));
+        }
+
+        [Test]
+        public void ThemeSong_HasSectionAtTheEnd()
+        {
+            var headings = GetLinesOutsideCodeBlocks(_readme).Where(line => line.StartsWith("## "));
+            Assert.That(headings.LastOrDefault(), Is.EqualTo("## Theme Song"));
+        }
+
+        [Test]
+        public void ThemeSong_LinksToTheRecord()
+        {
+            var links = GetLinks(_readme);
+            Assert.That(links, Does.Contain(RecordUrl));
+
+            var recordPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "docs", "theme-song", "README.md");
+            Assert.That(recordPath, Does.Exist);
+        }
+
+        [Test]
+        public void ThemeSong_LinksToTheSameSongAsTheRecord()
+        {
+            var recordPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "docs", "theme-song", "README.md");
+            var record = File.ReadAllLines(recordPath);
+            string[] recordSongs = [.. GetLinks(record).Where(IsSunoLink).Distinct()];
+            string[] readmeSongs = [.. GetLinks(_readme).Where(IsSunoLink).Distinct()];
+
+            Assert.That(recordSongs, Has.Exactly(1).Items, "The record needs to link to one song");
+            Assert.That(readmeSongs, Is.EqualTo(recordSongs));
         }
 
         [Test]

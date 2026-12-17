@@ -2,7 +2,7 @@
 
 Generate random Dungeons & Dragons dungeons
 
-[![Build Status](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml?query=branch%3Amain)
+[![Build Status](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/DnDGen/DnDGen.DungeonGen/actions/workflows/release.yml?query=branch%3Amain) [![Theme Song](https://img.shields.io/badge/theme_song-Suno-ff69b4)](https://suno.com/s/JrG7d42RD7JMz4N1)
 
 A dungeon is built one step at a time, the way the Dungeon Master's Guide builds one: you stand at a door or in a hall, and DungeonGen rolls what comes next. It gives you the areas (halls, turns, side passages, rooms, chambers, caves, stairs, and dead ends) with their sizes and descriptions, and with whatever is in them: encounters, treasure, traps, pools, and other features.
 
@@ -172,3 +172,9 @@ The way areas connect is based on the random dungeon generation in Appendix A of
 - The 105 traps (challenge ratings 1 to 10, with their Search and Disable Device DCs) are the sample traps of the 3.5 System Reference Document. A few are renamed or have adjusted DCs.
 
 For example, the number of exits for a room or chamber is that appendix's "Number of Exits" table: a space over a size limit gets one more exit than a smaller one, and the last row swaps a door for a passage depending on whether it is a room or a chamber.
+
+## Theme Song
+
+DnDGen.DungeonGen has its own theme song: [Ongen Gunde -DnDGen.DungeonGen Theme-](https://suno.com/s/JrG7d42RD7JMz4N1), a slow dungeon synth piece for the dungeon crawl, almost all keyboards.
+It follows this README, so a change here may need the song updated too.
+See the song's [lyrics, notes, and update procedure](https://github.com/DnDGen/DnDGen.DungeonGen/blob/main/docs/theme-song/README.md).
