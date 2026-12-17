@@ -21,7 +21,7 @@ Every pull request that changes the README gets a song check:
 When the song needs updating, it happens in the same pull request:
 
 1. The contributor updates the Lyrics and Sources here to match the new README.
-   Names are sung as words, never as code. Keep the fragments short and few: the song is mostly keyboards.
+   Names are sung as words, never as code. Keep the fragments short, few, and high-level: the song is mostly keyboards, and detail belongs in the README.
 2. The maintainer makes the new song in Suno:
    - **Cover the current song**, so the theme stays recognizably the same song as it evolves.
    - Use the Title, Style, and Lyrics from this page. **Leave the Style as it is**: only the lyrics change.
