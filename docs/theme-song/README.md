@@ -128,7 +128,7 @@ msedge --headless --hide-scrollbars --allow-file-access-from-files --window-size
 If Edge reads `cover.html` as a web address, pass it as a full `file:///` URL instead.
 
 - It is the main theme's [cover](https://github.com/DnDGen/.github/blob/main/theme-song/cover.html), recoloured for the dungeon.
-  The d20 is a cold green light in a stone doorway, and the ghost copies behind it are the rolls that came before.
+  The d20 is a cold green light in a stone doorway, set against a warm brown brick wall so the dungeon reads as earth and stone, and the ghost copies behind it are the rolls that came before.
   The title is the song's, *Ongen Gunde*, DungeonGen's leitmotif.
 - The d20 is the dndgen.com loading spinner, from [DnDGen.Web](https://github.com/DnDGen/DnDGen.Web/blob/main/dndgen-web/src/assets/loadingDice.svg), originally from [a gist by hperantunes](https://gist.github.com/hperantunes/f4c2fd407c2ea74c6c9d).
 - The title is set in [Cinzel](https://github.com/NDISCOVER/Cinzel), included as [Cinzel.ttf](Cinzel.ttf) under the [SIL Open Font License](Cinzel-OFL.txt).
