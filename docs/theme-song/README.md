@@ -39,44 +39,44 @@ Ongen Gunde -DnDGen.DungeonGen Theme-
 ## Style
 
 ```
-Dungeon synth, slow and lo-fi, almost entirely instrumental, played on cheap old synthesizers and keyboards with tape hiss. A cold analog pad holds a long low drone under cavernous synth bass, a thin synth flute carries a plain medieval minor-key melody, and a church-organ patch and a slow harpsichord patch answer it, with tape echo and long decaying reverb. Minimal movement, gradual evolution, and immense negative space, one phrase growing a little each time. Hypnotic and atmospheric, with restrained dynamics. A single low male voice appears in sparse fragments between the long keyboard passages, a line or two at a time, whispered or almost spoken, heavily processed and drenched in reverb. Cold, cavernous, and patient, like walking through an enormous dark stone space, ending with the flute alone fading into the hiss.
+Dungeon synth, slow and lo-fi, almost entirely instrumental, played on cheap old synthesizers and keyboards with tape hiss. A single low male voice, heavily processed and drenched in reverb and echo until it sounds distant and ghostly, whispered or almost spoken, appears only in sparse fragments, a line or two at a time, between the long keyboard passages. A cold analog pad holds a long low drone under cavernous synth bass, a thin synth flute carries a plain medieval minor-key melody, and a church-organ patch and a slow harpsichord patch answer it, with tape echo and long decaying reverb. Minimal movement, gradual evolution, and immense negative space, one phrase growing a little each time. Hypnotic and atmospheric, with restrained dynamics. Cold, cavernous, and patient, like walking through an enormous dark stone space, ending with the flute alone fading into the hiss.
 ```
 
 ## Lyrics
 
 ```
-[Intro - distant, heavily reverberated, whispered]
+[Intro - heavily processed voice, drenched in reverb, distant, whispered]
 Ongen Gunde...
 
 [Instrumental - a cold synth pad rises out of tape hiss, a lone synth flute states a plain minor-key melody, no voice]
 
-[Whispered]
+[Whispered - heavily processed, drenched in reverb]
 A dungeon is built one step at a time.
 
 [Instrumental - the organ patch and the harpsichord patch answer the flute, deep synth bass enters, no voice]
 
-[Verse - sparse, almost spoken]
+[Verse - heavily processed, drenched in reverb, sparse, almost spoken]
 You stand at a door.
 Or in a hall.
 
 [Long instrumental - the same melody grows a little each time, no voice]
 
-[Whispered]
+[Whispered - heavily processed, drenched in reverb]
 And the generator rolls what comes next.
 
 [Instrumental - no voice]
 
-[Break - almost spoken, a long pause between each line]
+[Break - heavily processed, drenched in reverb, almost spoken, a long pause between each line]
 Halls. Turns. Side passages.
 Rooms. Chambers. Caves.
 Stairs. Dead ends.
 
-[Deep vocal]
+[Deep vocal - heavily processed, drenched in reverb]
 Whatever waits inside.
 
 [Long instrumental - the flute carries the melody over the drone, no voice]
 
-[Final vocal - whispered]
+[Final vocal - heavily processed, drenched in reverb, whispered]
 Ongen Gunde...
 
 [Long instrumental outro - the flute alone fades into the hiss, no voice]
@@ -112,9 +112,9 @@ The structure and the vocals come from the genre alone, not from the other DnDGe
 - **Mostly not found: a lyric form for the genre.** Outside the Morrowdim example, I found no source on lyric structure in dungeon synth. The genre's usual form is the long instrumental piece that develops its melody, so this song has **no refrain and no verses**. A refrain-and-stanza version in the manner of "Of Wandering I" is possible, but it would rest on one folk-leaning artist, so it is not the default.
 - **Choice: a few whispered fragments, spread out.** The founding example (Mortiis) has one spoken, heavily processed passage deep in a long instrumental piece, and Morrowdim has spoken interludes, so the voice stays sparse and processed. The placement is a Suno-craft choice from Karl's own ambient dub song "Down Here" ([Suno](https://suno.com/s/4xKTOoTRs62Y48Dq), 7:09): about 40 words, in short fragments with their own delivery tags (`[Whispered]`, `[Verse — sparse, almost spoken]`, `[Deep vocal]`) between `[Instrumental]`, `[Long instrumental]` and `[Long pause]` tags, with echoes in parentheses. That sparse lyric made a seven-minute song, and its Style was one long run of texture clauses. It is a generation lesson, not a genre convention.
 - **Choice: the title is the leitmotif.** Dungeon synth titles often carry the story, and the research found titles and art doing that job. The title is *Ongen Gunde*, and the voice whispers it once at each end, the way "Down Here" opens on a name. It is not a refrain: it is not repeated between the fragments. The main theme asks each generator's song to bring its name back, so it stays in the words, not only the title.
-- **Choice: the words are the README's own, trimmed.** Short lines: what a dungeon is built from and what is in it. The README's rules, doors, and traps are left out because a sparse song can't carry them.
+- **Choice: keep it high-level, on purpose.** The words say what a dungeon is and that something waits in it. They leave out encounters, treasure, traps, the models, and the dependencies, because the genre is nearly wordless and each added detail pulls the song toward verses and a lyric sheet. "Whatever waits inside" stands in for all of that contents list. The README holds the detail, and a README change needs a song update only if it changes these high-level ideas (see Updating).
 - **Alternative: a Suno Speech track.** The passage could be generated as a Speech track (beta) with dungeon synth as the tone, since Mortiis's voice is a spoken, processed passage and Morrowdim has a spoken interlude. Karl's experience: a short metered passage worked well, a long backstory degenerated into nonsense. Speech takes a script and a tone but probably not section tags, so it may make a very short track and not "keyboards, then a passage, then keyboards". If the sung-song take fails (Suno sings the passage, or the instrumental sections vanish), this is the fallback, with the same words as the Lyrics and the tone in place of the Style. It would also need Karl to check whether Speech accepts a Sample.
-- **Untested: the Style and the tags.** The Style follows "Down Here": a long run of texture clauses, with no instrument named beyond the keyboards. Suno may still sing the fragments, or fill the instrumental tags with strings or a choir because of the Sample. "Whispered", "almost spoken" and "heavily processed" are in both the Style and the tags for that reason. The expected length is long ("Down Here" ran 7:09 on fewer words): measure the real length and record it here.
+- **Untested: the Style and the tags.** The Style follows "Down Here": a long run of texture clauses, with no instrument named beyond the keyboards. The processed voice is the most important part of the vocal sound (Mortiis's vocals are described as heavily processed), so "heavily processed and drenched in reverb" is in the Style's second sentence and in every vocal tag. Suno may still sing the fragments, or fill the instrumental tags with strings or a choir because of the Sample. The expected length is long ("Down Here" ran 7:09 on fewer words): measure the real length and record it here.
 
 ## Album Art
 
