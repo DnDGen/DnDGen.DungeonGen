@@ -175,6 +175,6 @@ For example, the number of exits for a room or chamber is that appendix's "Numbe
 
 ## Theme Song
 
-DnDGen.DungeonGen has its own theme song: [What Lies Behind the Door -DnDGen.DungeonGen Theme-](SUNO_LINK), a slow dungeon synth piece for the dungeon crawl.
+DnDGen.DungeonGen has its own theme song: [What Lies Behind the Door -DnDGen.DungeonGen Theme-](SUNO_LINK), a slow dungeon synth piece for the dungeon crawl, almost all keyboards.
 It follows this README, so a change here may need the song updated too.
 See the song's [lyrics, notes, and update procedure](https://github.com/DnDGen/DnDGen.DungeonGen/blob/main/docs/theme-song/README.md).
