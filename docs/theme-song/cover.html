@@ -38,6 +38,15 @@
     <stop offset="0.45" stop-color="#5fe0a8"/>
     <stop offset="1" stop-color="#14583f"/>
   </radialGradient>
+  <radialGradient id="passage" cx="50%" cy="62%" r="62%" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#3f9f7c"/>
+    <stop offset="0.5" stop-color="#256f57"/>
+    <stop offset="1" stop-color="#0b2e25"/>
+  </radialGradient>
+  <linearGradient id="floorlight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3f9f7c" stop-opacity="0.8"/>
+    <stop offset="1" stop-color="#1d6b53" stop-opacity="0.25"/>
+  </linearGradient>
   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
     <feGaussianBlur stdDeviation="2.2" result="b1"/>
     <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="b2"/>
@@ -265,9 +274,9 @@
 </g>
 <rect width="1500" height="1500" fill="url(#wall)" opacity="0.55"/>
 <circle cx="750" cy="560" r="760" fill="url(#halo)"/>
-<path d="M 450 1000 L 450 480 Q 450 200 750 200 Q 1050 200 1050 480 L 1050 1000 Z" fill="#020403" stroke="#7a6652" stroke-width="26"/>
-<path d="M 520 1000 L 520 490 Q 520 270 750 270 Q 980 270 980 490 L 980 1000 Z" fill="url(#glowdoor)" opacity="0.9"/>
-<path d="M 520 1000 L 980 1000 L 1120 1500 L 380 1500 Z" fill="#1d6b53" opacity="0.38"/>
+<path d="M 450 1000 L 1050 1000 L 1250 1500 L 250 1500 Z" fill="url(#floorlight)"/>
+<path d="M 450 1000 L 450 480 Q 450 200 750 200 Q 1050 200 1050 480 L 1050 1000 Z" fill="url(#passage)"/>
+<path d="M 450 1000 L 450 480 Q 450 200 750 200 Q 1050 200 1050 480 L 1050 1000" fill="none" stroke="#7a6652" stroke-width="26" stroke-linejoin="round"/>
 <g transform="translate(750 590)">
   <use href="#d20" transform="translate(-210 -170) rotate(-80) scale(6.4) translate(-50 -50)" fill="#5fe0a8" opacity="0.17"/>
   <use href="#d20" transform="translate(-100 -80) rotate(-40) scale(7) translate(-50 -50)" fill="#5fe0a8" opacity="0.24"/>
